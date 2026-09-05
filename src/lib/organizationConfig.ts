@@ -9,7 +9,7 @@ export const ORGANIZATION = {
   url: SITE_URL,
   logo: `${SITE_URL}/og-default.png`,
   description:
-    "Free service that connects consumers with vetted debt relief, tax relief, and personal loan specialists.",
+    "Free service that connects consumers with independent debt relief, tax relief, and personal loan specialists.",
   // Sprint E: consolidated from a second, duplicate Organization JSON-LD
   // block that previously lived only on /about (see app/about/page.tsx).
   // "2005" is the founding year stated in that page's own visible text

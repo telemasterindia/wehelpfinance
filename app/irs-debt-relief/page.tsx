@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title:
       "IRS Debt Relief — Stop Collections & Resolve Tax Debt | WeHelpFinance",
     description:
-      "Resolve IRS tax debt with a vetted specialist. Offer in Compromise, payment plans, levy release and more. Free, confidential consultation.",
+      "Resolve IRS tax debt with an independent specialist. Offer in Compromise, payment plans, levy release and more. Free, confidential consultation.",
     url: "https://www.wehelpfinance.com/irs-debt-relief",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title:
       "IRS Debt Relief — Stop Collections & Resolve Tax Debt | WeHelpFinance",
     description:
-      "Resolve IRS tax debt. Free consultation with vetted tax relief specialists.",
+      "Resolve IRS tax debt. Free consultation with independent tax relief specialists.",
     images: [DEFAULT_TWITTER_IMAGE],
   },
 };
@@ -60,7 +60,7 @@ const FAQS: FAQItem[] = [
   },
   {
     q: "Is WeHelpFinance a tax firm or IRS-licensed agency?",
-    a: "No. WeHelpFinance is a free matching service. We connect you with vetted, independent tax relief specialists including enrolled agents, CPAs, and tax resolution firms. We do not provide tax advice or representation directly.",
+    a: "No. WeHelpFinance is a free matching service. We connect you with independent tax relief specialists including enrolled agents, CPAs, and tax resolution firms. We do not provide tax advice or representation directly.",
   },
 ];
 
@@ -96,7 +96,7 @@ export default function Page() {
             </span>
           </>
         }
-        lede="An IRS notice, wage garnishment, or bank levy can feel overwhelming. But the IRS offers more resolution programs than most people realize — including settling for less than you owe, structured payment plans, and penalty removal. A vetted tax relief specialist can identify which program you qualify for and represent you directly with the IRS."
+        lede="An IRS notice, wage garnishment, or bank levy can feel overwhelming. But the IRS offers more resolution programs than most people realize — including settling for less than you owe, structured payment plans, and penalty removal. An independent tax relief specialist can identify which program you qualify for and represent you directly with the IRS."
         bullets={[
           "Offer in Compromise — potentially settle for less than you owe",
           "IRS payment plans — affordable monthly arrangements",

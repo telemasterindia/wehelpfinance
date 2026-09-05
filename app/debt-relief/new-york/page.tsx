@@ -185,7 +185,7 @@ export default function Page() {
             <p>{S.debtRelief.localContext}</p>
             <p>
               For New York residents in any part of the state, a free
-              consultation with a vetted specialist provides the clearest path
+              consultation with an independent specialist provides the clearest path
               to understanding what debt relief options are genuinely available
               and appropriate for your specific situation.
             </p>

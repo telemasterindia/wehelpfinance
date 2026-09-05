@@ -220,7 +220,7 @@ export default function Page() {
             <p>
               The right path forward depends on your specific income, debt
               amount, credit profile, and how long accounts have been
-              delinquent. A free consultation with a vetted specialist can give
+              delinquent. A free consultation with an independent specialist can give
               you a specific, honest assessment of what options are available
               for your situation — without obligation to proceed with any
               program.

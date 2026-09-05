@@ -44,7 +44,7 @@ const FAQS = [
   },
   {
     q: "What should I do before I stop paying credit cards?",
-    a: "Before stopping payments, speak with a vetted debt relief specialist. There are programs that can help you manage debt without the risks of unmanaged default, including debt settlement, debt management plans, and consolidation loans.",
+    a: "Before stopping payments, speak with an independent debt relief specialist. There are programs that can help you manage debt without the risks of unmanaged default, including debt settlement, debt management plans, and consolidation loans.",
   },
   {
     q: "Can I negotiate with my credit card company after missing payments?",
@@ -315,7 +315,7 @@ function Content() {
         <strong>90–180 days past due (approaching charge-off):</strong> Debt
         settlement becomes increasingly practical. Creditors approaching
         charge-off are often willing to accept 40–60 cents on the dollar to
-        resolve the account. A vetted debt settlement specialist can negotiate
+        resolve the account. An independent debt settlement specialist can negotiate
         on your behalf.
       </p>
       <p>
@@ -330,7 +330,7 @@ function Content() {
       <p>
         The worst thing you can do is make this decision in isolation. Whether
         you are considering stopping payments, already behind, or in
-        collections, speaking with a vetted specialist before taking action can
+        collections, speaking with an independent specialist before taking action can
         make a meaningful difference in the outcome.
       </p>
       <p>

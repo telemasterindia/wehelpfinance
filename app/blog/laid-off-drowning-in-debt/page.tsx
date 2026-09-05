@@ -331,7 +331,7 @@ function Content() {
         someone who waits six months and has four accounts in collections.
       </p>
       <p>
-        A free consultation with a vetted debt specialist typically covers your
+        A free consultation with an independent debt specialist typically covers your
         full debt picture, what programs you qualify for, realistic estimates of
         what each option would cost and how long it would take, and the credit
         implications of different paths forward.

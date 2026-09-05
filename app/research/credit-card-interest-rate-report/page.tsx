@@ -246,20 +246,20 @@ export default function Page() {
             </p>
 
             <h2 id="aggregate-cost">
-              Aggregate Consumer Cost: $258 Billion Per Year
+              Aggregate Consumer Cost: $275 Billion Per Year
             </h2>
             <p>
               Applying the average APR to the total outstanding revolving
               balance provides an estimate of the aggregate interest cost
               flowing from consumers to card issuers annually. At 22% average
-              APR on $1.17 trillion in outstanding balances, the annual
-              aggregate interest cost is approximately $258 billion.
+              APR on $1.25 trillion in outstanding balances, the annual
+              aggregate interest cost is approximately $275 billion.
             </p>
             <p>
-              This figure represents a remarkable transfer: $258 billion per
+              This figure represents a remarkable transfer: $275 billion per
               year flowing from US household budgets — reducing their capacity
               for savings, consumption, and investment — to credit card issuers.
-              For context, $258 billion exceeds the entire GDP of many mid-sized
+              For context, $275 billion exceeds the entire GDP of many mid-sized
               countries and represents approximately 1% of US GDP.
             </p>
             <p>

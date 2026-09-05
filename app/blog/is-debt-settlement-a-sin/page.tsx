@@ -326,7 +326,7 @@ function Content() {
       <p>
         If you have additional questions about what debt settlement involves or
         whether it might be appropriate for your situation, a free consultation
-        with a vetted specialist can give you specific, factual information
+        with an independent specialist can give you specific, factual information
         about your options without any obligation to proceed.
       </p>
     </>

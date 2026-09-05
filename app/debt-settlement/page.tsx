@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Debt Settlement | WeHelpFinance",
     description:
-      "Estimate your debt settlement savings and speak with a vetted specialist for free.",
+      "Estimate your debt settlement savings and speak with an independent specialist for free.",
     images: [DEFAULT_TWITTER_IMAGE],
   },
 };
@@ -68,7 +68,7 @@ const FAQS: FAQItem[] = [
   },
   {
     q: "Is WeHelpFinance a debt settlement company?",
-    a: "No. WeHelpFinance is a free matching service. We connect consumers with vetted, independent debt settlement specialists. We do not charge fees or provide settlement services directly.",
+    a: "No. WeHelpFinance is a free matching service. We connect consumers with independent debt settlement specialists. We do not charge fees or provide settlement services directly.",
   },
 ];
 

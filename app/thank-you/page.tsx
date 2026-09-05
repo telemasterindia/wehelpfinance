@@ -30,7 +30,7 @@ export default function ThankYou() {
           </div>
           <h1 className="mt-6">Thank you — we got your request.</h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            A trusted specialist will reach out within one business day. Keep an
+            An independent specialist will reach out within one business day. Keep an
             eye on your phone and email.
           </p>
 

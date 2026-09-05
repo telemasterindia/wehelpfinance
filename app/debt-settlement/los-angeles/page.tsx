@@ -9,7 +9,7 @@ const CANONICAL = `https://www.wehelpfinance.com/debt-settlement/${C.slug}`;
 
 export const metadata: Metadata = {
   title: `Debt Settlement in Los Angeles, CA — Free Consultation | WeHelpFinance`,
-  description: `Los Angeles residents carry $9,200–$11,400 in average credit card debt. Explore debt settlement options for LA residents — free, confidential consultation with vetted specialists.`,
+  description: `Los Angeles residents carry $9,200–$11,400 in average credit card debt. Explore debt settlement options for LA residents — free, confidential consultation with independent specialists.`,
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: `Debt Settlement in Los Angeles | WeHelpFinance`,

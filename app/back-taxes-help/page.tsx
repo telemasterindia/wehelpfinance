@@ -7,13 +7,13 @@ import { faqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
 export const metadata: Metadata = {
   title: "Back Taxes Help — Resolve Unfiled & Unpaid Tax Debt | WeHelpFinance",
   description:
-    "Owe back taxes to the IRS? Whether you have unfiled returns or unpaid balances, a vetted tax specialist can help you resolve your situation. Free consultation.",
+    "Owe back taxes to the IRS? Whether you have unfiled returns or unpaid balances, an independent tax specialist can help you resolve your situation. Free consultation.",
   alternates: { canonical: "https://www.wehelpfinance.com/back-taxes-help" },
   openGraph: {
     title:
       "Back Taxes Help — Resolve Unfiled & Unpaid Tax Debt | WeHelpFinance",
     description:
-      "Get help resolving back taxes, unfiled returns, and IRS debt. Free consultation with vetted tax relief specialists.",
+      "Get help resolving back taxes, unfiled returns, and IRS debt. Free consultation with independent tax relief specialists.",
     url: "https://www.wehelpfinance.com/back-taxes-help",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
@@ -59,7 +59,7 @@ const FAQS: FAQItem[] = [
   },
   {
     q: "Is WeHelpFinance a tax agency?",
-    a: "No. WeHelpFinance is a free matching service. We connect you with vetted, independent tax relief specialists — including enrolled agents and tax resolution firms — who can represent you before the IRS. We do not provide tax advice or representation directly.",
+    a: "No. WeHelpFinance is a free matching service. We connect you with independent tax relief specialists — including enrolled agents and tax resolution firms — who can represent you before the IRS. We do not provide tax advice or representation directly.",
   },
 ];
 
@@ -95,7 +95,7 @@ export default function Page() {
             </span>
           </>
         }
-        lede="Whether you have one year of unfiled returns or several years of mounting IRS debt, waiting makes the situation worse. Penalties and interest compound daily, and the IRS has significant collection power. The good news: the IRS also has more resolution programs than most people know about — and a vetted specialist can help you access them."
+        lede="Whether you have one year of unfiled returns or several years of mounting IRS debt, waiting makes the situation worse. Penalties and interest compound daily, and the IRS has significant collection power. The good news: the IRS also has more resolution programs than most people know about — and an independent specialist can help you access them."
         bullets={[
           "Help with unfiled returns from prior years",
           "IRS payment plans structured around what you can afford",

@@ -11,7 +11,7 @@ import {
 const CANONICAL = "https://www.wehelpfinance.com/get-help";
 const title = "Get Free Help - Start Your Free Consultation | WeHelpFinance";
 const description =
-  "Tell us a little about your situation. A trusted specialist will reach out to discuss your options - free, confidential, no obligation.";
+  "Tell us a little about your situation. An independent specialist will reach out to discuss your options - free, confidential, no obligation.";
 
 export const metadata: Metadata = {
   title,

@@ -36,7 +36,7 @@ export const RESEARCH_REPORTS: ResearchReport[] = [
     wordCount: 3200,
     featured: true,
     keyFindings: [
-      "Total US credit card debt exceeded $1.17 trillion in Q1 2026",
+      "Total US credit card debt exceeded $1.25 trillion in Q1 2026",
       "Average credit card balance per household with debt: approximately $9,900",
       "Delinquency rates (90+ days past due) reached 3.2% — highest since 2012",
       "Americans aged 35–54 carry the highest average credit card balances",
@@ -47,13 +47,13 @@ export const RESEARCH_REPORTS: ResearchReport[] = [
   {
     slug: "consumer-debt-trends-2026",
     title: "Consumer Debt Trends 2026: Household Debt, Personal Loans, and the Debt Settlement Surge",
-    excerpt: "Total household debt in the US reached $17.9 trillion in early 2026. This report examines the composition of American household debt, the growth of personal lending, rising demand for debt settlement, and the economic pressures shaping consumer borrowing behavior.",
+    excerpt: "Total household debt in the US reached $18.8 trillion in the first quarter of 2026. This report examines the composition of American household debt, the growth of personal lending, rising demand for debt settlement, and the economic pressures shaping consumer borrowing behavior.",
     category: "consumer-debt",
     publishedDate: "2026-06-24",
     wordCount: 3100,
     featured: true,
     keyFindings: [
-      "Total US household debt: $17.9 trillion as of Q1 2026",
+      "Total US household debt: $18.8 trillion as of Q1 2026",
       "Personal loan balances grew 18% year-over-year — fastest of any debt category",
       "Debt settlement inquiries increased 31% from 2024 to 2025",
       "Medical debt remains the leading cause of personal bankruptcy filings",
