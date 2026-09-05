@@ -7,7 +7,7 @@ import { ShieldCheck, Users, BookOpen, Phone } from "lucide-react";
 export const metadata: Metadata = {
   title: "About WeHelpFinance — Who We Are & How We Help | WeHelpFinance",
   description:
-    "WeHelpFinance is a consumer financial education and connection platform operated by Telemaster India (TMI). We connect Americans with vetted specialists for debt relief, tax relief, and personal loans.",
+    "WeHelpFinance is a consumer financial education and connection platform for U.S. consumers. We help Americans understand their options and connect them with independent specialists for debt relief, tax relief, and personal loans.",
   alternates: { canonical: "https://www.wehelpfinance.com/about" },
   openGraph: {
     title: "About WeHelpFinance | WeHelpFinance",
@@ -54,7 +54,7 @@ export default function Page() {
             WeHelpFinance is a consumer financial education and connection
             platform. We help Americans understand their options when dealing
             with credit card debt, tax problems, and loan needs — and we connect
-            them with vetted specialists who can help.
+            them with independent specialists who may be able to help.
           </p>
         </div>
       </section>
@@ -64,18 +64,19 @@ export default function Page() {
         <section>
           <h2>Who We Are</h2>
           <p className="mt-4 text-muted-foreground leading-relaxed">
-            WeHelpFinance is operated by Telemaster India (TMI), a financial
-            services company founded in 2005 with over 21 years of experience in
-            the US consumer financial services market. Our team has spent two
-            decades working directly with Americans navigating debt, tax
-            challenges, and credit problems.
+            WeHelpFinance is a consumer financial education and connection
+            platform built for Americans navigating debt, tax, and credit
+            challenges. We help people understand what is actually happening
+            with their situation and what legitimate options exist — before
+            connecting them with independent specialists who can help.
           </p>
           <p className="mt-4 text-muted-foreground leading-relaxed">
             We are not a lender, a law firm, a debt settlement company, or a tax
-            advisory firm. We are a platform — a connection point between people
-            who need help and the specialists who are qualified to provide it.
-            We vet the specialists in our network, and we stand behind the
-            quality of the connections we make.
+            advisory firm. We are a connection platform — we introduce
+            consumers to independent specialists who work in debt relief, tax
+            relief, and personal lending. We do not provide those services
+            directly, and we encourage every consumer to evaluate any
+            specialist we introduce before deciding whether to move forward.
           </p>
         </section>
 
@@ -125,8 +126,8 @@ export default function Page() {
               },
               {
                 icon: ShieldCheck,
-                title: "Vetted specialists",
-                desc: "We screen the partners in our network. Not every company that wants to work with us does.",
+                title: "Independent specialists",
+                desc: "We connect you with independent specialists in our network. You decide whether to move forward with any introduction we make.",
               },
               {
                 icon: Users,
@@ -161,13 +162,13 @@ export default function Page() {
           <ul className="mt-4 space-y-3 text-muted-foreground">
             <li>
               <strong className="text-foreground">Debt Relief:</strong> We
-              connect consumers with vetted debt settlement specialists and
+              connect consumers with independent debt settlement specialists and
               credit counseling agencies for unsecured debt including credit
               cards, medical bills, and personal loans.
             </li>
             <li>
               <strong className="text-foreground">Tax Relief:</strong> We
-              connect taxpayers with vetted tax resolution specialists, enrolled
+              connect taxpayers with independent tax resolution specialists, enrolled
               agents, and tax firms for IRS debt, back taxes, wage garnishments,
               and payment plan arrangements.
             </li>
@@ -224,6 +225,16 @@ export default function Page() {
             understands their options is more likely to make a decision that
             genuinely serves them — and that this is better for everyone,
             including the specialists in our network.
+          </p>
+        </section>
+
+        {/* Business Information — factual operator disclosure, kept separate
+            from the consumer-facing brand narrative above. See Sprint F
+            closure patch report for the rationale. */}
+        <section>
+          <h2>Business Information</h2>
+          <p className="mt-4 text-muted-foreground leading-relaxed">
+            WeHelpFinance is operated by Telemaster India (TMI).
           </p>
         </section>
 
