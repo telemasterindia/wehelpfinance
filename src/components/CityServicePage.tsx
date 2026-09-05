@@ -5,6 +5,7 @@ import { FAQ, type FAQItem } from "@/components/FAQ";
 import { CheckCircle2, ArrowRight, MapPin, Calculator } from "lucide-react";
 import type { CityData } from "@/lib/cityData";
 import { OTHER_CITIES } from "@/lib/cityData";
+import { getStateData } from "@/lib/stateData";
 
 const INTERNAL_LINKS = {
   services: [
@@ -48,6 +49,16 @@ export function CityServicePage({
   stateHomesteadNote,
 }: CityPageProps) {
   const otherCities = OTHER_CITIES(city.slug).slice(0, 9);
+  // Sprint C fix: only california, florida, new-york, pennsylvania, and
+  // texas have real /debt-relief/{state} and /personal-loans/{state}
+  // pages (see src/lib/stateData.ts — the STATES record IS the site's
+  // approved state-page architecture). Several cities' statePageSlug
+  // (e.g. Phoenix → "arizona", Chicago → "illinois", Charlotte →
+  // "north-carolina") don't have a matching page, which was producing
+  // internal links to nonexistent routes and the resulting GSC 404s.
+  // Rather than inventing new state pages, cities without a real state
+  // page link to the general (existing) service overview pages instead.
+  const hasStatePage = getStateData(city.statePageSlug) !== null;
 
   return (
     <article className="pb-24">
@@ -228,14 +239,22 @@ export function CityServicePage({
 
             {/* State page link */}
             <div className="mt-5">
-              <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{city.state} Resources</h3>
-              <Link href={`/debt-relief/${city.statePageSlug}`} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
+              <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                {hasStatePage ? `${city.state} Resources` : "More Resources"}
+              </h3>
+              <Link
+                href={hasStatePage ? `/debt-relief/${city.statePageSlug}` : "/debt-relief"}
+                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+              >
                 <ArrowRight className="h-3 w-3 text-primary shrink-0" />
-                Debt Relief in {city.state}
+                {hasStatePage ? `Debt Relief in ${city.state}` : "Debt Relief Overview"}
               </Link>
-              <Link href={`/personal-loans/${city.statePageSlug}`} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mt-2">
+              <Link
+                href={hasStatePage ? `/personal-loans/${city.statePageSlug}` : "/personal-loans"}
+                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mt-2"
+              >
                 <ArrowRight className="h-3 w-3 text-primary shrink-0" />
-                Personal Loans in {city.state}
+                {hasStatePage ? `Personal Loans in ${city.state}` : "Personal Loans Overview"}
               </Link>
             </div>
           </div>

@@ -9,31 +9,37 @@ const TX_WAGE =
 const TX_HOME =
   "Texas has an unlimited homestead exemption — your primary residence is fully protected from most creditor claims regardless of its value. Combined with the no-wage-garnishment protection, Texas gives debtors significantly more protection than most states.";
 
-export function generateDallasMetadata(): Metadata {
-  return {
-    title: "Debt Settlement in Dallas, TX — Free Consultation | WeHelpFinance",
+// Sprint C fix: this was `export function generateDallasMetadata()` —
+// not the reserved `generateMetadata` name Next.js looks for, and not a
+// `metadata` export either — so it was never actually called. The page
+// silently fell back to the root layout's site-wide default title/
+// description/canonical (verified live: it was serving the homepage's
+// generic metadata instead of Dallas-specific tags, with no canonical
+// at all). Every other city page uses `export const metadata`; matching
+// that fixes this one instead of introducing a third pattern.
+export const metadata: Metadata = {
+  title: "Debt Settlement in Dallas, TX — Free Consultation | WeHelpFinance",
+  description:
+    "Dallas-Fort Worth is one of the fastest-growing metro areas in the US. Explore debt settlement options for DFW residents — Texas's no wage garnishment protection applies. Free consultation.",
+  alternates: {
+    canonical: "https://www.wehelpfinance.com/debt-settlement/dallas",
+  },
+  openGraph: {
+    title: "Debt Settlement in Dallas | WeHelpFinance",
     description:
-      "Dallas-Fort Worth is one of the fastest-growing metro areas in the US. Explore debt settlement options for DFW residents — Texas's no wage garnishment protection applies. Free consultation.",
-    alternates: {
-      canonical: "https://www.wehelpfinance.com/debt-settlement/dallas",
-    },
-    openGraph: {
-      title: "Debt Settlement in Dallas | WeHelpFinance",
-      description:
-        "Texas prohibits wage garnishment. Explore DFW debt settlement options — free consultation.",
-      url: "https://www.wehelpfinance.com/debt-settlement/dallas",
-      type: "website",
-      images: [DEFAULT_OG_IMAGE],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Debt Settlement in Dallas | WeHelpFinance",
-      description:
-        "Debt settlement for Dallas-Fort Worth residents. Free consultation.",
-      images: [DEFAULT_TWITTER_IMAGE],
-    },
-  };
-}
+      "Texas prohibits wage garnishment. Explore DFW debt settlement options — free consultation.",
+    url: "https://www.wehelpfinance.com/debt-settlement/dallas",
+    type: "website",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Debt Settlement in Dallas | WeHelpFinance",
+    description:
+      "Debt settlement for Dallas-Fort Worth residents. Free consultation.",
+    images: [DEFAULT_TWITTER_IMAGE],
+  },
+};
 
 const DALLAS_FAQS = [
   {

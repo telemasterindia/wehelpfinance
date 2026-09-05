@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "start": "next start",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "seo-crawl": "node scripts/seo-crawl.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
