@@ -228,16 +228,6 @@ export default function Page() {
           </p>
         </section>
 
-        {/* Business Information — factual operator disclosure, kept separate
-            from the consumer-facing brand narrative above. See Sprint F
-            closure patch report for the rationale. */}
-        <section>
-          <h2>Business Information</h2>
-          <p className="mt-4 text-muted-foreground leading-relaxed">
-            WeHelpFinance is operated by Telemaster India (TMI).
-          </p>
-        </section>
-
         {/* Contact */}
         <section
           className="rounded-3xl border border-border bg-card p-8"
