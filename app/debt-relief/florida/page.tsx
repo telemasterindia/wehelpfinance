@@ -192,7 +192,7 @@ export default function Page() {
             <p>
               For Floridians across all regions, the right approach to debt
               resolution depends on specific circumstances. A free consultation
-              with a vetted specialist provides a clear picture of what options
+              with an independent specialist provides a clear picture of what options
               are genuinely available for your situation.
             </p>
           </>

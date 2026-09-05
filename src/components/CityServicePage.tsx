@@ -88,7 +88,7 @@ export function CityServicePage({
               </h1>
 
               <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-                {city.city} residents carry an average of {fmt(city.avgDebtLow)}–{fmt(city.avgDebtHigh)} in credit card debt per household. A vetted debt settlement specialist can negotiate with your creditors to accept significantly less than you owe.
+                {city.city} residents carry an average of {fmt(city.avgDebtLow)}–{fmt(city.avgDebtHigh)} in credit card debt per household. An independent debt settlement specialist can negotiate with your creditors to accept significantly less than you owe.
               </p>
 
               <ul className="mt-7 space-y-3">

@@ -7,12 +7,12 @@ import { faqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
 export const metadata: Metadata = {
   title: "Debt Consolidation — One Payment, Lower Stress | WeHelpFinance",
   description:
-    "Combine multiple debts into one manageable monthly payment. Explore debt consolidation options with a vetted specialist — free consultation, no obligation.",
+    "Combine multiple debts into one manageable monthly payment. Explore debt consolidation options with an independent specialist — free consultation, no obligation.",
   alternates: { canonical: "https://www.wehelpfinance.com/debt-consolidation" },
   openGraph: {
     title: "Debt Consolidation — One Payment, Lower Stress | WeHelpFinance",
     description:
-      "Combine multiple debts into one manageable monthly payment. Free consultation with a vetted specialist.",
+      "Combine multiple debts into one manageable monthly payment. Free consultation with an independent specialist.",
     url: "https://www.wehelpfinance.com/debt-consolidation",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
@@ -57,7 +57,7 @@ const FAQS: FAQItem[] = [
   },
   {
     q: "Is WeHelpFinance a debt consolidation company?",
-    a: "No. WeHelpFinance is a free matching service that connects you with vetted debt consolidation specialists and lenders. We do not provide loans or credit counseling directly.",
+    a: "No. WeHelpFinance is a free matching service that connects you with independent debt consolidation specialists and lenders. We do not provide loans or credit counseling directly.",
   },
 ];
 

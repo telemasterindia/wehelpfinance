@@ -200,7 +200,7 @@ export default function Page() {
             <p>{S.debtRelief.keyChallenge}</p>
             <p>
               For Pennsylvania residents statewide, a free consultation with a
-              vetted debt specialist provides the clearest assessment of what
+              independent debt specialist provides the clearest assessment of what
               options are genuinely available for your specific situation.
             </p>
           </>

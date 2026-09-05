@@ -51,7 +51,7 @@ const FAQS = [
   },
   {
     q: "What can I do if my credit card debt is unmanageable?",
-    a: "If your credit card debt has become genuinely unmanageable — meaning minimum payments are consuming an unsustainable share of your income or you cannot make progress on the principal — several options are available. These include debt consolidation at a lower interest rate, a nonprofit debt management plan, or debt settlement for cases of genuine financial hardship. A free consultation with a vetted specialist can help you assess which option fits your situation.",
+    a: "If your credit card debt has become genuinely unmanageable — meaning minimum payments are consuming an unsustainable share of your income or you cannot make progress on the principal — several options are available. These include debt consolidation at a lower interest rate, a nonprofit debt management plan, or debt settlement for cases of genuine financial hardship. A free consultation with an independent specialist can help you assess which option fits your situation.",
   },
 ];
 

@@ -187,7 +187,7 @@ export default function Page() {
               situation improves.
             </p>
             <p>
-              A free consultation with a vetted tax relief specialist is the
+              A free consultation with an independent tax relief specialist is the
               fastest way to understand which programs you qualify for and what
               realistic resolution looks like for your specific Florida
               situation.

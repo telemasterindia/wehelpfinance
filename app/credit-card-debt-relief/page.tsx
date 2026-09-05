@@ -7,14 +7,14 @@ import { faqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
 export const metadata: Metadata = {
   title: "Credit Card Debt Relief — Stop the Interest Cycle | WeHelpFinance",
   description:
-    "Trapped paying minimum payments that never reduce your balance? Explore credit card debt relief options with a vetted specialist. Free consultation, no obligation.",
+    "Trapped paying minimum payments that never reduce your balance? Explore credit card debt relief options with an independent specialist. Free consultation, no obligation.",
   alternates: {
     canonical: "https://www.wehelpfinance.com/credit-card-debt-relief",
   },
   openGraph: {
     title: "Credit Card Debt Relief — Stop the Interest Cycle | WeHelpFinance",
     description:
-      "Explore options to break free from credit card debt. Connect with a vetted specialist for a free, no-obligation consultation.",
+      "Explore options to break free from credit card debt. Connect with an independent specialist for a free, no-obligation consultation.",
     url: "https://www.wehelpfinance.com/credit-card-debt-relief",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Credit Card Debt Relief — Stop the Interest Cycle | WeHelpFinance",
     description:
-      "Break free from credit card minimum payments. Free consultation with vetted specialists.",
+      "Break free from credit card minimum payments. Free consultation with independent specialists.",
     images: [DEFAULT_TWITTER_IMAGE],
   },
 };
@@ -59,7 +59,7 @@ const FAQS: FAQItem[] = [
   },
   {
     q: "Is WeHelpFinance a credit card company or bank?",
-    a: "No. WeHelpFinance is a free matching service that connects consumers with vetted debt relief specialists, credit counselors, and lending partners. We are not a lender, bank, or credit card issuer.",
+    a: "No. WeHelpFinance is a free matching service that connects consumers with independent debt relief specialists, credit counselors, and lending partners. We are not a lender, bank, or credit card issuer.",
   },
 ];
 

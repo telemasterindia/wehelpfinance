@@ -4,12 +4,12 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "WeHelpFinance — Debt Relief, Tax Relief & Personal Loan Help",
   description:
-    "Making good money but still struggling with debt? WeHelpFinance connects you with trusted specialists for debt relief, tax relief, and personal loans. Free, confidential, no obligation.",
+    "Making good money but still struggling with debt? WeHelpFinance connects you with independent specialists for debt relief, tax relief, and personal loans. Free, confidential, no obligation.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "WeHelpFinance — Debt Relief, Tax Relief & Personal Loan Help",
     description:
-      "Making good money but still struggling with debt? WeHelpFinance connects you with trusted specialists for debt relief, tax relief, and personal loans. Free, confidential, no obligation.",
+      "Making good money but still struggling with debt? WeHelpFinance connects you with independent specialists for debt relief, tax relief, and personal loans. Free, confidential, no obligation.",
     url: "/",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "WeHelpFinance - Debt Relief, Tax Relief & Personal Loan Help",
     description:
-      "Making good money but still struggling with debt? WeHelpFinance connects you with trusted specialists for debt relief, tax relief, and personal loans. Free, confidential, no obligation.",
+      "Making good money but still struggling with debt? WeHelpFinance connects you with independent specialists for debt relief, tax relief, and personal loans. Free, confidential, no obligation.",
     images: [DEFAULT_TWITTER_IMAGE],
   },
 };
@@ -42,7 +42,7 @@ import heroImg from "@/assets/hero.jpg";
 const FAQS: FAQItem[] = [
   {
     q: "What does WeHelpFinance do?",
-    a: "We're a free matching service that connects everyday Americans with vetted financial specialists for debt relief, tax relief, and personal loans. We listen to your situation, then introduce you to a provider who fits your needs.",
+    a: "We're a free matching service that connects everyday Americans with independent financial specialists for debt relief, tax relief, and personal loans. We listen to your situation, then introduce you to a provider who fits your needs.",
   },
   {
     q: "Is WeHelpFinance a lender?",
@@ -236,7 +236,7 @@ export default function HomePage() {
                 {
                   Icon: ShieldCheck,
                   t: "Experienced specialists",
-                  d: "Vetted partners with deep industry experience.",
+                  d: "Independent partners with deep industry experience.",
                 },
               ].map(({ Icon, t, d }) => (
                 <li key={t} className="flex gap-3">

@@ -90,7 +90,7 @@ export default function DebtReliefPage() {
             serviceJsonLd({
               name: "Debt Relief Matching Service",
               description:
-                "Free service connecting consumers with vetted debt relief specialists for debt settlement, consolidation, and management plan options.",
+                "Free service connecting consumers with independent debt relief specialists for debt settlement, consolidation, and management plan options.",
               path: "/debt-relief",
               serviceType: "Debt Relief",
             }),
@@ -120,7 +120,7 @@ export default function DebtReliefPage() {
               {[
                 "Compare debt settlement, consolidation, and management plans",
                 "Free, confidential consultation - no obligation",
-                "Vetted specialists matched to your specific situation",
+                "Independent specialists matched to your specific situation",
                 "No upfront fees to speak with a specialist",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 text-[15px]">

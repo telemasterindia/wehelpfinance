@@ -332,7 +332,7 @@ function Content() {
         Whatever the path, the starting point is getting a clear picture of
         where you stand — your total debt, your income, your monthly expenses —
         and understanding what each option would realistically cost and how long
-        it would take. A vetted specialist can help you work through this
+        it would take. An independent specialist can help you work through this
         assessment at no cost and with no obligation to proceed with any
         particular solution.
       </p>

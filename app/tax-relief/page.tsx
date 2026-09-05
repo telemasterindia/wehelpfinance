@@ -90,7 +90,7 @@ export default function TaxReliefPage() {
             serviceJsonLd({
               name: "Tax Relief Matching Service",
               description:
-                "Free service connecting consumers with vetted tax relief specialists for IRS back tax resolution.",
+                "Free service connecting consumers with independent tax relief specialists for IRS back tax resolution.",
               path: "/tax-relief",
               serviceType: "Tax Relief",
             }),
@@ -118,7 +118,7 @@ export default function TaxReliefPage() {
               {[
                 "Compare Offer in Compromise, installment agreements, and CNC status",
                 "Free, confidential consultation - no obligation",
-                "Vetted specialists experienced with IRS resolution",
+                "Independent specialists experienced with IRS resolution",
                 "Understand options before garnishment or levy action escalates",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 text-[15px]">

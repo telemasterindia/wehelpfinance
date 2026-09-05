@@ -254,7 +254,7 @@ export function BlogPost({
             {showDefaultCtas && (
               <InlineCTA
                 heading="Ready to explore your options?"
-                subtext="A free, confidential consultation with a vetted specialist can show you exactly what's available for your situation — no obligation."
+                subtext="A free, confidential consultation with an independent specialist can show you exactly what's available for your situation — no obligation."
               />
             )}
 

@@ -331,7 +331,7 @@ function Content() {
       <p>
         The first step is understanding your full picture: what you owe, what
         each card's APR is, and what your monthly income allows. From there, a
-        vetted specialist can help you model which approach makes sense and what
+        independent specialist can help you model which approach makes sense and what
         the realistic timeline and cost would be for each option.
       </p>
       <p>

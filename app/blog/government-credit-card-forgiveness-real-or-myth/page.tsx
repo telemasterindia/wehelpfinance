@@ -44,7 +44,7 @@ const FAQS = [
   },
   {
     q: "Is debt settlement legitimate?",
-    a: "Yes. Debt settlement is a legitimate process in which a specialist negotiates with your creditors to accept less than the full balance. It is not government-sponsored, but it is a legal and recognized method of resolving debt. The key is working with a reputable, vetted company.",
+    a: "Yes. Debt settlement is a legitimate process in which a specialist negotiates with your creditors to accept less than the full balance. It is not government-sponsored, but it is a legal and recognized method of resolving debt. The key is working with a reputable company.",
   },
   {
     q: "What should I do if I see an ad for government credit card forgiveness?",
@@ -273,7 +273,7 @@ function Content() {
       </h2>
       <p>
         The absence of a government program does not mean there are no options.
-        Private-market solutions — when provided by vetted, reputable companies
+        Private-market solutions — when provided by reputable companies
         — can be effective:
       </p>
       <p>
@@ -300,13 +300,13 @@ function Content() {
       <p>
         None of these is a government program, and none is "free." But they are
         real, legal, and used successfully by millions of Americans every year.
-        The key is working with vetted providers and having realistic
+        The key is working with reputable providers and having realistic
         expectations about what each option involves — including the time, cost,
         and credit implications.
       </p>
       <p>
         If you are carrying credit card debt and looking for help, the most
-        useful next step is a free consultation with a vetted specialist who can
+        useful next step is a free consultation with an independent specialist who can
         assess your specific situation and explain which options are
         realistically available to you.
       </p>

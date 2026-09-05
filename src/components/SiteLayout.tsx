@@ -201,7 +201,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <div className="lg:col-span-2">
             <FooterLogo />
             <p className="mt-4 max-w-sm text-sm text-muted-foreground">
-              A calm, judgment-free way to explore debt relief, tax relief, and personal loan options with vetted financial specialists.
+              A calm, judgment-free way to explore debt relief, tax relief, and personal loan options with independent financial specialists.
             </p>
             <address className="mt-4 not-italic text-sm text-muted-foreground">
               539 W. Commerce St #4251

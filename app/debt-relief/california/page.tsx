@@ -189,8 +189,8 @@ export default function Page() {
             <h2>The Bay Area and Los Angeles Contexts</h2>
             <p>{S.debtRelief.localContext}</p>
             <p>
-              For California residents in any region, a free consultation with a
-              vetted debt specialist is the clearest way to understand what
+              For California residents in any region, a free consultation with an
+              independent debt specialist is the clearest way to understand what
               options are genuinely available for your specific situation —
               income level, amount of debt, credit profile, and the nature of
               the hardship that created the debt.

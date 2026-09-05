@@ -91,7 +91,7 @@ export default function PersonalLoansPage() {
             serviceJsonLd({
               name: "Personal Loan Matching Service",
               description:
-                "Free service connecting consumers with vetted personal loan specialists for debt consolidation and other financing needs.",
+                "Free service connecting consumers with independent personal loan specialists for debt consolidation and other financing needs.",
               path: "/personal-loans",
               serviceType: "Personal Loans",
             }),
@@ -119,7 +119,7 @@ export default function PersonalLoansPage() {
               {[
                 "Compare personal loans against debt settlement and consolidation",
                 "Free, confidential consultation - no obligation",
-                "Vetted specialists matched to your credit profile",
+                "Independent specialists matched to your credit profile",
                 "Pre-qualification typically does not affect your credit score",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 text-[15px]">
