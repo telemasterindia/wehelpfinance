@@ -10,6 +10,12 @@ export const ORGANIZATION = {
   logo: `${SITE_URL}/og-default.png`,
   description:
     "Free service that connects consumers with vetted debt relief, tax relief, and personal loan specialists.",
+  // Sprint E: consolidated from a second, duplicate Organization JSON-LD
+  // block that previously lived only on /about (see app/about/page.tsx).
+  // "2005" is the founding year stated in that page's own visible text
+  // ("founded in 2005 with over 21 years of experience"); kept here so
+  // the one canonical schema block still carries it.
+  foundingDate: "2005",
   address: {
     "@type": "PostalAddress",
     streetAddress: "539 W. Commerce St #4251",
@@ -22,7 +28,12 @@ export const ORGANIZATION = {
     "@type": "ContactPoint",
     telephone: "+1-718-360-4806",
     contactType: "customer service",
-    email: "hello@wehelpfinance.com",
+    // Sprint E fix: every visible page (Contact, Terms, Privacy, About,
+    // Research, Editorial Policy) uses help@wehelpfinance.com — the site
+    // moved off hello@ on 2026-07-02 ("Revised Mail Address") but this
+    // structured-data value was never updated, so search engines and any
+    // consumer of this schema saw a contradicting, defunct address.
+    email: "help@wehelpfinance.com",
     areaServed: "US",
     availableLanguage: ["English"],
   },
@@ -56,6 +67,7 @@ export function organizationJsonLd() {
     url: ORGANIZATION.url,
     logo: ORGANIZATION.logo,
     description: ORGANIZATION.description,
+    foundingDate: ORGANIZATION.foundingDate,
     address: ORGANIZATION.address,
     contactPoint: ORGANIZATION.contactPoint,
     knowsAbout: ORGANIZATION.knowsAbout,

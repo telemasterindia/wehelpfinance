@@ -23,7 +23,7 @@ export default function Terms() {
         </span>
         <h1 className="mt-4">Terms of Service</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Last updated: {new Date().toLocaleDateString()}
+          Last updated: July 2, 2026
         </p>
 
         <div className="mt-8 space-y-6 text-[15px] leading-relaxed text-foreground">

@@ -107,7 +107,7 @@ export default function Page() {
         ]}
         faqs={FAQS}
         category="tax-relief"
-        author={{ name: "Amit Chadha", org: "Telemaster India", years: 21 }}
+        path="/irs-debt-relief"
         relatedLinks={[
           { href: "/tax-relief", label: "Tax Relief Overview" },
           { href: "/back-taxes-help", label: "Back Taxes Help" },

@@ -101,7 +101,7 @@ export default function Page() {
         ]}
         faqs={FAQS}
         category="debt-relief"
-        author={{ name: "Amit Chadha", org: "Telemaster India", years: 21 }}
+        path="/debt-consolidation"
         relatedLinks={[
           {
             href: "/personal-loans",

@@ -103,7 +103,7 @@ export default function Page() {
         ]}
         faqs={FAQS}
         category="debt-relief"
-        author={{ name: "Amit Chadha", org: "Telemaster India", years: 21 }}
+        path="/credit-card-debt-relief"
         relatedLinks={[
           { href: "/debt-settlement", label: "How Debt Settlement Works" },
           { href: "/debt-consolidation", label: "Debt Consolidation Options" },
