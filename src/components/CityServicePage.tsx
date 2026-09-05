@@ -118,7 +118,7 @@ export function CityServicePage({
 
             {/* Lead form */}
             <div id="get-help" className="lg:sticky lg:top-24">
-              <LeadForm defaultCategory="debt-relief" />
+              <LeadForm defaultCategory="debt-relief" city={city.city} />
             </div>
           </div>
         </div>

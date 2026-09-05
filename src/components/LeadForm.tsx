@@ -17,6 +17,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Lock, Phone } from "lucide-react";
 import { ConsentCheckbox } from "@/components/shared/ConsentCheckbox";
 import { CONSENT_VERSION, CONSENT_REQUIRED_ERROR } from "@/lib/leads/consent";
+import { getContextualFormHeading } from "@/lib/leads/formHeading";
 
 declare global {
   interface Window {
@@ -184,12 +185,20 @@ async function sendFinalLead(
 export function LeadForm({
   defaultCategory,
   source,
+  city,
 }: {
   defaultCategory?: Category;
   /** Safe, non-PII context slug identifying the calculator/page that
    *  linked here (e.g. "personal_loan_calculator"). Used only for lead
    *  attribution — never influences validation or eligibility. */
   source?: string;
+  /** e.g. "Dallas" — display-only context for the step-2 heading
+   *  ("A few quick details for Dallas debt relief") on the existing
+   *  /debt-settlement/{city} pages. Never transmitted as a field itself
+   *  (the existing `state` field already carries geography); omit on
+   *  pages with no city context (hub pages, calculators) and the
+   *  heading falls back to the plain service-only phrasing. */
+  city?: string;
 }) {
   const [step, setStep] = useState(defaultCategory ? 2 : 1);
   const [data, setData] = useState<LeadData>({ category: defaultCategory, utm: {} });
@@ -314,7 +323,7 @@ export function LeadForm({
 
       {step === 2 && data.category && (
         <form onSubmit={(e) => { e.preventDefault(); next2(); }} className="space-y-4">
-          <StepHeader title={`A few quick details (${CAT_LABEL[data.category]})`} onBack={() => setStep(1)} />
+          <StepHeader title={getContextualFormHeading(city, data.category)} onBack={() => setStep(1)} />
 
           {data.category === "debt-relief" && (
             <>
