@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is the total US household debt in 2026?",
-    a: "Total US household debt reached approximately $17.9 trillion in early 2026, according to Federal Reserve Bank of New York data. This includes mortgage debt (the largest component), auto loans, student loans, credit card debt, and personal loans. Non-mortgage consumer debt — the category most relevant to debt relief — accounts for approximately $5.1 trillion of the total.",
+    a: "Total US household debt reached approximately $18.8 trillion in the first quarter of 2026, according to Federal Reserve Bank of New York data. This includes mortgage debt (the largest component), auto loans, student loans, credit card debt, and personal loans. Non-mortgage consumer debt — the category most relevant to debt relief — accounts for approximately $5.1 trillion of the total.",
   },
   {
     q: "Which type of debt is growing fastest in 2026?",
@@ -47,7 +47,7 @@ const FAQS = [
   },
   {
     q: "How does US consumer debt compare historically?",
-    a: "Total household debt at $17.9 trillion is significantly higher in nominal terms than any prior period. However, as a percentage of GDP, the picture is more nuanced — debt service ratios (the share of income required to service debt) are elevated but not at 2008-level crisis territory. The key concern is the composition: rising share in high-interest consumer debt (credit cards, personal loans) relative to lower-cost mortgage debt.",
+    a: "Total household debt at $18.8 trillion is significantly higher in nominal terms than any prior period. However, as a percentage of GDP, the picture is more nuanced — debt service ratios (the share of income required to service debt) are elevated but not at 2008-level crisis territory. The key concern is the composition: rising share in high-interest consumer debt (credit cards, personal loans) relative to lower-cost mortgage debt.",
   },
   {
     q: "What options are available for consumers struggling with household debt?",
@@ -136,7 +136,7 @@ export default function Page() {
         relatedBlogPosts={RELATED_POSTS}
         executiveSummary={
           <p>
-            Total US household debt reached $17.9 trillion in early 2026, with
+            Total US household debt reached $18.8 trillion in the first quarter of 2026, with
             the composition of that debt shifting in ways that carry significant
             implications for consumer financial health. This report examines the
             trajectory of household debt across all major categories, with
@@ -152,23 +152,23 @@ export default function Page() {
         content={
           <>
             <h2 id="total-household-debt">
-              Total Household Debt: $17.9 Trillion and Rising
+              Total Household Debt: $18.8 Trillion and Rising
             </h2>
             <p>
               The Federal Reserve Bank of New York's Center for Microeconomic
               Data tracks total US household debt across all major categories on
               a quarterly basis. Their Q1 2026 report places total outstanding
-              household debt at approximately $17.9 trillion — the highest level
+              household debt at approximately $18.8 trillion — the highest level
               ever recorded in nominal terms.
             </p>
             <p>
               The composition of this debt matters as much as the total.
-              Mortgage debt remains the largest component at approximately $12.5
+              Mortgage debt remains the largest component at approximately $13.2
               trillion, and its servicing burden has been mitigated for existing
               homeowners who locked in low rates before 2022. The more
               financially stressful categories are consumer debts that carry
-              variable or market-rate interest: credit cards ($1.17 trillion),
-              auto loans ($1.63 trillion), student loans ($1.72 trillion), and
+              variable or market-rate interest: credit cards ($1.25 trillion),
+              auto loans ($1.69 trillion), student loans ($1.66 trillion), and
               personal loans (approximately $0.5 trillion).
             </p>
             <p>

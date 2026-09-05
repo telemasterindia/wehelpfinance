@@ -233,7 +233,7 @@ export default function Page() {
           itemScope
           itemType="https://schema.org/Organization"
         >
-          <h2 className="mt-0">Dallas Office</h2>
+          <h2 className="mt-0">Contact &amp; Mailing Address</h2>
           <meta itemProp="name" content="WeHelpFinance" />
           <div className="mt-4 grid gap-4 sm:grid-cols-2 text-sm text-muted-foreground">
             <div>

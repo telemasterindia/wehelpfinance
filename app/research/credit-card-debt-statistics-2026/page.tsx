@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "How much credit card debt do Americans have in 2026?",
-    a: "Total US credit card debt exceeded $1.17 trillion in Q1 2026, according to Federal Reserve consumer credit data. This represents the highest level of credit card debt ever recorded and reflects persistent borrowing driven by high costs of living, elevated interest rates, and reduced household savings buffers.",
+    a: "Total US credit card debt exceeded $1.25 trillion in Q1 2026, according to Federal Reserve consumer credit data. This represents the highest level of credit card debt ever recorded and reflects persistent borrowing driven by high costs of living, elevated interest rates, and reduced household savings buffers.",
   },
   {
     q: "What is the average credit card balance per household?",
@@ -143,7 +143,7 @@ export default function Page() {
         executiveSummary={
           <p>
             American credit card debt reached record levels in 2025–2026, with
-            total balances exceeding $1.17 trillion — a figure that would have
+            total balances exceeding $1.25 trillion — a figure that would have
             seemed extraordinary just five years ago. This report synthesizes
             available Federal Reserve data, credit bureau research, and consumer
             finance surveys to provide a comprehensive picture of who is
@@ -156,12 +156,12 @@ export default function Page() {
         content={
           <>
             <h2 id="national-overview">
-              National Credit Card Debt: The $1.17 Trillion Reality
+              National Credit Card Debt: The $1.25 Trillion Reality
             </h2>
             <p>
               Federal Reserve consumer credit data through Q1 2026 shows
               revolving credit — primarily credit card balances — at or near
-              $1.17 trillion outstanding. This figure represents a dramatic
+              $1.25 trillion outstanding. This figure represents a dramatic
               acceleration from pre-pandemic levels: in Q4 2019, total revolving
               credit was approximately $1.1 trillion. A temporary paydown
               occurred during 2020–2021 as pandemic stimulus and reduced
@@ -304,9 +304,9 @@ export default function Page() {
               Impact and What It Means for Consumers
             </h2>
             <p>
-              The $1.17 trillion in outstanding revolving credit is not merely a
+              The $1.25 trillion in outstanding revolving credit is not merely a
               macroeconomic statistic. At a 22%+ average APR, Americans are
-              collectively paying approximately $258 billion per year in credit
+              collectively paying approximately $275 billion per year in credit
               card interest — money that flows from household budgets to card
               issuers rather than to savings, consumption, or investment.
             </p>

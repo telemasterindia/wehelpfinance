@@ -247,10 +247,10 @@ export default function Page() {
               — credit cards become the gap-filler.
             </p>
             <p>
-              Federal Reserve G.19 consumer credit data shows revolving credit
+              Federal Reserve consumer credit data shows revolving credit
               (primarily credit card balances) growing from approximately $1.07
-              trillion in Q1 2021 to approximately $1.17 trillion in Q1 2026 — a
-              9.3% nominal increase. But this average understates the impact on
+              trillion in Q1 2021 to approximately $1.25 trillion in Q1 2026 — an
+              approximately 17% nominal increase. But this average understates the impact on
               the households most affected, because many high-income households
               paid down balances during the pandemic and early recovery. For
               middle-income households, the balance increase was much larger in
