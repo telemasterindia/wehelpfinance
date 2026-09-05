@@ -32,6 +32,7 @@
 
 import type { MetadataRoute } from "next";
 import { ALL_CITY_SLUGS } from "@/lib/cityData";
+import { CITY_GUIDE_SLUGS } from "@/lib/cityGuideData";
 import { STATES } from "@/lib/stateData";
 import { RESEARCH_REPORTS } from "@/lib/researchData";
 import { BLOG_ARTICLES } from "@/lib/blogData";
@@ -109,7 +110,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // City pages — every /debt-settlement/{city} page that actually exists
   // (this is currently the ONLY vertical with city-level pages; see
   // Sprint C report Phase 10 for the approved URL architecture).
-  for (const slug of ALL_CITY_SLUGS) {
+  //
+  // Sprint G.3 added 5 more cities (Miami, Tampa, Orlando, Nashville,
+  // Memphis) built from a separate data source (cityGuideData.ts, not
+  // cityData.ts — see that file's header comment for why) but at the
+  // same /debt-settlement/{city} URL pattern, so both slug lists are
+  // combined here rather than hand-adding 5 more URLs to this file.
+  for (const slug of [...ALL_CITY_SLUGS, ...CITY_GUIDE_SLUGS]) {
     entries.push({
       url: `${BASE_URL}/debt-settlement/${slug}`,
       changeFrequency: "monthly",
