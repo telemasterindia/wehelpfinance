@@ -3,14 +3,9 @@ import { LeadForm, type Category } from "@/components/LeadForm";
 import { FAQ, type FAQItem } from "@/components/FAQ";
 import { ArrowRight, CheckCircle2, User } from "lucide-react";
 import type { ReactNode } from "react";
+import { getAuthorForPath } from "@/lib/authorConfig";
 
 export type { Category };
-
-type Author = {
-  name: string;
-  org: string;
-  years: number;
-};
 
 type RelatedLink = {
   href: string;
@@ -25,7 +20,7 @@ export function ServicePage({
   faqs,
   category,
   children,
-  author,
+  path,
   relatedLinks,
 }: {
   eyebrow: string;
@@ -35,9 +30,18 @@ export function ServicePage({
   faqs: FAQItem[];
   category: Category;
   children?: ReactNode;
-  author?: Author;
+  /** This page's own path, e.g. "/debt-consolidation" — when provided,
+   *  resolves and renders the site's shared author identity
+   *  (src/lib/authorConfig.ts). Sprint E: previously each page hardcoded
+   *  its own {name, org, years} object naming a specific individual,
+   *  bypassing the AUTHOR_MODE toggle every other author box on the site
+   *  already respects (and currently defaults to a team identity,
+   *  since that named individual's credentials aren't established
+   *  anywhere else in the site's visible content). */
+  path?: string;
   relatedLinks?: RelatedLink[];
 }) {
+  const author = path ? getAuthorForPath(path) : null;
   return (
     <>
       <section className="relative">
@@ -69,7 +73,7 @@ export function ServicePage({
               <div
                 className="mt-10 flex items-start gap-4 rounded-2xl border border-border bg-card p-5"
                 itemScope
-                itemType="https://schema.org/Person"
+                itemType={author.mode === "expert" ? "https://schema.org/Person" : "https://schema.org/Organization"}
               >
                 <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
                   <User className="h-6 w-6" aria-hidden="true" />
@@ -78,16 +82,13 @@ export function ServicePage({
                   <p className="text-sm font-semibold text-foreground" itemProp="name">
                     {author.name}
                   </p>
-                  <p className="text-xs text-muted-foreground" itemProp="jobTitle">
-                    Founder,{" "}
-                    <span itemProp="worksFor" itemScope itemType="https://schema.org/Organization">
-                      <span itemProp="name">{author.org}</span>
-                    </span>
+                  <p
+                    className="text-xs text-muted-foreground"
+                    itemProp={author.mode === "expert" ? "jobTitle" : "description"}
+                  >
+                    {author.role}
                   </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {author.years}+ years in US financial services lead generation. Connecting Americans with
-                    vetted debt relief and financial recovery specialists since 2005.
-                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">{author.description}</p>
                 </div>
               </div>
             )}

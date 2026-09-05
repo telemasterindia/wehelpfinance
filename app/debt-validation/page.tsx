@@ -37,11 +37,11 @@ const FAQS = [
   },
   {
     q: "How long does a debt collector have to respond to a validation request?",
-    a: "The FDCPA requires debt collectors to stop all collection activity until they provide the requested validation. There is no specific deadline imposed on collectors to respond, but they cannot continue contacting you or reporting the debt to credit bureaus until they have provided adequate validation.",
+    a: "The FDCPA does not set a specific deadline for a collector to respond. However, once you dispute the debt or request validation in writing within the 30-day window, the collector generally must stop collection activity — including calling you and reporting new negative information about the debt to credit bureaus — until they provide adequate validation. Existing reporting may continue or be marked as disputed; specifics can depend on your situation, so verify with a consumer rights attorney or the CFPB if you have questions.",
   },
   {
     q: "What happens if a debt collector cannot validate the debt?",
-    a: "If a debt collector cannot or does not validate a debt after a proper written request, they must cease all collection activity on that account. They cannot continue calling you, sending letters, or reporting the debt to credit bureaus. If they continue collection activity without validating, you may have grounds to sue them under the FDCPA.",
+    a: "If a debt collector cannot or does not validate a debt after a proper written request made within the 30-day window, they generally must cease collection activity on that account, including calling you, sending letters, or reporting new negative information about it to credit bureaus. If they continue collection activity without validating, you may have grounds to file a complaint or consult an attorney about your options under the FDCPA — state law and the specific facts of your case can affect the outcome.",
   },
   {
     q: "Does requesting debt validation hurt my credit?",

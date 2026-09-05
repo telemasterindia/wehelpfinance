@@ -22,6 +22,16 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
+      {/* Sprint E: this page previously carried its own second, duplicate
+          Organization JSON-LD block — the canonical one (with the same
+          address/contactPoint/logo, plus the foundingDate this page's own
+          visible text supports) already renders site-wide from
+          app/layout.tsx via organizationJsonLd(). It also included a
+          `founder` name that appeared in no visible page content anywhere
+          on the site; removed rather than carried forward — see Sprint E
+          report for the business-decision item on crediting a named
+          founder if the business confirms it and adds visible text to
+          match. */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -31,34 +41,6 @@ export default function Page() {
               { name: "About", path: "https://www.wehelpfinance.com/about" },
             ]),
           ),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: "WeHelpFinance",
-            url: "https://www.wehelpfinance.com",
-            description:
-              "Consumer financial education and connection platform operated by Telemaster India (TMI)",
-            foundingDate: "2005",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "539 W. Commerce St #4251",
-              addressLocality: "Dallas",
-              addressRegion: "TX",
-              postalCode: "75208",
-              addressCountry: "US",
-            },
-            contactPoint: {
-              "@type": "ContactPoint",
-              telephone: "+1-718-360-4806",
-              contactType: "customer service",
-            },
-            founder: { "@type": "Person", name: "Amit Chadha" },
-          }),
         }}
       />
 
