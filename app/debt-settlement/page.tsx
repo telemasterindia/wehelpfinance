@@ -15,6 +15,7 @@ import { FAQ, type FAQItem } from "@/components/FAQ";
 import { LeadForm } from "@/components/LeadForm";
 import { TrustSignals } from "@/components/TrustSignals";
 import { CITIES } from "@/lib/cityData";
+import { CITY_GUIDES } from "@/lib/cityGuideData";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/schema";
 import { ArrowRight, Calculator, CheckCircle2, MapPin } from "lucide-react";
 
@@ -72,12 +73,21 @@ const FAQS: FAQItem[] = [
   },
 ];
 
-const CITY_LINKS = Object.values(CITIES)
-  .map((city) => ({
+// Sprint G.3: the 5 new city guide pages (Miami, Tampa, Orlando,
+// Nashville, Memphis) live in a separate data source (cityGuideData.ts,
+// not cityData.ts — see that file's header comment) but are the same
+// /debt-settlement/{city} URL pattern, so both are combined into one
+// link list here rather than duplicating this section.
+const CITY_LINKS = [
+  ...Object.values(CITIES).map((city) => ({
     href: `/debt-settlement/${city.slug}`,
     label: `${city.city}, ${city.stateAbbr}`,
-  }))
-  .sort((a, b) => a.label.localeCompare(b.label));
+  })),
+  ...Object.values(CITY_GUIDES).map((city) => ({
+    href: `/debt-settlement/${city.slug}`,
+    label: `${city.city}, ${city.stateAbbr}`,
+  })),
+].sort((a, b) => a.label.localeCompare(b.label));
 
 const RELATED_LINKS = [
   {
