@@ -34,6 +34,7 @@ import {
 } from "@/lib/calculators/debtPayoff";
 import { trackToolEvent } from "@/lib/calculators/track";
 import { InlineConsultationCard } from "@/components/shared/InlineConsultationCard";
+import { ResultsWithConsultation } from "@/components/tools/ResultsWithConsultation";
 import { ToolReportActions } from "@/components/tools/ToolReportActions";
 import { reportDateLabel } from "@/lib/calculators/report";
 import { ToolField } from "@/components/tools/ToolField";
@@ -145,8 +146,8 @@ export function DebtSettlementCalculator() {
     : null;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_420px] lg:items-start">
-      {/* ══════════════ LEFT — Inputs ══════════════ */}
+    <div className="space-y-8">
+      {/* ══════════════ Inputs (full width — Sprint D) ══════════════ */}
       <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
         <h2 className="!m-0 font-display text-xl text-foreground">
           Your situation
@@ -285,79 +286,20 @@ export function DebtSettlementCalculator() {
             {inputError}
           </p>
         )}
-
-        {/* Charts — inside left column, below inputs */}
-        {result && (
-          <div className="mt-6 space-y-6">
-            <div>
-              <h3 className="font-display text-lg text-foreground">
-                Settlement vs. keep paying minimums
-              </h3>
-              <p className="mb-4 mt-1 text-sm text-muted-foreground">
-                Total cost of each path from today.
-              </p>
-              <CostBars
-                ariaLabel="Cost comparison between debt settlement and continuing minimum payments"
-                items={[
-                  {
-                    label: "Your current debt",
-                    value: inputs!.totalDebt,
-                    tone: "muted",
-                  },
-                  {
-                    label: `Settlement path (${fmtMonths(result.months)})`,
-                    value: result.totalCost,
-                    tone: "primary",
-                    note: `${fmtUSD(result.settlementAmount)} to creditors + ${fmtUSD(result.programFees)} fees`,
-                  },
-                  result.baseline.payable
-                    ? {
-                        label: `Keep paying ${fmtUSD(inputs!.currentMonthlyPayments)}/mo (${fmtMonths(result.baseline.months)})`,
-                        value: result.baseline.totalPaid,
-                        tone: "destructive" as const,
-                        note: `${fmtUSD(result.baseline.totalInterest)} of that is interest`,
-                      }
-                    : {
-                        label: "Keep paying current amount",
-                        value: inputs!.totalDebt,
-                        tone: "destructive" as const,
-                        note: result.baseline.reason ?? "Baseline unavailable",
-                      },
-                ]}
-              />
-            </div>
-            <div>
-              <h3 className="font-display text-lg text-foreground">
-                Where every dollar goes
-              </h3>
-              <p className="mb-4 mt-1 text-sm text-muted-foreground">
-                Your {fmtUSD(inputs!.totalDebt)} debt, split across the
-                settlement path.
-              </p>
-              <SavingsBreakdown
-                totalDebt={inputs!.totalDebt}
-                settlementAmount={result.settlementAmount}
-                programFees={result.programFees}
-                netSavings={result.netSavings}
-              />
-            </div>
-          </div>
-        )}
       </div>
 
-      {/* ══════════════ RIGHT — Results (sticky desktop) ══════════════ */}
-      <div className="lg:sticky lg:top-24 space-y-6">
+      {/* ══════════════ Results + sticky consultation rail (Sprint D) ══════════════
+          Used on both /debt-settlement and /debt-settlement-calculator via
+          this one shared component. */}
+      <ResultsWithConsultation
+        form={<InlineConsultationCard toolName="debt_settlement" source="debt_settlement_calculator" />}
+        report={
+          <>
         <div aria-live="polite" className="sr-only">
           {result
             ? `Estimated settlement ${fmtUSD(result.settlementAmount)}, total cost ${fmtUSD(result.totalCost)}, net savings ${fmtUSD(result.netSavings)}, over ${fmtMonths(result.months)}.`
             : "Enter your debt details to see your settlement estimate."}
         </div>
-
-        {/* Sprint B — always-visible consultation card (Phase 2/3): never
-            gated on a result existing, replaces the old bottom-of-column
-            Call now / Get free help block. Used on both /debt-settlement
-            and /debt-settlement-calculator via this one shared component. */}
-        <InlineConsultationCard toolName="debt_settlement" source="debt_settlement_calculator" />
 
         {!result ? (
           <div className="rounded-3xl border border-dashed border-border bg-card/60 p-8 text-center">
@@ -466,6 +408,63 @@ export function DebtSettlementCalculator() {
               </p>
             </div>
 
+            {/* Charts — relocated here (Sprint D) so they're part of the
+                report beside the sticky form. */}
+            <div className="space-y-6">
+              <div>
+                <h3 className="font-display text-lg text-foreground">
+                  Settlement vs. keep paying minimums
+                </h3>
+                <p className="mb-4 mt-1 text-sm text-muted-foreground">
+                  Total cost of each path from today.
+                </p>
+                <CostBars
+                  ariaLabel="Cost comparison between debt settlement and continuing minimum payments"
+                  items={[
+                    {
+                      label: "Your current debt",
+                      value: inputs!.totalDebt,
+                      tone: "muted",
+                    },
+                    {
+                      label: `Settlement path (${fmtMonths(result.months)})`,
+                      value: result.totalCost,
+                      tone: "primary",
+                      note: `${fmtUSD(result.settlementAmount)} to creditors + ${fmtUSD(result.programFees)} fees`,
+                    },
+                    result.baseline.payable
+                      ? {
+                          label: `Keep paying ${fmtUSD(inputs!.currentMonthlyPayments)}/mo (${fmtMonths(result.baseline.months)})`,
+                          value: result.baseline.totalPaid,
+                          tone: "destructive" as const,
+                          note: `${fmtUSD(result.baseline.totalInterest)} of that is interest`,
+                        }
+                      : {
+                          label: "Keep paying current amount",
+                          value: inputs!.totalDebt,
+                          tone: "destructive" as const,
+                          note: result.baseline.reason ?? "Baseline unavailable",
+                        },
+                  ]}
+                />
+              </div>
+              <div>
+                <h3 className="font-display text-lg text-foreground">
+                  Where every dollar goes
+                </h3>
+                <p className="mb-4 mt-1 text-sm text-muted-foreground">
+                  Your {fmtUSD(inputs!.totalDebt)} debt, split across the
+                  settlement path.
+                </p>
+                <SavingsBreakdown
+                  totalDebt={inputs!.totalDebt}
+                  settlementAmount={result.settlementAmount}
+                  programFees={result.programFees}
+                  netSavings={result.netSavings}
+                />
+              </div>
+            </div>
+
             <ToolReportActions
               data={{
                 toolSlug: "debt_settlement",
@@ -525,7 +524,9 @@ export function DebtSettlementCalculator() {
             </details>
           </div>
         )}
-      </div>
+          </>
+        }
+      />
     </div>
   );
 }

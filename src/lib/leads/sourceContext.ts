@@ -83,8 +83,12 @@ export const LEAD_SOURCE_CONTEXT: Record<string, LeadSourceContext> = {
   consumer_rights_wizard: {
     label: "Consumer Rights & Debt Options Wizard",
     category: "debt-relief",
-    // Not in Sprint B's named calculator set — no inline card added there;
-    // fields left unset intentionally.
+    // Sprint D Phase 6: the Wizard was the one tool Sprint B left without
+    // an inline card (it wasn't in that sprint's named 9). Copy below
+    // mirrors the SoftCTA text it replaces.
+    inlineHeading: "Want to Talk Through Your Situation?",
+    inlineDescription: "Share a few details and a specialist can help you understand which options actually fit your situation — free and confidential.",
+    inlineCta: "Discuss My Options",
   },
   dti_calculator: {
     label: "DTI Calculator",

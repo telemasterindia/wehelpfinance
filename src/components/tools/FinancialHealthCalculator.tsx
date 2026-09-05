@@ -31,6 +31,7 @@ import { ToolSelect } from "@/components/tools/ToolSelect";
 import { StatCard } from "@/components/tools/ToolCharts";
 import { NoticeBox } from "@/components/tools/ResultBlocks";
 import { InlineConsultationCard } from "@/components/shared/InlineConsultationCard";
+import { ResultsWithConsultation } from "@/components/tools/ResultsWithConsultation";
 import { FinancialHealthGauge } from "@/components/tools/FinancialHealthGauge";
 import { ToolReportActions } from "@/components/tools/ToolReportActions";
 import { reportDateLabel, type ToolReportData } from "@/lib/calculators/report";
@@ -196,8 +197,11 @@ export function FinancialHealthCalculator() {
   }, [result, inputs, creditBand]);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      {/* ── Inputs ── */}
+    <div className="space-y-8">
+      {/* ── Inputs (full width — Sprint D: the calculator stands on its
+          own row now, so the report below has room for a proper sticky
+          consultation rail instead of competing with the input column
+          for width). ── */}
       <div className="print:hidden">
         <div className="rounded-3xl border border-border bg-card p-6 shadow-sm">
           <h2 className="font-display text-xl text-foreground">Your financial picture</h2>
@@ -261,18 +265,19 @@ export function FinancialHealthCalculator() {
         </div>
       </div>
 
-      {/* ── Results ── */}
-      <div className="space-y-5">
+      {/* ── Results + sticky consultation rail (Sprint D Phase 5): the
+          form now sits beside the REPORT, not beside the inputs, and
+          stays sticky while the report scrolls — see
+          ResultsWithConsultation for why. ── */}
+      <ResultsWithConsultation
+        form={<InlineConsultationCard toolName="financial_health" source="financial_health_calculator" />}
+        report={
+          <>
         <div aria-live="polite" className="sr-only">
           {result
             ? `Financial Health Score ${result.score} out of 100, grade ${GRADE_LABELS[result.grade]}.${simResult ? ` Simulated score ${simResult.score}.` : ""}`
             : invalidReason ?? ""}
         </div>
-
-        {/* Sprint B — always-visible consultation card (Phase 2/3): never
-            gated on a result existing, replaces the trailing SoftCTA
-            (Phase 9 — one conversion surface, not two competing ones). */}
-        <InlineConsultationCard toolName="financial_health" source="financial_health_calculator" />
 
         {!result && (
           <NoticeBox tone="neutral">
@@ -478,7 +483,9 @@ export function FinancialHealthCalculator() {
             {reportData && <ToolReportActions data={reportData} />}
           </>
         )}
-      </div>
+          </>
+        }
+      />
     </div>
   );
 }

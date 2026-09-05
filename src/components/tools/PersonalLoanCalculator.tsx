@@ -55,6 +55,7 @@ import {
 import { DtiMeter, type MeterZone } from "@/components/tools/DtiMeter";
 import { HeroStat, NoticeBox } from "@/components/tools/ResultBlocks";
 import { InlineConsultationCard } from "@/components/shared/InlineConsultationCard";
+import { ResultsWithConsultation } from "@/components/tools/ResultsWithConsultation";
 import { ToolReportActions } from "@/components/tools/ToolReportActions";
 import { reportDateLabel, type ToolReportData } from "@/lib/calculators/report";
 import { ChevronDown } from "lucide-react";
@@ -302,8 +303,8 @@ export function PersonalLoanCalculator() {
   }, [result]);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      {/* ── Inputs ── */}
+    <div className="space-y-8">
+      {/* ── Inputs (full width — Sprint D) ── */}
       <div className="print:hidden">
         <div className="rounded-3xl border border-border bg-card p-6 shadow-sm">
           <h2 className="font-display text-xl text-foreground">
@@ -490,18 +491,16 @@ export function PersonalLoanCalculator() {
         </div>
       </div>
 
-      {/* ── Results ── */}
-      <div className="space-y-5">
+      {/* ── Results + sticky consultation rail (Sprint D) ── */}
+      <ResultsWithConsultation
+        form={<InlineConsultationCard toolName="personal_loan" source="personal_loan_calculator" />}
+        report={
+          <>
         <div aria-live="polite" className="sr-only">
           {result
             ? `Estimated qualification ${QUALIFICATION_LABELS[result.qualification]}. Estimated payment ${fmtUSD(result.paymentTyp)} per month.`
             : (invalidReason ?? "")}
         </div>
-
-        {/* Sprint B — always-visible consultation card (Phase 2/3): never
-            gated on a result existing, replaces the trailing SoftCTA
-            (Phase 9 — one conversion surface, not two competing ones). */}
-        <InlineConsultationCard toolName="personal_loan" source="personal_loan_calculator" />
 
         {!result && (
           <NoticeBox tone="neutral">
@@ -686,7 +685,9 @@ export function PersonalLoanCalculator() {
             {reportData && <ToolReportActions data={reportData} />}
           </>
         )}
-      </div>
+          </>
+        }
+      />
     </div>
   );
 }
