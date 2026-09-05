@@ -21,9 +21,11 @@ import {
 } from "@/lib/wizards/consumerRightsWizard";
 import { trackToolEvent } from "@/lib/calculators/track";
 import { DecisionStepper } from "@/components/tools/DecisionStepper";
-import { NoticeBox, SoftCTA } from "@/components/tools/ResultBlocks";
+import { NoticeBox } from "@/components/tools/ResultBlocks";
 import { StatCard } from "@/components/tools/ToolCharts";
 import { ToolReportActions } from "@/components/tools/ToolReportActions";
+import { ResultsWithConsultation } from "@/components/tools/ResultsWithConsultation";
+import { InlineConsultationCard } from "@/components/shared/InlineConsultationCard";
 import { reportDateLabel, type ToolReportData } from "@/lib/calculators/report";
 import Link from "next/link";
 import { FileText, Pencil, CheckCircle2 } from "lucide-react";
@@ -113,9 +115,9 @@ export function ConsumerRightsWizard() {
   }, [result]);
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div>
       {phase === "wizard" && (
-        <>
+        <div className="mx-auto max-w-3xl">
           <DecisionStepper
             steps={steps}
             answers={answers}
@@ -128,11 +130,20 @@ export function ConsumerRightsWizard() {
           <p className="mt-3 text-center text-xs text-muted-foreground">
             Educational guidance only — never legal advice, never a promise of any outcome.
           </p>
-        </>
+        </div>
       )}
 
+      {/* Sprint D Phase 6: the Wizard's result architecture (a single
+          educational report, not a live-updating numeric calculator)
+          reuses the same ResultsWithConsultation rail as every other
+          tool — the form now sits immediately beside the guidance
+          instead of being buried below 8 sections of content in a
+          bottom-of-page SoftCTA. */}
       {phase === "results" && result && (
-        <div className="space-y-5">
+        <ResultsWithConsultation
+          form={<InlineConsultationCard toolName="consumer_rights" source="consumer_rights_wizard" />}
+          report={
+            <>
           <div className="flex items-start justify-between gap-3">
             <h3
               ref={resultsHeadingRef}
@@ -291,15 +302,9 @@ export function ConsumerRightsWizard() {
           </div>
 
           {reportData && <ToolReportActions data={reportData} />}
-
-          <SoftCTA
-            heading="Want to talk through your situation with a person?"
-            body="Walk through your options, the education above, and what fits your goals with a specialist — free and confidential."
-            tool="consumer_rights"
-            source="consumer_rights_wizard"
-            category="debt-relief"
-          />
-        </div>
+            </>
+          }
+        />
       )}
 
       {/* Document Center — full catalog, reusable dashed-card pattern */}

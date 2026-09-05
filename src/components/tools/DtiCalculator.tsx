@@ -49,6 +49,7 @@ import { DtiMeter, IncomeAllocationBar } from "@/components/tools/DtiMeter";
 import type { MeterZone } from "@/components/tools/DtiMeter";
 import { HeroStat, NoticeBox } from "@/components/tools/ResultBlocks";
 import { InlineConsultationCard } from "@/components/shared/InlineConsultationCard";
+import { ResultsWithConsultation } from "@/components/tools/ResultsWithConsultation";
 
 const METER_ZONES: MeterZone[] = DTI_BANDS.map((b) => ({
   max: b.max === Infinity ? METER_CAP : b.max,
@@ -210,8 +211,8 @@ export function DtiCalculator() {
       : "Monthly rent";
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_420px] lg:items-start">
-      {/* ══════════════ LEFT — Inputs ══════════════ */}
+    <div className="space-y-8">
+      {/* ══════════════ Inputs (full width — Sprint D) ══════════════ */}
       <div>
         <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
           {/* Mode toggle */}
@@ -465,154 +466,18 @@ export function DtiCalculator() {
             </div>
           )}
         </div>
-
-        {/* Charts + what-if — left column, below inputs (platform layout) */}
-        {result && (
-          <div className="mt-6 space-y-6">
-            <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
-              <h3 className="!mt-0 font-display text-lg text-foreground">
-                Your monthly debt vs. lender ceilings
-              </h3>
-              <p className="mb-4 mt-1 text-sm text-muted-foreground">
-                The same thresholds, translated into dollars per month.
-              </p>
-              <CostBars
-                ariaLabel="Your total monthly debt compared with the maximum allowed at common DTI thresholds"
-                items={[
-                  {
-                    label: "Your total monthly debt",
-                    value: result.totalMonthlyDebt,
-                    tone: "primary",
-                  },
-                  ...result.gaps.map((g) => ({
-                    label: `Max at ${g.target}% DTI`,
-                    value: g.maxTotalDebt,
-                    tone: "muted" as const,
-                    note:
-                      g.headroom !== null
-                        ? `${fmtUSD(g.headroom)}/mo headroom`
-                        : `reduce by ${fmtUSD(g.reductionNeeded ?? 0)}/mo to reach`,
-                  })),
-                ]}
-              />
-            </div>
-
-            <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
-              <h3 className="!mt-0 font-display text-lg text-foreground">
-                Where your income goes
-              </h3>
-              <p className="mb-4 mt-1 text-sm text-muted-foreground">
-                Gross monthly income of {fmtUSD(result.gmi)}, split by
-                obligation.
-              </p>
-              <IncomeAllocationBar
-                housingPct={result.allocation.housingPct}
-                otherPct={result.allocation.otherPct}
-                remainingPct={result.allocation.remainingPct}
-              />
-            </div>
-
-            {/* What-if analysis */}
-            <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
-              <h3 className="!mt-0 font-display text-lg text-foreground">
-                What-if scenarios
-              </h3>
-              <p className="mb-4 mt-1 text-sm text-muted-foreground">
-                Test a change — results update instantly.
-              </p>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <ToolField
-                    id="dti-wif-remove"
-                    label="Pay off a debt with this monthly payment"
-                    prefix="$"
-                    value={wifRemove}
-                    onChange={(e) => setWifRemove(e.target.value)}
-                    placeholder="240"
-                  />
-                  {wifRemoveRes && (
-                    <p className="mt-2 text-sm text-foreground">
-                      New DTI:{" "}
-                      <strong>{wifRemoveRes.backEnd.toFixed(1)}%</strong> (
-                      {wifRemoveRes.band.label})
-                      <span className="text-success">
-                        {" "}
-                        · {wifRemoveRes.delta.toFixed(1)} pts
-                      </span>
-                    </p>
-                  )}
-                </div>
-                <div>
-                  <ToolField
-                    id="dti-wif-income"
-                    label="Add gross monthly income"
-                    prefix="$"
-                    value={wifIncome}
-                    onChange={(e) => setWifIncome(e.target.value)}
-                    placeholder="500"
-                  />
-                  {wifIncomeRes && (
-                    <p className="mt-2 text-sm text-foreground">
-                      New DTI:{" "}
-                      <strong>{wifIncomeRes.backEnd.toFixed(1)}%</strong> (
-                      {wifIncomeRes.band.label})
-                      <span className="text-success">
-                        {" "}
-                        · {wifIncomeRes.delta.toFixed(1)} pts
-                      </span>
-                    </p>
-                  )}
-                </div>
-                {mode === "mortgage" && (
-                  <div className="sm:col-span-2">
-                    <div className="max-w-xs">
-                      <ToolField
-                        id="dti-wif-proposed"
-                        label="Try a different proposed payment"
-                        prefix="$"
-                        value={wifProposed}
-                        onChange={(e) => setWifProposed(e.target.value)}
-                        placeholder="1,900"
-                      />
-                    </div>
-                    {wifProposedRes && (
-                      <p className="mt-2 text-sm text-foreground">
-                        New DTI:{" "}
-                        <strong>{wifProposedRes.backEnd.toFixed(1)}%</strong> (
-                        {wifProposedRes.band.label})
-                        <span
-                          className={
-                            wifProposedRes.delta <= 0
-                              ? "text-success"
-                              : "text-destructive"
-                          }
-                        >
-                          {" "}
-                          · {wifProposedRes.delta > 0 ? "+" : ""}
-                          {wifProposedRes.delta.toFixed(1)} pts
-                        </span>
-                      </p>
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
       </div>
 
-      {/* ══════════════ RIGHT — Results (sticky desktop) ══════════════ */}
-      <div className="lg:sticky lg:top-24 space-y-6">
+      {/* ══════════════ Results + sticky consultation rail (Sprint D) ══════════════ */}
+      <ResultsWithConsultation
+        form={<InlineConsultationCard toolName="dti" source="dti_calculator" />}
+        report={
+          <>
         <div aria-live="polite" className="sr-only">
           {result
             ? `Your back-end debt-to-income ratio is ${result.backEnd.toFixed(1)} percent — ${result.band.label}.`
             : "Enter your income and monthly debts to see your DTI."}
         </div>
-
-        {/* Sprint B — always-visible consultation card (Phase 2/3): never
-            gated on a result existing, replaces the trailing SoftCTA
-            (Phase 9 — one conversion surface, not two competing ones). */}
-        <InlineConsultationCard toolName="dti" source="dti_calculator" />
 
         {!result ? (
           <div className="rounded-3xl border border-dashed border-border bg-card/60 p-8 text-center">
@@ -795,6 +660,139 @@ export function DtiCalculator() {
               )}
             </div>
 
+            {/* Charts + what-if — relocated here (Sprint D) so they're
+                part of the report beside the sticky form. */}
+            <div className="space-y-6">
+              <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
+                <h3 className="!mt-0 font-display text-lg text-foreground">
+                  Your monthly debt vs. lender ceilings
+                </h3>
+                <p className="mb-4 mt-1 text-sm text-muted-foreground">
+                  The same thresholds, translated into dollars per month.
+                </p>
+                <CostBars
+                  ariaLabel="Your total monthly debt compared with the maximum allowed at common DTI thresholds"
+                  items={[
+                    {
+                      label: "Your total monthly debt",
+                      value: result.totalMonthlyDebt,
+                      tone: "primary",
+                    },
+                    ...result.gaps.map((g) => ({
+                      label: `Max at ${g.target}% DTI`,
+                      value: g.maxTotalDebt,
+                      tone: "muted" as const,
+                      note:
+                        g.headroom !== null
+                          ? `${fmtUSD(g.headroom)}/mo headroom`
+                          : `reduce by ${fmtUSD(g.reductionNeeded ?? 0)}/mo to reach`,
+                    })),
+                  ]}
+                />
+              </div>
+
+              <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
+                <h3 className="!mt-0 font-display text-lg text-foreground">
+                  Where your income goes
+                </h3>
+                <p className="mb-4 mt-1 text-sm text-muted-foreground">
+                  Gross monthly income of {fmtUSD(result.gmi)}, split by
+                  obligation.
+                </p>
+                <IncomeAllocationBar
+                  housingPct={result.allocation.housingPct}
+                  otherPct={result.allocation.otherPct}
+                  remainingPct={result.allocation.remainingPct}
+                />
+              </div>
+
+              {/* What-if analysis */}
+              <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
+                <h3 className="!mt-0 font-display text-lg text-foreground">
+                  What-if scenarios
+                </h3>
+                <p className="mb-4 mt-1 text-sm text-muted-foreground">
+                  Test a change — results update instantly.
+                </p>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <ToolField
+                      id="dti-wif-remove"
+                      label="Pay off a debt with this monthly payment"
+                      prefix="$"
+                      value={wifRemove}
+                      onChange={(e) => setWifRemove(e.target.value)}
+                      placeholder="240"
+                    />
+                    {wifRemoveRes && (
+                      <p className="mt-2 text-sm text-foreground">
+                        New DTI:{" "}
+                        <strong>{wifRemoveRes.backEnd.toFixed(1)}%</strong> (
+                        {wifRemoveRes.band.label})
+                        <span className="text-success">
+                          {" "}
+                          · {wifRemoveRes.delta.toFixed(1)} pts
+                        </span>
+                      </p>
+                    )}
+                  </div>
+                  <div>
+                    <ToolField
+                      id="dti-wif-income"
+                      label="Add gross monthly income"
+                      prefix="$"
+                      value={wifIncome}
+                      onChange={(e) => setWifIncome(e.target.value)}
+                      placeholder="500"
+                    />
+                    {wifIncomeRes && (
+                      <p className="mt-2 text-sm text-foreground">
+                        New DTI:{" "}
+                        <strong>{wifIncomeRes.backEnd.toFixed(1)}%</strong> (
+                        {wifIncomeRes.band.label})
+                        <span className="text-success">
+                          {" "}
+                          · {wifIncomeRes.delta.toFixed(1)} pts
+                        </span>
+                      </p>
+                    )}
+                  </div>
+                  {mode === "mortgage" && (
+                    <div className="sm:col-span-2">
+                      <div className="max-w-xs">
+                        <ToolField
+                          id="dti-wif-proposed"
+                          label="Try a different proposed payment"
+                          prefix="$"
+                          value={wifProposed}
+                          onChange={(e) => setWifProposed(e.target.value)}
+                          placeholder="1,900"
+                        />
+                      </div>
+                      {wifProposedRes && (
+                        <p className="mt-2 text-sm text-foreground">
+                          New DTI:{" "}
+                          <strong>{wifProposedRes.backEnd.toFixed(1)}%</strong> (
+                          {wifProposedRes.band.label})
+                          <span
+                            className={
+                              wifProposedRes.delta <= 0
+                                ? "text-success"
+                                : "text-destructive"
+                            }
+                          >
+                            {" "}
+                            · {wifProposedRes.delta > 0 ? "+" : ""}
+                            {wifProposedRes.delta.toFixed(1)} pts
+                          </span>
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
             <ToolReportActions
               data={{
                 toolSlug: "dti",
@@ -863,7 +861,9 @@ export function DtiCalculator() {
             </details>
           </div>
         )}
-      </div>
+          </>
+        }
+      />
     </div>
   );
 }

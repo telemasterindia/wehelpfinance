@@ -35,6 +35,7 @@ import type {
 } from "@/lib/calculators/debtPayoff";
 import { trackToolEvent } from "@/lib/calculators/track";
 import { InlineConsultationCard } from "@/components/shared/InlineConsultationCard";
+import { ResultsWithConsultation } from "@/components/tools/ResultsWithConsultation";
 import { ToolReportActions } from "@/components/tools/ToolReportActions";
 import { reportDateLabel } from "@/lib/calculators/report";
 import { ToolField } from "@/components/tools/ToolField";
@@ -198,8 +199,8 @@ export function DebtPayoffCalculator() {
     : null;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_400px] lg:items-start">
-      {/* ══════════════════ LEFT — Inputs ══════════════════ */}
+    <div className="space-y-8">
+      {/* ══════════════════ Inputs (full width — Sprint D) ══════════════════ */}
       <div>
         <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
           <div className="mb-4 flex items-center justify-between gap-3">
@@ -397,53 +398,19 @@ export function DebtPayoffCalculator() {
               </p>
             )}
         </div>
-
-        {/* Charts — render only once there's a plan */}
-        {plan && snowPlan && avaPlan && (
-          <div className="mt-6 space-y-6">
-            <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
-              <h3 className="!mt-0 font-display text-lg text-foreground">
-                Balance reduction over time
-              </h3>
-              <p className="mb-4 mt-1 text-sm text-muted-foreground">
-                Both strategies compared — the solid line is your selected
-                method.
-              </p>
-              <BalanceChart
-                snowball={snowPlan.balanceByMonth}
-                avalanche={avaPlan.balanceByMonth}
-                selected={strategy}
-              />
-            </div>
-
-            <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
-              <h3 className="!mt-0 font-display text-lg text-foreground">
-                Debt elimination timeline
-              </h3>
-              <p className="mb-4 mt-1 text-sm text-muted-foreground">
-                The order your debts disappear with the{" "}
-                {strategy === "snowball" ? "Snowball" : "Avalanche"} method.
-              </p>
-              <DebtTimeline debts={plan.debts} totalMonths={plan.months} />
-            </div>
-          </div>
-        )}
       </div>
 
-      {/* ══════════════════ RIGHT — Results (sticky on desktop) ══════════════════ */}
-      <div className="lg:sticky lg:top-24 space-y-6">
+      {/* ══════════════════ Results + sticky consultation rail (Sprint D) ══════════════════ */}
+      <ResultsWithConsultation
+        form={<InlineConsultationCard toolName="debt_payoff" source="debt_payoff_calculator" />}
+        report={
+          <>
         {/* Screen-reader live summary */}
         <div aria-live="polite" className="sr-only">
           {plan
             ? `Debt-free in ${fmtMonths(plan.months)}, around ${payoffDateLabel(plan.months)}. Total interest ${fmtUSD(plan.totalInterest)}.`
             : "Enter your debts to see your payoff plan."}
         </div>
-
-        {/* Sprint B — always-visible consultation card, never gated on a
-            result existing (Phase 2/3). Replaces the old bottom-of-column
-            "Call now / Get free help" CTA (Phase 9 — one conversion
-            surface, not two competing ones). */}
-        <InlineConsultationCard toolName="debt_payoff" source="debt_payoff_calculator" />
 
         {!plan ? (
           <div className="rounded-3xl border border-dashed border-border bg-card/60 p-8 text-center">
@@ -562,6 +529,39 @@ export function DebtPayoffCalculator() {
               </div>
             )}
 
+            {/* Charts — relocated here (Sprint D) so they're part of the
+                report beside the sticky form, not stranded in the input
+                column above the fold. */}
+            {plan && snowPlan && avaPlan && (
+              <div className="space-y-6">
+                <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
+                  <h3 className="!mt-0 font-display text-lg text-foreground">
+                    Balance reduction over time
+                  </h3>
+                  <p className="mb-4 mt-1 text-sm text-muted-foreground">
+                    Both strategies compared — the solid line is your selected
+                    method.
+                  </p>
+                  <BalanceChart
+                    snowball={snowPlan.balanceByMonth}
+                    avalanche={avaPlan.balanceByMonth}
+                    selected={strategy}
+                  />
+                </div>
+
+                <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
+                  <h3 className="!mt-0 font-display text-lg text-foreground">
+                    Debt elimination timeline
+                  </h3>
+                  <p className="mb-4 mt-1 text-sm text-muted-foreground">
+                    The order your debts disappear with the{" "}
+                    {strategy === "snowball" ? "Snowball" : "Avalanche"} method.
+                  </p>
+                  <DebtTimeline debts={plan.debts} totalMonths={plan.months} />
+                </div>
+              </div>
+            )}
+
             {plan && (
               <ToolReportActions
                 data={{
@@ -609,7 +609,9 @@ export function DebtPayoffCalculator() {
             )}
           </div>
         )}
-      </div>
+          </>
+        }
+      />
     </div>
   );
 }

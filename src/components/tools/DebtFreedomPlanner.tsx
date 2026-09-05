@@ -33,6 +33,7 @@ import { CostBars } from "@/components/tools/ComparisonCharts";
 import { CompareTable, type CompareColumn, type CompareRow } from "@/components/tools/CompareTable";
 import { NoticeBox } from "@/components/tools/ResultBlocks";
 import { InlineConsultationCard } from "@/components/shared/InlineConsultationCard";
+import { ResultsWithConsultation } from "@/components/tools/ResultsWithConsultation";
 import { DebtFreedomTimeline } from "@/components/tools/DebtFreedomTimeline";
 import { ToolReportActions } from "@/components/tools/ToolReportActions";
 import { reportDateLabel, type ToolReportData } from "@/lib/calculators/report";
@@ -241,8 +242,8 @@ export function DebtFreedomPlanner() {
   }, [result, recommended, inputs, goal]);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      {/* ── Inputs ── */}
+    <div className="space-y-8">
+      {/* ── Inputs (full width — Sprint D) ── */}
       <div className="print:hidden">
         <div className="rounded-3xl border border-border bg-card p-6 shadow-sm">
           <h2 className="font-display text-xl text-foreground">Your debt picture — and your goal</h2>
@@ -294,18 +295,16 @@ export function DebtFreedomPlanner() {
         </div>
       </div>
 
-      {/* ── Results ── */}
-      <div className="space-y-5">
+      {/* ── Results + sticky consultation rail (Sprint D) ── */}
+      <ResultsWithConsultation
+        form={<InlineConsultationCard toolName="debt_freedom" source="debt_freedom_planner" />}
+        report={
+          <>
         <div aria-live="polite" className="sr-only">
           {result && recommended
             ? `Best strategy for your goal: ${recommended.name}. ${recommended.months !== null ? `Debt free in ${fmtMonths(recommended.months)}.` : ""}${simResult && simRecommended?.months != null ? ` Simulated: debt free in ${fmtMonths(simRecommended.months)}.` : ""}`
             : invalidReason ?? ""}
         </div>
-
-        {/* Sprint B — always-visible consultation card (Phase 2/3): never
-            gated on a result existing, replaces the trailing SoftCTA
-            (Phase 9 — one conversion surface, not two competing ones). */}
-        <InlineConsultationCard toolName="debt_freedom" source="debt_freedom_planner" />
 
         {!result && (
           <NoticeBox tone="neutral">
@@ -486,7 +485,9 @@ export function DebtFreedomPlanner() {
             {reportData && <ToolReportActions data={reportData} />}
           </>
         )}
-      </div>
+          </>
+        }
+      />
     </div>
   );
 }

@@ -52,6 +52,7 @@ import type {
 } from "@/components/tools/CompareTable";
 import { HeroStat, NoticeBox } from "@/components/tools/ResultBlocks";
 import { InlineConsultationCard } from "@/components/shared/InlineConsultationCard";
+import { ResultsWithConsultation } from "@/components/tools/ResultsWithConsultation";
 
 const IMPACT_LABEL: Record<ImpactLevel, string> = {
   none: "None",
@@ -275,8 +276,8 @@ export function DebtSolutionsComparison() {
     : [];
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_400px] lg:items-start">
-      {/* ══════════════ LEFT — Inputs + comparison ══════════════ */}
+    <div className="space-y-8">
+      {/* ══════════════ Inputs (full width — Sprint D) ══════════════ */}
       <div>
         <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
           <h2 className="!m-0 font-display text-xl text-foreground">
@@ -375,9 +376,108 @@ export function DebtSolutionsComparison() {
             </div>
           )}
         </div>
+      </div>
 
-        {result && (
-          <div className="mt-6 space-y-6">
+      {/* ══════════════ Results + sticky consultation rail (Sprint D) ══════════════
+          Verdict, comparison table, and supporting detail are combined
+          into one report beside the sticky form — previously the table/
+          bars/details lived in the left (input) column while the verdict
+          lived in the right (form) column, so neither was a coherent
+          "report beside the form." ══════════════ */}
+      <ResultsWithConsultation
+        form={<InlineConsultationCard toolName="debt_solutions" source="debt_solutions_comparison" />}
+        report={
+          <>
+        <div aria-live="polite" className="sr-only">
+          {result
+            ? `Best fit for your goal: ${result.recommendation.name}. ${result.recommendation.reason}`
+            : "Enter your situation to compare debt solutions."}
+        </div>
+
+        {!result ? (
+          <div className="rounded-3xl border border-dashed border-border bg-card/60 p-8 text-center">
+            <Sparkles
+              className="mx-auto h-8 w-8 text-primary/50"
+              aria-hidden="true"
+            />
+            <p className="mt-3 font-display text-lg text-foreground">
+              Your comparison appears here
+            </p>
+            <p className="mt-1.5 text-sm text-muted-foreground">
+              Fill in your debt, income, credit range, status, and goal — all
+              five paths compare live.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-5">
+            {/* Verdict */}
+            <HeroStat
+              eyebrow="Best fit for your goal"
+              value={result.recommendation.name}
+              sub={GOAL_OPTIONS.find((g) => g.value === inputs?.goal)?.label}
+            />
+
+            <div className="rounded-2xl border border-border bg-card p-4 text-sm leading-relaxed text-muted-foreground">
+              {result.recommendation.reason}
+              <Link
+                href={result.recommendation.href}
+                onClick={() =>
+                  trackToolEvent("cta_clicked", {
+                    tool: "debt_solutions",
+                    cta: `learn_${result.recommendation.key}`,
+                  })
+                }
+                className="mt-2 block font-semibold text-primary underline-offset-2 hover:underline"
+              >
+                Learn how it works →
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <StatCard
+                label="Debt payments vs. income"
+                value={`${result.paymentRatio.toFixed(1)}%`}
+                sub="of gross monthly income"
+                tone={result.paymentRatio >= 50 ? "default" : "primary"}
+              />
+              <StatCard
+                label="Paths that fit you"
+                value={`${result.options.filter((o) => o.key !== "bankruptcy" && o.eligible).length} of 4`}
+                sub="based on your inputs"
+              />
+            </div>
+
+            {/* Best-for chips */}
+            <div className="rounded-2xl border border-border bg-card p-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                Best option by priority
+              </p>
+              <ul className="mt-2.5 space-y-2 text-sm">
+                {BEST_FOR_LABELS.map(({ key, label }) => {
+                  const k = result.bestFor[key];
+                  if (!k) return null;
+                  const o = opt(k);
+                  return (
+                    <li
+                      key={key}
+                      className="flex items-baseline justify-between gap-3"
+                    >
+                      <span className="text-muted-foreground">{label}</span>
+                      <span className="whitespace-nowrap font-semibold text-foreground">
+                        {o.name.replace(" (educational)", "")}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            {result.warnings.map((w) => (
+              <NoticeBox key={w} tone="amber">
+                {w}
+              </NoticeBox>
+            ))}
+
             {/* Comparison table */}
             <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
               <h3 className="!mt-0 font-display text-lg text-foreground">
@@ -515,105 +615,6 @@ export function DebtSolutionsComparison() {
                 </div>
               </div>
             </div>
-          </div>
-        )}
-      </div>
-
-      {/* ══════════════ RIGHT — Verdict (sticky desktop) ══════════════ */}
-      <div className="lg:sticky lg:top-24 space-y-6">
-        <div aria-live="polite" className="sr-only">
-          {result
-            ? `Best fit for your goal: ${result.recommendation.name}. ${result.recommendation.reason}`
-            : "Enter your situation to compare debt solutions."}
-        </div>
-
-        {/* Sprint B — always-visible consultation card (Phase 2/3): never
-            gated on a result existing, replaces the trailing SoftCTA
-            (Phase 9 — one conversion surface, not two competing ones). */}
-        <InlineConsultationCard toolName="debt_solutions" source="debt_solutions_comparison" />
-
-        {!result ? (
-          <div className="rounded-3xl border border-dashed border-border bg-card/60 p-8 text-center">
-            <Sparkles
-              className="mx-auto h-8 w-8 text-primary/50"
-              aria-hidden="true"
-            />
-            <p className="mt-3 font-display text-lg text-foreground">
-              Your comparison appears here
-            </p>
-            <p className="mt-1.5 text-sm text-muted-foreground">
-              Fill in your debt, income, credit range, status, and goal — all
-              five paths compare live.
-            </p>
-          </div>
-        ) : (
-          <div className="space-y-4">
-            <HeroStat
-              eyebrow="Best fit for your goal"
-              value={result.recommendation.name}
-              sub={GOAL_OPTIONS.find((g) => g.value === inputs?.goal)?.label}
-            />
-
-            <div className="rounded-2xl border border-border bg-card p-4 text-sm leading-relaxed text-muted-foreground">
-              {result.recommendation.reason}
-              <Link
-                href={result.recommendation.href}
-                onClick={() =>
-                  trackToolEvent("cta_clicked", {
-                    tool: "debt_solutions",
-                    cta: `learn_${result.recommendation.key}`,
-                  })
-                }
-                className="mt-2 block font-semibold text-primary underline-offset-2 hover:underline"
-              >
-                Learn how it works →
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <StatCard
-                label="Debt payments vs. income"
-                value={`${result.paymentRatio.toFixed(1)}%`}
-                sub="of gross monthly income"
-                tone={result.paymentRatio >= 50 ? "default" : "primary"}
-              />
-              <StatCard
-                label="Paths that fit you"
-                value={`${result.options.filter((o) => o.key !== "bankruptcy" && o.eligible).length} of 4`}
-                sub="based on your inputs"
-              />
-            </div>
-
-            {/* Best-for chips */}
-            <div className="rounded-2xl border border-border bg-card p-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Best option by priority
-              </p>
-              <ul className="mt-2.5 space-y-2 text-sm">
-                {BEST_FOR_LABELS.map(({ key, label }) => {
-                  const k = result.bestFor[key];
-                  if (!k) return null;
-                  const o = opt(k);
-                  return (
-                    <li
-                      key={key}
-                      className="flex items-baseline justify-between gap-3"
-                    >
-                      <span className="text-muted-foreground">{label}</span>
-                      <span className="whitespace-nowrap font-semibold text-foreground">
-                        {o.name.replace(" (educational)", "")}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-
-            {result.warnings.map((w) => (
-              <NoticeBox key={w} tone="amber">
-                {w}
-              </NoticeBox>
-            ))}
 
             <ToolReportActions
               data={{
@@ -680,7 +681,9 @@ export function DebtSolutionsComparison() {
             </p>
           </div>
         )}
-      </div>
+          </>
+        }
+      />
     </div>
   );
 }

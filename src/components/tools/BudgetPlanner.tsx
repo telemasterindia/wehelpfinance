@@ -28,6 +28,7 @@ import { ToolSelect } from "@/components/tools/ToolSelect";
 import { StatCard } from "@/components/tools/ToolCharts";
 import { NoticeBox } from "@/components/tools/ResultBlocks";
 import { InlineConsultationCard } from "@/components/shared/InlineConsultationCard";
+import { ResultsWithConsultation } from "@/components/tools/ResultsWithConsultation";
 import { DtiMeter, type MeterZone } from "@/components/tools/DtiMeter";
 import { FinancialHealthGauge } from "@/components/tools/FinancialHealthGauge";
 import { SpendingDonut, RuleBars } from "@/components/tools/BudgetPlannerCharts";
@@ -246,8 +247,8 @@ export function BudgetPlanner() {
   }, [result]);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      {/* ── Inputs ── */}
+    <div className="space-y-8">
+      {/* ── Inputs (full width — Sprint D) ── */}
       <div className="print:hidden">
         <div className="rounded-3xl border border-border bg-card p-6 shadow-sm">
           <h2 className="font-display text-xl text-foreground">Your monthly money map</h2>
@@ -346,18 +347,16 @@ export function BudgetPlanner() {
         </div>
       </div>
 
-      {/* ── Results ── */}
-      <div className="space-y-5">
+      {/* ── Results + sticky consultation rail (Sprint D) ── */}
+      <ResultsWithConsultation
+        form={<InlineConsultationCard toolName="budget_planner" source="budget_planner_calculator" />}
+        report={
+          <>
         <div aria-live="polite" className="sr-only">
           {result
             ? `Budget Health Score ${result.score} out of 100, ${BUDGET_GRADE_LABELS[result.grade]}. Net cash flow ${fmtUSD(result.netCashFlow)} per month.${simResult ? ` Simulated score ${simResult.score}.` : ""}`
             : invalidReason ?? ""}
         </div>
-
-        {/* Sprint B — always-visible consultation card (Phase 2/3): never
-            gated on a result existing, replaces the trailing SoftCTA
-            (Phase 9 — one conversion surface, not two competing ones). */}
-        <InlineConsultationCard toolName="budget_planner" source="budget_planner_calculator" />
 
         {!result && (
           <NoticeBox tone="neutral">
@@ -641,7 +640,9 @@ export function BudgetPlanner() {
             {reportData && <ToolReportActions data={reportData} />}
           </>
         )}
-      </div>
+          </>
+        }
+      />
     </div>
   );
 }

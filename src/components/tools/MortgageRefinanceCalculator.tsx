@@ -32,6 +32,7 @@ import { CompareTable, type CompareColumn, type CompareRow } from "@/components/
 import { DtiMeter, type MeterZone } from "@/components/tools/DtiMeter";
 import { HeroStat, NoticeBox } from "@/components/tools/ResultBlocks";
 import { InlineConsultationCard } from "@/components/shared/InlineConsultationCard";
+import { ResultsWithConsultation } from "@/components/tools/ResultsWithConsultation";
 import { ToolReportActions } from "@/components/tools/ToolReportActions";
 import { reportDateLabel, type ToolReportData } from "@/lib/calculators/report";
 
@@ -219,8 +220,8 @@ export function MortgageRefinanceCalculator() {
   }, [result]);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      {/* ── Inputs ── */}
+    <div className="space-y-8">
+      {/* ── Inputs (full width — Sprint D) ── */}
       <div className="print:hidden">
         <div className="rounded-3xl border border-border bg-card p-6 shadow-sm">
           <h2 className="font-display text-xl text-foreground">Your mortgage today — and the refinance you&rsquo;re weighing</h2>
@@ -345,21 +346,22 @@ export function MortgageRefinanceCalculator() {
         </div>
       </div>
 
-      {/* ── Results ── */}
-      <div className="space-y-5">
+      {/* ── Results + sticky consultation rail (Sprint D) ── */}
+      <ResultsWithConsultation
+        form={
+          // Copy is deliberately generic/truthful, not mortgage-specific
+          // — see sourceContext.ts: WeHelpFinance doesn't offer mortgage/
+          // refinance specialists (unresolved business decision, Sprint A
+          // item 9 / audit F-07).
+          <InlineConsultationCard toolName="mortgage_refi" source="mortgage_refi_calculator" />
+        }
+        report={
+          <>
         <div aria-live="polite" className="sr-only">
           {result
             ? `Refinance readiness ${READINESS_LABELS[result.readiness]}. Estimated new payment ${fmtUSD(result.newPayment)} per month. Monthly savings ${fmtUSD(result.monthlySavings)}.`
             : invalidReason ?? ""}
         </div>
-
-        {/* Sprint B — always-visible consultation card (Phase 2/3): never
-            gated on a result existing, replaces the trailing SoftCTA
-            (Phase 9). Copy is deliberately generic/truthful, not
-            mortgage-specific — see sourceContext.ts: WeHelpFinance
-            doesn't offer mortgage/refinance specialists (unresolved
-            business decision, Sprint A item 9 / audit F-07). */}
-        <InlineConsultationCard toolName="mortgage_refi" source="mortgage_refi_calculator" />
 
         {!result && (
           <NoticeBox tone="neutral">
@@ -554,7 +556,9 @@ export function MortgageRefinanceCalculator() {
             {reportData && <ToolReportActions data={reportData} />}
           </>
         )}
-      </div>
+          </>
+        }
+      />
     </div>
   );
 }
