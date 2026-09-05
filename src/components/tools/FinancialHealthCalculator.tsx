@@ -207,7 +207,7 @@ export function FinancialHealthCalculator() {
           <div className="mt-5 space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <ToolField id="fh-income" label="Gross monthly income" value={incomeStr}
-                onChange={(e) => setIncomeStr(e.target.value)} prefix="$" size="lg" placeholder="5,800" />
+                onChange={(e) => setIncomeStr(e.target.value)} prefix="$" size="lg" placeholder="5,800" required />
               <ToolField id="fh-expenses" label="Monthly living expenses" value={expensesStr}
                 onChange={(e) => setExpensesStr(e.target.value)} prefix="$" size="lg" placeholder="2,900" />
             </div>

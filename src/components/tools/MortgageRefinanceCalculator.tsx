@@ -237,6 +237,7 @@ export function MortgageRefinanceCalculator() {
                 prefix="$"
                 size="lg"
                 placeholder="285,000"
+                required
               />
               <ToolField
                 id="mr-home-value"
@@ -246,6 +247,7 @@ export function MortgageRefinanceCalculator() {
                 prefix="$"
                 size="lg"
                 placeholder="390,000"
+                required
               />
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
@@ -256,6 +258,7 @@ export function MortgageRefinanceCalculator() {
                 onChange={(e) => setCurrentRateStr(e.target.value)}
                 suffix="%"
                 placeholder="7.25"
+                required
               />
               <ToolField
                 id="mr-current-payment"
@@ -264,6 +267,7 @@ export function MortgageRefinanceCalculator() {
                 onChange={(e) => setCurrentPaymentStr(e.target.value)}
                 prefix="$"
                 placeholder="2,050"
+                required
               />
               <ToolField
                 id="mr-remaining-years"
@@ -272,6 +276,7 @@ export function MortgageRefinanceCalculator() {
                 onChange={(e) => setRemainingYearsStr(e.target.value)}
                 suffix="yrs"
                 placeholder="26"
+                required
               />
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
@@ -282,6 +287,7 @@ export function MortgageRefinanceCalculator() {
                 onChange={(e) => setNewRateStr(e.target.value)}
                 suffix="%"
                 placeholder="6.1"
+                required
               />
               <ToolSelect
                 id="mr-new-term"
@@ -307,6 +313,7 @@ export function MortgageRefinanceCalculator() {
                 onChange={(e) => setIncomeStr(e.target.value)}
                 prefix="$"
                 placeholder="7,200"
+                required
               />
               <ToolField
                 id="mr-debts"
@@ -537,9 +544,19 @@ export function MortgageRefinanceCalculator() {
 
             {reportData && <ToolReportActions data={reportData} />}
 
+            {/* REMEDIATION SPRINT A (item 9): WeHelpFinance's specialist
+                network currently covers debt relief, personal loans, and
+                tax relief — not mortgage/refinance lending directly. This
+                copy is written to be honest about that rather than imply
+                a mortgage specialist will call. No mortgage lead category
+                or partner has been invented; see
+                src/lib/leads/sourceContext.ts for the note shown on
+                /get-help when this CTA is followed. If a real mortgage
+                partner is added later, this is a business decision to
+                revisit, not something to assume here. */}
             <SoftCTA
-              heading="Want help thinking through the refinance decision?"
-              body="Talk through refinancing, consolidation, or reducing the debt side of your DTI with a specialist — free and confidential."
+              heading="Want help lowering your DTI before you refinance?"
+              body="WeHelpFinance connects consumers with debt relief, personal loan, and tax relief specialists — not mortgage lenders. If consolidating or resolving other debt could help your refinance readiness, a specialist can talk through those options free and confidential."
               tool="mortgage_refi"
               source="mortgage_refi_calculator"
             />

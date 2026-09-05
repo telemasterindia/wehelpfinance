@@ -33,6 +33,7 @@ import {
   parseRate,
 } from "@/lib/calculators/debtPayoff";
 import { trackToolEvent } from "@/lib/calculators/track";
+import { buildHelpHref } from "@/lib/leads/sourceContext";
 import { ToolReportActions } from "@/components/tools/ToolReportActions";
 import { reportDateLabel } from "@/lib/calculators/report";
 import { ToolField } from "@/components/tools/ToolField";
@@ -149,6 +150,7 @@ export function DebtSettlementCalculator() {
             onChange={(e) => setDebt(e.target.value)}
             placeholder="24,000"
             size="lg"
+            required
           />
           <ToolField
             id="ds-creditors"
@@ -158,6 +160,7 @@ export function DebtSettlementCalculator() {
             placeholder="4"
             inputMode="numeric"
             size="lg"
+            required
           />
           <ToolSelect
             id="ds-delinquency"
@@ -166,6 +169,7 @@ export function DebtSettlementCalculator() {
             onChange={(e) => setDelinquency(e.target.value as DelinquencyStage)}
             options={DELINQUENCY_OPTIONS}
             placeholder="Select status"
+            required
           />
           <ToolSelect
             id="ds-employment"
@@ -460,7 +464,7 @@ export function DebtSettlementCalculator() {
                   Call now
                 </a>
                 <Link
-                  href="/get-help"
+                  href={buildHelpHref("debt_settlement_calculator", "debt-relief")}
                   onClick={() => {
                     trackToolEvent("cta_clicked", {
                       tool: "debt_settlement",

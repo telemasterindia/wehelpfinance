@@ -24,6 +24,9 @@ export interface ToolSelectProps {
   placeholder?: string;
   error?: string;
   size?: "md" | "lg";
+  /** Only set for fields the calculation cannot run without — matches
+   *  the ToolField convention (visible "*" + aria-required/required). */
+  required?: boolean;
 }
 
 export function ToolSelect({
@@ -35,6 +38,7 @@ export function ToolSelect({
   placeholder,
   error,
   size = "md",
+  required = false,
 }: ToolSelectProps) {
   const errorId = `${id}-error`;
   const height = size === "lg" ? "h-14 text-lg" : "h-12 text-base";
@@ -43,12 +47,20 @@ export function ToolSelect({
     <div className="w-full">
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-foreground">
         {label}
+        {required && (
+          <>
+            <span aria-hidden="true" className="ml-0.5 text-destructive">*</span>
+            <span className="sr-only"> (required)</span>
+          </>
+        )}
       </label>
       <div className="relative">
         <select
           id={id}
           value={value}
           onChange={onChange}
+          required={required}
+          aria-required={required || undefined}
           aria-invalid={!!error}
           aria-describedby={error ? errorId : undefined}
           className={`${height} w-full appearance-none rounded-xl border border-input bg-background pl-4 pr-10 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 ${

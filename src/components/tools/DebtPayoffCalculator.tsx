@@ -37,6 +37,7 @@ import type {
   PayoffPlan,
 } from "@/lib/calculators/debtPayoff";
 import { trackToolEvent } from "@/lib/calculators/track";
+import { buildHelpHref } from "@/lib/leads/sourceContext";
 import { ToolReportActions } from "@/components/tools/ToolReportActions";
 import { reportDateLabel } from "@/lib/calculators/report";
 import { ToolField } from "@/components/tools/ToolField";
@@ -247,6 +248,7 @@ export function DebtPayoffCalculator() {
                       }
                       placeholder="6,400"
                       error={errs.balance}
+                      required
                     />
                     <ToolField
                       id={`${r.id}-apr`}
@@ -256,6 +258,7 @@ export function DebtPayoffCalculator() {
                       onChange={(e) => updateRow(r.id, { apr: e.target.value })}
                       placeholder="24.9"
                       error={errs.apr}
+                      required
                     />
                     <ToolField
                       id={`${r.id}-min`}
@@ -267,6 +270,7 @@ export function DebtPayoffCalculator() {
                       }
                       placeholder="160"
                       error={errs.minPayment}
+                      required
                     />
                   </div>
                   <div className="mt-3 flex justify-end">
@@ -623,7 +627,7 @@ export function DebtPayoffCalculator() {
                   Call now
                 </a>
                 <Link
-                  href="/get-help"
+                  href={buildHelpHref("debt_payoff_calculator", "debt-relief")}
                   onClick={() => {
                     trackToolEvent("cta_clicked", {
                       tool: "debt_payoff",

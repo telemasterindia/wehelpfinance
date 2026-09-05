@@ -320,6 +320,7 @@ export function PersonalLoanCalculator() {
               prefix="$"
               size="lg"
               placeholder="15,000"
+              required
             />
             <div className="grid gap-4 sm:grid-cols-2">
               <ToolField
@@ -329,6 +330,7 @@ export function PersonalLoanCalculator() {
                 onChange={(e) => setIncomeStr(e.target.value)}
                 prefix="$"
                 placeholder="5,500"
+                required
               />
               <ToolField
                 id="pl-debt-payments"
@@ -681,6 +683,7 @@ export function PersonalLoanCalculator() {
               body="Talk through personal loans, consolidation, settlement, or refinancing with a specialist — free and confidential."
               tool="personal_loan"
               source="personal_loan_calculator"
+              category="personal-loans"
             />
           </>
         )}

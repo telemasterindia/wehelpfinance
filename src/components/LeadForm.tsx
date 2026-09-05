@@ -1,8 +1,22 @@
 "use client";
 
+// ─────────────────────────────────────────────────────────────────
+// REMEDIATION SPRINT A (P0): this form previously transmitted the
+// user's phone number to Web3Forms on phone-field blur, before the
+// user reached the consent disclosure or clicked Submit. That
+// pre-submit PII transmission has been removed — see git history for
+// the prior `sendPartialLead()` implementation. The ONLY network
+// transmission in this component now happens in `sendFinalLead()`,
+// called from `onSubmit()` after the user explicitly submits AND has
+// checked the consent box below. See src/lib/leads/consent.ts for the
+// consent copy's provisional/not-counsel-reviewed status.
+// ─────────────────────────────────────────────────────────────────
+
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Lock, Phone } from "lucide-react";
+import { ConsentCheckbox } from "@/components/shared/ConsentCheckbox";
+import { CONSENT_VERSION, CONSENT_REQUIRED_ERROR } from "@/lib/leads/consent";
 
 declare global {
   interface Window {
@@ -28,6 +42,7 @@ export type LeadData = {
   notes?: string;
   inCollections?: string;
   utm?: Record<string, string>;
+  consentGiven?: boolean;
 };
 
 function stripPhone(raw: string): string {
@@ -102,40 +117,10 @@ function track(event: string, params?: Record<string, string | undefined>) {
   }
 }
 
-async function sendPartialLead(data: LeadData): Promise<void> {
-  try {
-    sessionStorage.setItem("whf:lead:partial", JSON.stringify(data));
-  } catch {
-    // Keep submitting even when local storage is unavailable.
-  }
-  const utm = data.utm ?? {};
-  try {
-    await fetch(W3F_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        access_key: W3F_KEY,
-        subject: `Partial Lead - Phone Captured (${CAT_LABEL[data.category ?? "debt-relief"]})`,
-        from_name: "WeHelpFinance Partial Lead",
-        phone: data.phone ?? "",
-        category: CAT_LABEL[data.category ?? "debt-relief"] ?? "",
-        state: data.state ?? "",
-        page_url: getLandingPage(),
-        timestamp: new Date().toISOString(),
-        utm_source: utm.utm_source ?? "",
-        utm_medium: utm.utm_medium ?? "",
-        utm_campaign: utm.utm_campaign ?? "",
-        gclid: utm.gclid ?? "",
-        fbclid: utm.fbclid ?? "",
-        botcheck: "",
-      }),
-    });
-  } catch {
-    // Partial capture is best-effort.
-  }
-}
-
-async function sendFinalLead(data: LeadData): Promise<{ ok: boolean; error?: string }> {
+async function sendFinalLead(
+  data: LeadData,
+  source: string | undefined,
+): Promise<{ ok: boolean; error?: string }> {
   try {
     sessionStorage.setItem("whf:lead:final", JSON.stringify(data));
   } catch {
@@ -177,7 +162,14 @@ async function sendFinalLead(data: LeadData): Promise<{ ok: boolean; error?: str
         gclid: utm.gclid ?? "",
         fbclid: utm.fbclid ?? "",
         landing_page: getLandingPage(),
+        source_tool: source ?? "get_help_direct",
         timestamp: new Date().toISOString(),
+        // Consent evidence — see src/lib/leads/consent.ts. Submission is
+        // blocked client-side until consentGiven is true (onSubmit below),
+        // so this should always be "yes" in practice; sent explicitly so
+        // the record is self-contained.
+        consent_given: data.consentGiven ? "yes" : "no",
+        consent_version: CONSENT_VERSION,
         botcheck: "",
       }),
     });
@@ -189,7 +181,16 @@ async function sendFinalLead(data: LeadData): Promise<{ ok: boolean; error?: str
   }
 }
 
-export function LeadForm({ defaultCategory }: { defaultCategory?: Category }) {
+export function LeadForm({
+  defaultCategory,
+  source,
+}: {
+  defaultCategory?: Category;
+  /** Safe, non-PII context slug identifying the calculator/page that
+   *  linked here (e.g. "personal_loan_calculator"). Used only for lead
+   *  attribution — never influences validation or eligibility. */
+  source?: string;
+}) {
   const [step, setStep] = useState(defaultCategory ? 2 : 1);
   const [data, setData] = useState<LeadData>({ category: defaultCategory, utm: {} });
   const [submitting, setSubmitting] = useState(false);
@@ -197,7 +198,8 @@ export function LeadForm({ defaultCategory }: { defaultCategory?: Category }) {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [phoneError, setPhoneError] = useState<string | null>(null);
   const [emailError, setEmailError] = useState<string | null>(null);
-  const partialSentRef = useRef(false);
+  const [consentError, setConsentError] = useState<string | null>(null);
+  const phoneEnteredRef = useRef(false);
 
   useEffect(() => {
     const utm = getUtm();
@@ -212,8 +214,8 @@ export function LeadForm({ defaultCategory }: { defaultCategory?: Category }) {
     } catch {
       // Ignore unavailable storage.
     }
-    track("form_start");
-  }, []);
+    track("form_start", { event_label: source });
+  }, [source]);
 
   const update = (patch: Partial<LeadData>) => setData((d) => ({ ...d, ...patch }));
 
@@ -228,13 +230,17 @@ export function LeadForm({ defaultCategory }: { defaultCategory?: Category }) {
     track("step_2_complete", { event_label: data.category });
   }
 
-  async function onPhoneBlur() {
+  function onPhoneBlur() {
+    // Validation only — no network request. A prior version of this
+    // handler transmitted the phone number to Web3Forms here, before
+    // the user ever reached the consent checkbox or clicked Submit.
+    // That has been removed (Remediation Sprint A, item 1).
     const err = validatePhone(data.phone ?? "");
     setPhoneError(err);
-    if (!err && !partialSentRef.current) {
-      partialSentRef.current = true;
+    if (!err && !phoneEnteredRef.current) {
+      phoneEnteredRef.current = true;
+      // Funnel-only signal (no phone digits, no PII) — safe to keep.
       track("phone_entered", { event_label: data.category });
-      await sendPartialLead({ ...data });
     }
   }
 
@@ -254,9 +260,15 @@ export function LeadForm({ defaultCategory }: { defaultCategory?: Category }) {
     setEmailError(eErr);
     if (pErr || eErr) return;
 
+    if (!data.consentGiven) {
+      setConsentError(CONSENT_REQUIRED_ERROR);
+      return;
+    }
+    setConsentError(null);
+
     setSubmitError(null);
     setSubmitting(true);
-    const result = await sendFinalLead({ ...data });
+    const result = await sendFinalLead({ ...data }, source);
     if (!result.ok) {
       setSubmitError(result.error ?? "Something went wrong submitting your information. Please try again, or call us directly.");
       setSubmitting(false);
@@ -486,9 +498,21 @@ export function LeadForm({ defaultCategory }: { defaultCategory?: Category }) {
             </div>
           )}
 
+          {/* Affirmative, unchecked-by-default consent — required before
+              submission. Wording is provisional; see src/lib/leads/consent.ts. */}
+          <ConsentCheckbox
+            id="lead-consent"
+            checked={!!data.consentGiven}
+            onChange={(checked) => {
+              update({ consentGiven: checked });
+              if (checked) setConsentError(null);
+            }}
+            error={consentError}
+          />
+
           <button
             type="submit"
-            disabled={submitting || submitted}
+            disabled={submitting || submitted || !data.consentGiven}
             className="btn-cta w-full disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? (
@@ -503,15 +527,6 @@ export function LeadForm({ defaultCategory }: { defaultCategory?: Category }) {
               <>Get My Free Consultation <ArrowRight className="h-4 w-4" aria-hidden="true" /></>
             )}
           </button>
-
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            By submitting this form, you agree to be contacted by WeHelpFinance and its specialist
-            partners by phone, text, or email - including by automated telephone dialing systems
-            and pre-recorded messages - even if your number is on the Do-Not-Call registry.
-            This consent is not required to purchase any goods or services. Message and data rates
-            may apply. You may opt out at any time. View our{" "}
-            <Link href="/privacy" className="text-primary underline">Privacy Policy</Link>.
-          </p>
 
           <p className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />

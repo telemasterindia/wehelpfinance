@@ -14,7 +14,22 @@ const METADATA = {
   description: "Contact WeHelpFinance by phone, email, or message. Reach our team at (718) 360-4806 or fill out our contact form. We respond within one business day.",
 };
 
-const W3F_KEY = "19b473ef-4a3d-4d3e-807d-82ed6bb3be99";
+// REMEDIATION SPRINT A (item 4): this was the third of three
+// independent Web3Forms integrations on the site, each with its own
+// hardcoded access key. Standardized on the same env-var-first pattern
+// LeadForm and the consultation modal already use, so a key rotation
+// only has to happen in one place going forward.
+//
+// This form is intentionally left WITHOUT the LeadForm/consultation
+// consent checkbox: its own copy ("We respond within one business
+// day...") describes ordinary contact-form correspondence, not
+// autodialed/text specialist outreach, so an autodialer-style consent
+// checkbox here would misrepresent what this page actually does.
+// A Privacy Policy link and a short, honest data-use line have been
+// added instead. If the business intends this form to also feed
+// specialist/marketing outreach, that's a business decision this
+// sprint does not make — flag it for review rather than assuming it.
+const W3F_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "19b473ef-4a3d-4d3e-807d-82ed6bb3be99";
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
@@ -113,7 +128,10 @@ export default function ContactPage() {
                   {status === "submitting" ? "Sending…" : <>Send message <ArrowRight className="h-4 w-4" /></>}
                 </button>
                 <p className="text-xs text-muted-foreground">
-                  We respond within one business day. Your information is kept private and never sold.
+                  We respond within one business day and only use this to reply to your message —
+                  we don&apos;t auto-dial or text the number you enter here. See our{" "}
+                  <Link href="/privacy" className="text-primary underline">Privacy Policy</Link>{" "}
+                  for how we handle information you submit.
                 </p>
               </form>
             )}

@@ -1,7 +1,16 @@
 import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DebtSettlementCalculator } from "@/components/DebtSettlementCalculator";
+// REMEDIATION SPRINT A (P0, item 5): this page previously embedded the
+// legacy `@/components/DebtSettlementCalculator`, a separate
+// implementation with its own flat, undocumented "rough calc" baseline
+// math and its own recommendation logic — different from the shared
+// engine used at /debt-settlement-calculator. Identical inputs could
+// therefore produce two different results depending which URL a
+// consumer landed on. There is now ONE canonical Debt Settlement
+// calculation engine (src/lib/calculators/debtSettlement.ts, via this
+// component), used on both pages. The legacy component has been removed.
+import { DebtSettlementCalculator } from "@/components/tools/DebtSettlementCalculator";
 import { FAQ, type FAQItem } from "@/components/FAQ";
 import { LeadForm } from "@/components/LeadForm";
 import { TrustSignals } from "@/components/TrustSignals";
@@ -182,9 +191,7 @@ export default function DebtSettlementPage() {
           </div>
         </div>
 
-        <div className="rounded-3xl border border-border bg-card p-6 shadow-sm md:p-10">
-          <DebtSettlementCalculator />
-        </div>
+        <DebtSettlementCalculator />
       </section>
 
       <section className="container-page max-w-5xl py-8" id="get-help">

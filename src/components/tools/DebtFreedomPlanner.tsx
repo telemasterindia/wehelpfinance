@@ -255,25 +255,25 @@ export function DebtFreedomPlanner() {
               options={GOAL_OPTIONS.map((o) => ({ value: o.value, label: o.label }))} />
             <div className="grid gap-4 sm:grid-cols-2">
               <ToolField id="df-debt" label="Total unsecured debt" value={debtStr}
-                onChange={(e) => setDebtStr(e.target.value)} prefix="$" size="lg" placeholder="22,000" />
+                onChange={(e) => setDebtStr(e.target.value)} prefix="$" size="lg" placeholder="22,000" required />
               <ToolField id="df-apr" label="Average interest rate" value={aprStr}
-                onChange={(e) => setAprStr(e.target.value)} suffix="%" size="lg" placeholder="22.9" />
+                onChange={(e) => setAprStr(e.target.value)} suffix="%" size="lg" placeholder="22.9" required />
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <ToolField id="df-payments" label="Current monthly debt payments" value={paymentsStr}
-                onChange={(e) => setPaymentsStr(e.target.value)} prefix="$" placeholder="560" />
+                onChange={(e) => setPaymentsStr(e.target.value)} prefix="$" placeholder="560" required />
               <ToolField id="df-extra" label="Available extra per month" value={extraStr}
                 onChange={(e) => setExtraStr(e.target.value)} prefix="$" placeholder="200" />
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <ToolField id="df-income" label="Gross monthly income" value={incomeStr}
-                onChange={(e) => setIncomeStr(e.target.value)} prefix="$" placeholder="5,800" />
+                onChange={(e) => setIncomeStr(e.target.value)} prefix="$" placeholder="5,800" required />
               <ToolField id="df-expenses" label="Monthly living expenses" value={expensesStr}
                 onChange={(e) => setExpensesStr(e.target.value)} prefix="$" placeholder="3,100" />
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <ToolField id="df-accounts" label="Number of accounts" value={accountsStr}
-                onChange={(e) => setAccountsStr(e.target.value)} inputMode="numeric" placeholder="4" />
+                onChange={(e) => setAccountsStr(e.target.value)} inputMode="numeric" placeholder="4" required />
               <ToolSelect id="df-credit" label="Credit score range" value={creditBand}
                 onChange={(e) => onOptionChange("credit_band", () => setCreditBand(e.target.value as CreditBand))}
                 options={CREDIT_BAND_OPTIONS.map((o) => ({ value: o.value, label: o.label }))} />
@@ -484,6 +484,7 @@ export function DebtFreedomPlanner() {
               body="Walk the six paths, the trade-offs, and your roadmap with a specialist — free and confidential."
               tool="debt_freedom"
               source="debt_freedom_planner"
+              category="debt-relief"
             />
           </>
         )}

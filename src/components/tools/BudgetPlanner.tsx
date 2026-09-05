@@ -258,7 +258,7 @@ export function BudgetPlanner() {
           <div className="mt-5 space-y-4">
             <Group title="Income">
               <ToolField id="bp-gross" label="Gross monthly income" value={grossStr}
-                onChange={(e) => setGrossStr(e.target.value)} prefix="$" size="lg" placeholder="5,800" />
+                onChange={(e) => setGrossStr(e.target.value)} prefix="$" size="lg" placeholder="5,800" required />
               <ToolField id="bp-other-inc" label="Other monthly income" value={otherIncStr}
                 onChange={(e) => setOtherIncStr(e.target.value)} prefix="$" placeholder="0" />
             </Group>

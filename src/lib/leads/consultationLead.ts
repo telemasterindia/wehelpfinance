@@ -16,6 +16,8 @@
 // timestamp, report flags, source, UTM, referrer, device, browser)
 // as hidden Web3Forms fields. These are never rendered to the user.
 
+import { CONSENT_VERSION } from "@/lib/leads/consent";
+
 const W3F_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "19b473ef-4a3d-4d3e-807d-82ed6bb3be99";
 const W3F_URL = "https://api.web3forms.com/submit";
 
@@ -23,6 +25,9 @@ export interface ConsultationContact {
   fullName: string;
   phone: string;
   email: string;
+  /** Affirmative consent checkbox state — submission is blocked
+   *  client-side (FinancialConsultationModal) unless this is true. */
+  consentGiven: boolean;
 }
 
 export interface ConsultationMeta {
@@ -32,8 +37,9 @@ export interface ConsultationMeta {
   reportDownloaded: boolean;
 }
 
-/** Basic, forgiving validation mirroring the primary LeadForm. */
-export function validateConsultation(c: ConsultationContact): string | null {
+/** Basic, forgiving validation mirroring the primary LeadForm. Consent is
+ *  checked separately by the caller — this only validates contact fields. */
+export function validateConsultation(c: Pick<ConsultationContact, "fullName" | "phone" | "email">): string | null {
   if (!c.fullName.trim()) return "Please enter your full name.";
   if (c.phone.replace(/\D/g, "").length < 10) return "Please enter a 10-digit phone number.";
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email.trim())) return "Please enter a complete email address.";
@@ -129,6 +135,12 @@ export async function submitConsultationLead(
         utm_content: utm.utm_content ?? "",
         gclid: utm.gclid ?? "",
         fbclid: utm.fbclid ?? "",
+        // Consent evidence — see src/lib/leads/consent.ts. Submission is
+        // blocked client-side until consentGiven is true, so this should
+        // always be "yes" in practice; sent explicitly for a self-contained
+        // record.
+        consent_given: contact.consentGiven ? "yes" : "no",
+        consent_version: CONSENT_VERSION,
         botcheck: "",
       }),
     });

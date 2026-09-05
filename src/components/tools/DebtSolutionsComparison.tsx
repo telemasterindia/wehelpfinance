@@ -294,6 +294,7 @@ export function DebtSolutionsComparison() {
               onChange={(e) => setDebt(e.target.value)}
               placeholder="24,000"
               size="lg"
+              required
             />
             <ToolField
               id="dsc-income"
@@ -303,6 +304,7 @@ export function DebtSolutionsComparison() {
               onChange={(e) => setIncome(e.target.value)}
               placeholder="5,200"
               size="lg"
+              required
             />
             <ToolField
               id="dsc-current"
@@ -655,6 +657,7 @@ export function DebtSolutionsComparison() {
               body="Speak with a debt specialist — free, confidential, no obligation."
               tool="debt_solutions"
               source="debt_solutions_comparison"
+              category="debt-relief"
             />
 
             <details className="rounded-2xl border border-border bg-card p-4 text-sm">

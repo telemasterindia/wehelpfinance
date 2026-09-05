@@ -21,6 +21,15 @@
 // Accessibility: role="dialog" aria-modal, labelled + described, full
 // focus trap (Tab/Shift+Tab cycle, ESC to close, click-outside),
 // focus returns to the trigger, mobile bottom-sheet, motion-safe only.
+//
+// REMEDIATION SPRINT A (item 3): this modal previously used weaker,
+// inconsistent consent copy than the primary LeadForm ("you agree to
+// be contacted by phone or email" with no mention of autodialing,
+// SMS, or the Privacy Policy). It now uses the SAME shared
+// ConsentCheckbox component and the SAME provisional consent copy as
+// LeadForm (see src/lib/leads/consent.ts) — unchecked by default,
+// required before submission. Nothing transmits before the user
+// submits, unchanged from before.
 
 "use client";
 
@@ -29,6 +38,8 @@ import { X, Phone, ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { ORGANIZATION } from "@/lib/organizationConfig";
 import { trackToolEvent } from "@/lib/calculators/track";
+import { ConsentCheckbox } from "@/components/shared/ConsentCheckbox";
+import { CONSENT_REQUIRED_ERROR } from "@/lib/leads/consent";
 import {
   submitConsultationLead,
   validateConsultation,
@@ -67,10 +78,12 @@ export function FinancialConsultationModal({
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  const [consent, setConsent] = useState(false);
   const [started, setStarted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [consentError, setConsentError] = useState<string | null>(null);
 
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const firstFocusRef = useRef<HTMLButtonElement | null>(null);
@@ -142,9 +155,14 @@ export function FinancialConsultationModal({
       setError(err);
       return;
     }
+    if (!consent) {
+      setConsentError(CONSENT_REQUIRED_ERROR);
+      return;
+    }
     setError(null);
+    setConsentError(null);
     setSubmitting(true);
-    const res = await submitConsultationLead({ fullName, phone, email }, meta);
+    const res = await submitConsultationLead({ fullName, phone, email, consentGiven: consent }, meta);
     setSubmitting(false);
     if (!res.ok) {
       setError(res.error ?? "Something went wrong — please try again, or call us directly.");
@@ -255,9 +273,21 @@ export function FinancialConsultationModal({
                 <p role="alert" className="text-sm text-destructive">{error}</p>
               )}
 
+              {/* Affirmative, unchecked-by-default consent — same shared
+                  copy/architecture as LeadForm. See src/lib/leads/consent.ts. */}
+              <ConsentCheckbox
+                id="fc-consent"
+                checked={consent}
+                onChange={(checked) => {
+                  setConsent(checked);
+                  if (checked) setConsentError(null);
+                }}
+                error={consentError}
+              />
+
               <button
                 type="submit"
-                disabled={submitting}
+                disabled={submitting || !consent}
                 className="btn-cta flex w-full items-center justify-center gap-2 !min-h-[48px] text-sm disabled:opacity-60"
               >
                 {submitting ? "Sending…" : "Request My Free Consultation"}
@@ -293,8 +323,7 @@ export function FinancialConsultationModal({
             </div>
             <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
               We use the details you provide only to contact you about your consultation. We
-              never sell your information. By requesting a consultation you agree to be
-              contacted by phone or email.
+              never sell your information.
             </p>
           </>
         ) : (

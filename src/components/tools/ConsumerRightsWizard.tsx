@@ -297,6 +297,7 @@ export function ConsumerRightsWizard() {
             body="Walk through your options, the education above, and what fits your goals with a specialist — free and confidential."
             tool="consumer_rights"
             source="consumer_rights_wizard"
+            category="debt-relief"
           />
         </div>
       )}

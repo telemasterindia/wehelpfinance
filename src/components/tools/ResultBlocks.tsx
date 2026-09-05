@@ -16,6 +16,8 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { Phone, ArrowRight, AlertTriangle, Info } from "lucide-react";
 import { trackToolEvent } from "@/lib/calculators/track";
+import { buildHelpHref } from "@/lib/leads/sourceContext";
+import type { Category } from "@/components/LeadForm";
 
 // ─── HeroStat ─────────────────────────────────────────────────────────────────
 
@@ -87,26 +89,45 @@ export function NoticeBox({
 }
 
 // ─── SoftCTA ──────────────────────────────────────────────────────────────────
+//
+// REMEDIATION SPRINT A (item 8): every calculator's "Get free help" CTA
+// previously pointed at a hardcoded, context-free "/get-help", which
+// reset the LeadForm to its first "what do you need help with?" step
+// regardless of which tool the visitor just used. `helpHref` is now
+// DERIVED from `source` (already passed by every call site for
+// analytics) plus an optional `category` — centralized here so every
+// calculator gets the fix without touching its own href string. No
+// financial values, credit scores, or contact details are ever put in
+// the URL — only the existing analytics `source` slug and, when the
+// tool's subject matter unambiguously matches an existing LeadForm
+// category, that category. An explicit `helpHref` prop still overrides
+// this when a caller genuinely needs something else.
 
 export function SoftCTA({
   heading,
   body,
   tool,
   source,
+  category,
   phoneHref = "tel:+17183604806",
-  helpHref = "/get-help",
+  helpHref,
   helpLabel = "Get free help",
 }: {
   heading: string;
   body: string;
   /** analytics tool slug, e.g. "dti" */
   tool: string;
-  /** lead_form_started source, e.g. "dti_calculator" */
+  /** lead_form_started source, e.g. "dti_calculator" — also used to
+   *  build the /get-help context link (see src/lib/leads/sourceContext.ts) */
   source: string;
+  /** Only pass this when the tool's subject matter unambiguously maps to
+   *  an existing LeadForm category. Omit rather than guess. */
+  category?: Category;
   phoneHref?: string;
   helpHref?: string;
   helpLabel?: string;
 }) {
+  const resolvedHelpHref = helpHref ?? buildHelpHref(source, category);
   return (
     <div className="rounded-3xl border border-border bg-card p-5">
       <p className="font-display text-lg text-foreground">{heading}</p>
@@ -121,7 +142,7 @@ export function SoftCTA({
           Call now
         </a>
         <Link
-          href={helpHref}
+          href={resolvedHelpHref}
           onClick={() => {
             trackToolEvent("cta_clicked", { tool, cta: "get_free_help" });
             trackToolEvent("lead_form_started", { source });

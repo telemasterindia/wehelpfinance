@@ -308,6 +308,7 @@ export function DtiCalculator() {
                 onChange={(e) => setIncome(e.target.value)}
                 placeholder={period === "annual" ? "78,000" : "6,500"}
                 size="lg"
+                required
               />
               <ToolField
                 id="dti-co-income"
@@ -339,6 +340,7 @@ export function DtiCalculator() {
                 }
                 options={HOUSING_STATUS_OPTIONS}
                 placeholder="Select housing status"
+                required
               />
               {housingStatus !== "none" && housingStatus !== "" && (
                 <div className={mode === "mortgage" ? "opacity-70" : ""}>
@@ -367,6 +369,7 @@ export function DtiCalculator() {
                   onChange={(e) => setProposedHousing(e.target.value)}
                   placeholder="2,100"
                   size="lg"
+                  required
                 />
               )}
             </div>
