@@ -45,11 +45,11 @@ export type LeadData = {
   consentGiven?: boolean;
 };
 
-function stripPhone(raw: string): string {
+export function stripPhone(raw: string): string {
   return raw.replace(/\D/g, "");
 }
 
-function validatePhone(raw: string): string | null {
+export function validatePhone(raw: string): string | null {
   const digits = stripPhone(raw);
   if (digits.length !== 10) return "Please enter a valid 10-digit phone number.";
   if (/^(\d)\1{9}$/.test(digits)) return "Please enter a valid phone number.";
@@ -58,7 +58,7 @@ function validatePhone(raw: string): string | null {
   return null;
 }
 
-function validateEmail(raw: string): string | null {
+export function validateEmail(raw: string): string | null {
   const re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   if (!raw.trim() || !re.test(raw.trim())) return "Please enter a valid email address.";
   return null;
@@ -78,11 +78,11 @@ const CAT_LABEL: Record<Category, string> = {
   "tax-relief": "Tax Relief",
 };
 
-const W3F_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "19b473ef-4a3d-4d3e-807d-82ed6bb3be99";
-const W3F_URL = "https://api.web3forms.com/submit";
+export const W3F_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "19b473ef-4a3d-4d3e-807d-82ed6bb3be99";
+export const W3F_URL = "https://api.web3forms.com/submit";
 const NOTES_MAX = 500;
 
-function getUtm(): Record<string, string> {
+export function getUtm(): Record<string, string> {
   if (typeof window === "undefined") return {};
   const p = new URLSearchParams(window.location.search);
   const out: Record<string, string> = {};
@@ -99,7 +99,7 @@ function getUtm(): Record<string, string> {
   return out;
 }
 
-function getLandingPage(): string {
+export function getLandingPage(): string {
   if (typeof window === "undefined") return "";
   try {
     return sessionStorage.getItem("whf_landing") ?? window.location.href;
@@ -109,7 +109,7 @@ function getLandingPage(): string {
   return window.location.href;
 }
 
-function track(event: string, params?: Record<string, string | undefined>) {
+export function track(event: string, params?: Record<string, string | undefined>) {
   try {
     window.gtag?.("event", event, { event_category: "Lead Form", ...params });
   } catch {
