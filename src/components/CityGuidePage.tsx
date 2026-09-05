@@ -293,7 +293,7 @@ export function CityGuidePage({ city, faqs }: { city: CityGuideData; faqs: FAQIt
   );
 
   const form = (
-    <CityConsultationForm citySlug={city.slug} cityLabel={city.city} stateAbbr={city.stateAbbr} />
+    <CityConsultationForm citySlug={city.slug} cityLabel={city.city} stateAbbr={city.stateAbbr} category="debt-relief" />
   );
 
   return (

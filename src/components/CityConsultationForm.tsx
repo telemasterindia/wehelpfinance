@@ -48,7 +48,9 @@ import {
   track,
   W3F_KEY,
   W3F_URL,
+  type Category,
 } from "@/components/LeadForm";
+import { getContextualFormHeading } from "@/lib/leads/formHeading";
 
 // Same option strings LeadForm's debt-relief category already sends —
 // preserves the existing backend values rather than inventing new ones.
@@ -98,6 +100,7 @@ export function CityConsultationForm({
   citySlug,
   cityLabel,
   stateAbbr,
+  category = "debt-relief",
 }: {
   /** e.g. "miami" — used only as a lead-attribution source slug. */
   citySlug: string;
@@ -105,6 +108,13 @@ export function CityConsultationForm({
   cityLabel: string;
   /** e.g. "FL" — passed through automatically as the lead's state field; the user is never asked for it. */
   stateAbbr: string;
+  /** Drives both the "for {city} {service}" heading and the lead's
+   *  `category` payload field. Defaults to "debt-relief" since every
+   *  current caller (the 5 city guide pages) is that vertical; passing a
+   *  different existing Category makes this component reusable for a
+   *  future city + personal-loans/tax-relief page without further
+   *  changes here. */
+  category?: Category;
 }) {
   const [data, setData] = useState<FormState>(EMPTY);
   const [phoneError, setPhoneError] = useState<string | null>(null);
@@ -201,7 +211,7 @@ export function CityConsultationForm({
 
   return (
     <div className="surface-card">
-      <h3 className="text-xl">Get Free Information</h3>
+      <h3 className="text-xl">{getContextualFormHeading(cityLabel, category)}</h3>
       <p className="mt-1 text-sm text-muted-foreground">
         Give us your basic information so you can discuss available options.
       </p>
