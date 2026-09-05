@@ -18,6 +18,7 @@ import {
   DELINQUENCY_OPTIONS,
   EMPLOYMENT_OPTIONS,
   SETTLEMENT_RANGE_BY_STAGE,
+  DEFAULT_FEE_PCT,
 } from "@/lib/calculators/debtSettlement";
 import type {
   DelinquencyStage,
@@ -57,6 +58,7 @@ export function DebtSettlementCalculator() {
   const [feePct, setFeePct] = useState("");
   const [targetPayment, setTargetPayment] = useState("");
   const settleOverridden = useRef(false);
+  const feeOverridden = useRef(false);
   const completedHash = useRef("");
 
   useEffect(() => {
@@ -70,6 +72,19 @@ export function DebtSettlementCalculator() {
       setSettlePct(String(Math.round(defaultSettlementPct(delinquency) * 100)));
     }
   }, [delinquency]);
+
+  // Auto-fill the program fee assumption (DEFAULT_FEE_PCT, the same
+  // constant validateInputs/calculateSettlement already treat as the
+  // industry-standard midpoint), unless the user has manually edited the
+  // field. Without this, the field stayed blank forever and permanently
+  // failed FEE_MIN/FEE_MAX validation even though it's labeled as an
+  // adjustable *assumption*, not a required user entry — mirrors the
+  // settlement-% auto-fill above. Sprint B.1 fix.
+  useEffect(() => {
+    if (!feeOverridden.current) {
+      setFeePct(String(Math.round(DEFAULT_FEE_PCT * 100)));
+    }
+  }, []);
 
   // ── Parse + compute ──
   const inputs: SettlementInputs | null = useMemo(() => {
@@ -244,7 +259,10 @@ export function DebtSettlementCalculator() {
                 label="Estimated program fee"
                 suffix="%"
                 value={feePct}
-                onChange={(e) => setFeePct(e.target.value)}
+                onChange={(e) => {
+                  feeOverridden.current = true;
+                  setFeePct(e.target.value);
+                }}
                 placeholder="22"
               />
               <p className="mt-1.5 text-xs text-muted-foreground">
