@@ -30,7 +30,8 @@ import { StatCard } from "@/components/tools/ToolCharts";
 import { CostBars } from "@/components/tools/ComparisonCharts";
 import { CompareTable, type CompareColumn, type CompareRow } from "@/components/tools/CompareTable";
 import { DtiMeter, type MeterZone } from "@/components/tools/DtiMeter";
-import { HeroStat, NoticeBox, SoftCTA } from "@/components/tools/ResultBlocks";
+import { HeroStat, NoticeBox } from "@/components/tools/ResultBlocks";
+import { InlineConsultationCard } from "@/components/shared/InlineConsultationCard";
 import { ToolReportActions } from "@/components/tools/ToolReportActions";
 import { reportDateLabel, type ToolReportData } from "@/lib/calculators/report";
 
@@ -352,6 +353,14 @@ export function MortgageRefinanceCalculator() {
             : invalidReason ?? ""}
         </div>
 
+        {/* Sprint B — always-visible consultation card (Phase 2/3): never
+            gated on a result existing, replaces the trailing SoftCTA
+            (Phase 9). Copy is deliberately generic/truthful, not
+            mortgage-specific — see sourceContext.ts: WeHelpFinance
+            doesn't offer mortgage/refinance specialists (unresolved
+            business decision, Sprint A item 9 / audit F-07). */}
+        <InlineConsultationCard toolName="mortgage_refi" source="mortgage_refi_calculator" />
+
         {!result && (
           <NoticeBox tone="neutral">
             {invalidReason ?? "Enter your mortgage details on the left — results update live."}
@@ -543,23 +552,6 @@ export function MortgageRefinanceCalculator() {
             </NoticeBox>
 
             {reportData && <ToolReportActions data={reportData} />}
-
-            {/* REMEDIATION SPRINT A (item 9): WeHelpFinance's specialist
-                network currently covers debt relief, personal loans, and
-                tax relief — not mortgage/refinance lending directly. This
-                copy is written to be honest about that rather than imply
-                a mortgage specialist will call. No mortgage lead category
-                or partner has been invented; see
-                src/lib/leads/sourceContext.ts for the note shown on
-                /get-help when this CTA is followed. If a real mortgage
-                partner is added later, this is a business decision to
-                revisit, not something to assume here. */}
-            <SoftCTA
-              heading="Want help lowering your DTI before you refinance?"
-              body="WeHelpFinance connects consumers with debt relief, personal loan, and tax relief specialists — not mortgage lenders. If consolidating or resolving other debt could help your refinance readiness, a specialist can talk through those options free and confidential."
-              tool="mortgage_refi"
-              source="mortgage_refi_calculator"
-            />
           </>
         )}
       </div>

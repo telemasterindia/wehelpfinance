@@ -26,7 +26,8 @@ import { trackToolEvent } from "@/lib/calculators/track";
 import { ToolField } from "@/components/tools/ToolField";
 import { ToolSelect } from "@/components/tools/ToolSelect";
 import { StatCard } from "@/components/tools/ToolCharts";
-import { NoticeBox, SoftCTA } from "@/components/tools/ResultBlocks";
+import { NoticeBox } from "@/components/tools/ResultBlocks";
+import { InlineConsultationCard } from "@/components/shared/InlineConsultationCard";
 import { DtiMeter, type MeterZone } from "@/components/tools/DtiMeter";
 import { FinancialHealthGauge } from "@/components/tools/FinancialHealthGauge";
 import { SpendingDonut, RuleBars } from "@/components/tools/BudgetPlannerCharts";
@@ -353,6 +354,11 @@ export function BudgetPlanner() {
             : invalidReason ?? ""}
         </div>
 
+        {/* Sprint B — always-visible consultation card (Phase 2/3): never
+            gated on a result existing, replaces the trailing SoftCTA
+            (Phase 9 — one conversion surface, not two competing ones). */}
+        <InlineConsultationCard toolName="budget_planner" source="budget_planner_calculator" />
+
         {!result && (
           <NoticeBox tone="neutral">
             {invalidReason ?? "Enter your numbers on the left — the budget updates live."}
@@ -633,13 +639,6 @@ export function BudgetPlanner() {
             </NoticeBox>
 
             {reportData && <ToolReportActions data={reportData} />}
-
-            <SoftCTA
-              heading="Want a human look at your budget?"
-              body="Talk through the plan, the debt lines, and the options behind them with a specialist — free and confidential."
-              tool="budget_planner"
-              source="budget_planner_calculator"
-            />
           </>
         )}
       </div>

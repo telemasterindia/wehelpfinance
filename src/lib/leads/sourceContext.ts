@@ -30,6 +30,14 @@ export interface LeadSourceContext {
    *  tool doesn't have a matching service so the user isn't misled into
    *  thinking a matching specialist exists. */
   note?: string;
+  // Sprint B — copy for the always-visible InlineConsultationCard that
+  // sits beside this calculator. Deliberately distinct per tool (never
+  // generic copy/pasted) per the customer-POV audit in the Sprint B
+  // report. Optional: only tools that actually render an inline card
+  // set these.
+  inlineHeading?: string;
+  inlineDescription?: string;
+  inlineCta?: string;
 }
 
 // Keys MUST match the `source` slug already passed to
@@ -40,49 +48,81 @@ export const LEAD_SOURCE_CONTEXT: Record<string, LeadSourceContext> = {
   personal_loan_calculator: {
     label: "Personal Loan Calculator",
     category: "personal-loans",
+    inlineHeading: "Want to Explore Your Personal Loan Options?",
+    inlineDescription: "Share your information and a specialist can discuss available options with you.",
+    inlineCta: "Explore My Options",
   },
   debt_settlement_calculator: {
     label: "Debt Settlement Calculator",
     category: "debt-relief",
+    inlineHeading: "See What Debt Options May Be Available",
+    inlineDescription: "Share a few details and a specialist can discuss your situation and possible options with you.",
+    inlineCta: "See My Options",
   },
   debt_payoff_calculator: {
     label: "Debt Payoff Calculator",
     category: "debt-relief",
+    inlineHeading: "Want Help With Your Debt Payoff Plan?",
+    inlineDescription: "Share a few details if you'd like to discuss your situation and possible repayment options with a specialist.",
+    inlineCta: "Talk to a Specialist",
   },
   debt_freedom_planner: {
     label: "Debt Freedom Planner",
     category: "debt-relief",
+    inlineHeading: "Want Help Creating a Path Out of Debt?",
+    inlineDescription: "Share a few details if you'd like to discuss your situation and possible next steps.",
+    inlineCta: "Discuss My Options",
   },
   debt_solutions_comparison: {
     label: "Debt Solutions Comparison",
     category: "debt-relief",
+    inlineHeading: "Want Help Comparing Your Debt Options?",
+    inlineDescription: "Share a few details and a specialist can help you understand the options relevant to your situation.",
+    inlineCta: "Discuss My Options",
   },
   consumer_rights_wizard: {
     label: "Consumer Rights & Debt Options Wizard",
     category: "debt-relief",
+    // Not in Sprint B's named calculator set — no inline card added there;
+    // fields left unset intentionally.
   },
   dti_calculator: {
     label: "DTI Calculator",
     // No forced category — DTI is used for both mortgage-readiness and
     // general debt questions, and neither guess is safe to assume.
+    inlineHeading: "Want Help Understanding Your Debt-to-Income Ratio?",
+    inlineDescription: "Share a few details if you'd like to discuss what your numbers may mean for your financial options.",
+    inlineCta: "Discuss My Options",
   },
   budget_planner_calculator: {
     label: "Budget Planner",
     // No forced category — a budget shortfall isn't necessarily a
     // debt-relief situation.
+    inlineHeading: "Want Help With Your Financial Plan?",
+    inlineDescription: "Share a few details if you'd like to discuss your budget and possible next steps with a specialist.",
+    inlineCta: "Get My Options",
   },
   financial_health_calculator: {
     label: "Financial Health Score",
     // No forced category — deliberately general-purpose.
+    inlineHeading: "Want to Improve Your Financial Position?",
+    inlineDescription: "Share a few details if you'd like to discuss your financial situation and possible next steps.",
+    inlineCta: "Discuss My Options",
   },
   mortgage_refi_calculator: {
     label: "Mortgage Refinance Calculator",
-    // BUSINESS DECISION (see audit F-07 / Sprint A item 9): WeHelpFinance's
-    // current specialist network covers debt relief, personal loans, and
-    // tax relief — NOT mortgage or refinance lending. No category is
-    // attached here, and no mortgage category should be invented until
-    // the business confirms a real mortgage/refinance partner exists.
+    // BUSINESS DECISION (see audit F-07 / Sprint A item 9, still
+    // unresolved in Sprint B): WeHelpFinance's current specialist
+    // network covers debt relief, personal loans, and tax relief — NOT
+    // mortgage or refinance lending. No category is attached here, and
+    // no mortgage category/partner should be invented until the business
+    // confirms a real mortgage/refinance partner exists. The inline
+    // card's copy below is deliberately generic and truthful rather than
+    // promising a mortgage specialist.
     note: "WeHelpFinance doesn't currently connect consumers with mortgage or refinance specialists directly. If reducing other debt could help your refinance readiness, pick the closest option below — or call us to talk through it.",
+    inlineHeading: "Want to Discuss Your Financial Options?",
+    inlineDescription: "Share a few details if you'd like to discuss your situation with a specialist.",
+    inlineCta: "Discuss My Options",
   },
 };
 

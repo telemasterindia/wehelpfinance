@@ -10,8 +10,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
-import { Phone, ArrowRight, AlertTriangle, Sparkles, Info } from "lucide-react";
+import { AlertTriangle, Sparkles, Info } from "lucide-react";
 import {
   calculateSettlement,
   defaultSettlementPct,
@@ -33,7 +32,7 @@ import {
   parseRate,
 } from "@/lib/calculators/debtPayoff";
 import { trackToolEvent } from "@/lib/calculators/track";
-import { buildHelpHref } from "@/lib/leads/sourceContext";
+import { InlineConsultationCard } from "@/components/shared/InlineConsultationCard";
 import { ToolReportActions } from "@/components/tools/ToolReportActions";
 import { reportDateLabel } from "@/lib/calculators/report";
 import { ToolField } from "@/components/tools/ToolField";
@@ -329,12 +328,18 @@ export function DebtSettlementCalculator() {
       </div>
 
       {/* ══════════════ RIGHT — Results (sticky desktop) ══════════════ */}
-      <div className="lg:sticky lg:top-24">
+      <div className="lg:sticky lg:top-24 space-y-6">
         <div aria-live="polite" className="sr-only">
           {result
             ? `Estimated settlement ${fmtUSD(result.settlementAmount)}, total cost ${fmtUSD(result.totalCost)}, net savings ${fmtUSD(result.netSavings)}, over ${fmtMonths(result.months)}.`
             : "Enter your debt details to see your settlement estimate."}
         </div>
+
+        {/* Sprint B — always-visible consultation card (Phase 2/3): never
+            gated on a result existing, replaces the old bottom-of-column
+            Call now / Get free help block. Used on both /debt-settlement
+            and /debt-settlement-calculator via this one shared component. */}
+        <InlineConsultationCard toolName="debt_settlement" source="debt_settlement_calculator" />
 
         {!result ? (
           <div className="rounded-3xl border border-dashed border-border bg-card/60 p-8 text-center">
@@ -441,45 +446,6 @@ export function DebtSettlementCalculator() {
                 <strong className="text-foreground">Taxes:</strong>{" "}
                 {result.taxNote}
               </p>
-            </div>
-
-            {/* ── Soft CTA — value first, never blocking ── */}
-            <div className="rounded-3xl border border-border bg-card p-5">
-              <p className="font-display text-lg text-foreground">
-                Need help understanding your options?
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Speak with a debt specialist — free consultation, no obligation,
-                confidential.
-              </p>
-              <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
-                <a
-                  href="tel:+17183604806"
-                  onClick={() =>
-                    trackToolEvent("phone_clicked", { tool: "debt_settlement" })
-                  }
-                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full border border-primary bg-background px-5 text-sm font-semibold text-primary transition hover:bg-primary-soft focus:outline-none focus:ring-2 focus:ring-primary/30"
-                >
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                  Call now
-                </a>
-                <Link
-                  href={buildHelpHref("debt_settlement_calculator", "debt-relief")}
-                  onClick={() => {
-                    trackToolEvent("cta_clicked", {
-                      tool: "debt_settlement",
-                      cta: "get_free_help",
-                    });
-                    trackToolEvent("lead_form_started", {
-                      source: "debt_settlement_calculator",
-                    });
-                  }}
-                  className="btn-cta flex-1 !min-h-[48px] text-sm"
-                >
-                  Get free help
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
             </div>
 
             <ToolReportActions

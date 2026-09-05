@@ -28,6 +28,37 @@ export interface ConsultationContact {
   /** Affirmative consent checkbox state — submission is blocked
    *  client-side (FinancialConsultationModal) unless this is true. */
   consentGiven: boolean;
+  // Sprint B additions — optional so the existing FinancialConsultationModal
+  // (single "Full name" field, no state) keeps working unchanged. The new
+  // InlineConsultationCard sets these explicitly; when it does, `fullName`
+  // is derived as `${firstName} ${lastName}`.trim() so the payload's
+  // from_name/full_name fields stay populated for either caller.
+  firstName?: string;
+  lastName?: string;
+  state?: string;
+}
+
+/** Fields the InlineConsultationCard collects (first/last name + state,
+ *  matching the primary LeadForm's contact-step shape) — separate from
+ *  ConsultationContact's more permissive `fullName`-only modal shape. */
+export interface InlineConsultationFields {
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  state: string;
+}
+
+/** Validation for the inline consultation card — mirrors validateConsultation's
+ *  phone/email checks, plus first/last name and state (all required, matching
+ *  the primary LeadForm's contact-step expectations). */
+export function validateInlineConsultation(f: InlineConsultationFields): string | null {
+  if (!f.firstName.trim()) return "Please enter your first name.";
+  if (!f.lastName.trim()) return "Please enter your last name.";
+  if (f.phone.replace(/\D/g, "").length < 10) return "Please enter a 10-digit phone number.";
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim())) return "Please enter a complete email address.";
+  if (!f.state) return "Please select your state.";
+  return null;
 }
 
 export interface ConsultationMeta {
@@ -35,6 +66,14 @@ export interface ConsultationMeta {
   reportGenerated: boolean;
   reportPrinted: boolean;
   reportDownloaded: boolean;
+  /** Sprint B: which surface generated this lead — defaults to the
+   *  existing "financial_consultation_modal" value so the post-report
+   *  modal's behavior is unchanged. InlineConsultationCard passes its
+   *  own source slug (matching src/lib/leads/sourceContext.ts) instead. */
+  source?: string;
+  /** Sprint B: LeadForm category, when the calculator's source maps to
+   *  one unambiguously (see sourceContext.ts). Never guessed here. */
+  category?: string;
 }
 
 /** Basic, forgiving validation mirroring the primary LeadForm. Consent is
@@ -113,12 +152,16 @@ export async function submitConsultationLead(
         from_name: contact.fullName.trim() || "WeHelpFinance Consultation Lead",
         // Customer-entered
         full_name: contact.fullName.trim(),
+        first_name: contact.firstName?.trim() ?? "",
+        last_name: contact.lastName?.trim() ?? "",
         phone: contact.phone.trim(),
         email: contact.email.trim(),
+        state: contact.state ?? "",
         lead_type: "Free Financial Consultation",
         // Auto-captured metadata (internal only — never shown to the user)
         tool_name: meta.toolName,
-        source: "financial_consultation_modal",
+        source: meta.source ?? "financial_consultation_modal",
+        category: meta.category ?? "",
         report_generated: meta.reportGenerated ? "yes" : "no",
         report_printed: meta.reportPrinted ? "yes" : "no",
         report_downloaded: meta.reportDownloaded ? "yes" : "no",

@@ -50,7 +50,8 @@ import type {
   CompareColumn,
   CompareRow,
 } from "@/components/tools/CompareTable";
-import { HeroStat, NoticeBox, SoftCTA } from "@/components/tools/ResultBlocks";
+import { HeroStat, NoticeBox } from "@/components/tools/ResultBlocks";
+import { InlineConsultationCard } from "@/components/shared/InlineConsultationCard";
 
 const IMPACT_LABEL: Record<ImpactLevel, string> = {
   none: "None",
@@ -519,12 +520,17 @@ export function DebtSolutionsComparison() {
       </div>
 
       {/* ══════════════ RIGHT — Verdict (sticky desktop) ══════════════ */}
-      <div className="lg:sticky lg:top-24">
+      <div className="lg:sticky lg:top-24 space-y-6">
         <div aria-live="polite" className="sr-only">
           {result
             ? `Best fit for your goal: ${result.recommendation.name}. ${result.recommendation.reason}`
             : "Enter your situation to compare debt solutions."}
         </div>
+
+        {/* Sprint B — always-visible consultation card (Phase 2/3): never
+            gated on a result existing, replaces the trailing SoftCTA
+            (Phase 9 — one conversion surface, not two competing ones). */}
+        <InlineConsultationCard toolName="debt_solutions" source="debt_solutions_comparison" />
 
         {!result ? (
           <div className="rounded-3xl border border-dashed border-border bg-card/60 p-8 text-center">
@@ -650,14 +656,6 @@ export function DebtSolutionsComparison() {
                   "All five paths are priced with the shared WeHelpFinance engines and the disclosed assumptions above.",
                 ],
               }}
-            />
-
-            <SoftCTA
-              heading="Need help reviewing your options?"
-              body="Speak with a debt specialist — free, confidential, no obligation."
-              tool="debt_solutions"
-              source="debt_solutions_comparison"
-              category="debt-relief"
             />
 
             <details className="rounded-2xl border border-border bg-card p-4 text-sm">

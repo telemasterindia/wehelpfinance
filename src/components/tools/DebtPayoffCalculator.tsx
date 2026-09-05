@@ -9,12 +9,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import {
   Plus,
   Trash2,
-  Phone,
-  ArrowRight,
   AlertTriangle,
   Snowflake,
   TrendingDown,
@@ -37,7 +34,7 @@ import type {
   PayoffPlan,
 } from "@/lib/calculators/debtPayoff";
 import { trackToolEvent } from "@/lib/calculators/track";
-import { buildHelpHref } from "@/lib/leads/sourceContext";
+import { InlineConsultationCard } from "@/components/shared/InlineConsultationCard";
 import { ToolReportActions } from "@/components/tools/ToolReportActions";
 import { reportDateLabel } from "@/lib/calculators/report";
 import { ToolField } from "@/components/tools/ToolField";
@@ -434,13 +431,19 @@ export function DebtPayoffCalculator() {
       </div>
 
       {/* ══════════════════ RIGHT — Results (sticky on desktop) ══════════════════ */}
-      <div className="lg:sticky lg:top-24">
+      <div className="lg:sticky lg:top-24 space-y-6">
         {/* Screen-reader live summary */}
         <div aria-live="polite" className="sr-only">
           {plan
             ? `Debt-free in ${fmtMonths(plan.months)}, around ${payoffDateLabel(plan.months)}. Total interest ${fmtUSD(plan.totalInterest)}.`
             : "Enter your debts to see your payoff plan."}
         </div>
+
+        {/* Sprint B — always-visible consultation card, never gated on a
+            result existing (Phase 2/3). Replaces the old bottom-of-column
+            "Call now / Get free help" CTA (Phase 9 — one conversion
+            surface, not two competing ones). */}
+        <InlineConsultationCard toolName="debt_payoff" source="debt_payoff_calculator" />
 
         {!plan ? (
           <div className="rounded-3xl border border-dashed border-border bg-card/60 p-8 text-center">
@@ -604,46 +607,6 @@ export function DebtPayoffCalculator() {
                 }}
               />
             )}
-
-            {/* ── Soft CRO block — value first, never blocking ── */}
-            <div className="rounded-3xl border border-border bg-card p-5">
-              <p className="font-display text-lg text-foreground">
-                Need professional help reducing your debt?
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                If these payments aren't realistic for your budget, a specialist
-                can walk you through settlement and consolidation options — free
-                and confidential.
-              </p>
-              <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
-                <a
-                  href="tel:+17183604806"
-                  onClick={() =>
-                    trackToolEvent("phone_clicked", { tool: "debt_payoff" })
-                  }
-                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full border border-primary bg-background px-5 text-sm font-semibold text-primary transition hover:bg-primary-soft focus:outline-none focus:ring-2 focus:ring-primary/30"
-                >
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                  Call now
-                </a>
-                <Link
-                  href={buildHelpHref("debt_payoff_calculator", "debt-relief")}
-                  onClick={() => {
-                    trackToolEvent("cta_clicked", {
-                      tool: "debt_payoff",
-                      cta: "get_free_help",
-                    });
-                    trackToolEvent("lead_form_started", {
-                      source: "debt_payoff_calculator",
-                    });
-                  }}
-                  className="btn-cta flex-1 !min-h-[48px] text-sm"
-                >
-                  Get free help
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
           </div>
         )}
       </div>

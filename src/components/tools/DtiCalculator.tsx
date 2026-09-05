@@ -47,7 +47,8 @@ import { StatCard } from "@/components/tools/ToolCharts";
 import { CostBars } from "@/components/tools/ComparisonCharts";
 import { DtiMeter, IncomeAllocationBar } from "@/components/tools/DtiMeter";
 import type { MeterZone } from "@/components/tools/DtiMeter";
-import { HeroStat, NoticeBox, SoftCTA } from "@/components/tools/ResultBlocks";
+import { HeroStat, NoticeBox } from "@/components/tools/ResultBlocks";
+import { InlineConsultationCard } from "@/components/shared/InlineConsultationCard";
 
 const METER_ZONES: MeterZone[] = DTI_BANDS.map((b) => ({
   max: b.max === Infinity ? METER_CAP : b.max,
@@ -601,12 +602,17 @@ export function DtiCalculator() {
       </div>
 
       {/* ══════════════ RIGHT — Results (sticky desktop) ══════════════ */}
-      <div className="lg:sticky lg:top-24">
+      <div className="lg:sticky lg:top-24 space-y-6">
         <div aria-live="polite" className="sr-only">
           {result
             ? `Your back-end debt-to-income ratio is ${result.backEnd.toFixed(1)} percent — ${result.band.label}.`
             : "Enter your income and monthly debts to see your DTI."}
         </div>
+
+        {/* Sprint B — always-visible consultation card (Phase 2/3): never
+            gated on a result existing, replaces the trailing SoftCTA
+            (Phase 9 — one conversion surface, not two competing ones). */}
+        <InlineConsultationCard toolName="dti" source="dti_calculator" />
 
         {!result ? (
           <div className="rounded-3xl border border-dashed border-border bg-card/60 p-8 text-center">
@@ -826,13 +832,6 @@ export function DtiCalculator() {
                   "DTI = monthly debt obligations ÷ gross monthly income, using contractual debts only — the same math lenders use.",
                 ],
               }}
-            />
-
-            <SoftCTA
-              heading="Need help reviewing these numbers?"
-              body="Speak with a mortgage or debt specialist — free consultation, no obligation, confidential."
-              tool="dti"
-              source="dti_calculator"
             />
 
             <details className="rounded-2xl border border-border bg-card p-4 text-sm">

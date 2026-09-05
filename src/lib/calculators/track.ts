@@ -26,7 +26,17 @@ export type ToolEvent =
   | "report_print_clicked"
   | "report_action_modal_viewed"
   | "report_action_modal_accepted"
-  | "report_action_modal_dismissed";
+  | "report_action_modal_dismissed"
+  // Sprint B — visible inline consultation card (one per calculator).
+  // "inline_consultation_viewed" fires once on mount (the card is always
+  // rendered, unconditional on any calculation); "lead_form_started" and
+  // "generate_lead" below are REUSED (not new event names) so inline
+  // submissions feed the same funnel/conversion signals as the primary
+  // LeadForm rather than a second, disconnected taxonomy.
+  | "inline_consultation_viewed"
+  // Reused from the primary LeadForm's local analytics helper so both
+  // lead paths report the same "successful submission" conversion event.
+  | "generate_lead";
 
 export function trackToolEvent(
   event: ToolEvent,

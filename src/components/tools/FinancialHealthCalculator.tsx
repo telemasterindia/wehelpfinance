@@ -29,7 +29,8 @@ import { trackToolEvent } from "@/lib/calculators/track";
 import { ToolField } from "@/components/tools/ToolField";
 import { ToolSelect } from "@/components/tools/ToolSelect";
 import { StatCard } from "@/components/tools/ToolCharts";
-import { NoticeBox, SoftCTA } from "@/components/tools/ResultBlocks";
+import { NoticeBox } from "@/components/tools/ResultBlocks";
+import { InlineConsultationCard } from "@/components/shared/InlineConsultationCard";
 import { FinancialHealthGauge } from "@/components/tools/FinancialHealthGauge";
 import { ToolReportActions } from "@/components/tools/ToolReportActions";
 import { reportDateLabel, type ToolReportData } from "@/lib/calculators/report";
@@ -268,6 +269,11 @@ export function FinancialHealthCalculator() {
             : invalidReason ?? ""}
         </div>
 
+        {/* Sprint B — always-visible consultation card (Phase 2/3): never
+            gated on a result existing, replaces the trailing SoftCTA
+            (Phase 9 — one conversion surface, not two competing ones). */}
+        <InlineConsultationCard toolName="financial_health" source="financial_health_calculator" />
+
         {!result && (
           <NoticeBox tone="neutral">
             {invalidReason ?? "Enter your numbers on the left — your score updates live."}
@@ -470,13 +476,6 @@ export function FinancialHealthCalculator() {
             </NoticeBox>
 
             {reportData && <ToolReportActions data={reportData} />}
-
-            <SoftCTA
-              heading="Want a human read on your numbers?"
-              body="Talk through your score, the action plan, and the options behind it with a specialist — free and confidential."
-              tool="financial_health"
-              source="financial_health_calculator"
-            />
           </>
         )}
       </div>

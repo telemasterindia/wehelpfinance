@@ -3,9 +3,10 @@
 // Personal Loan Eligibility & Payment Calculator — Sprint 5.
 // Client component: inputs left, live results right. Reuses the
 // shared platform primitives (ToolField/ToolSelect, StatCard,
-// HeroStat/NoticeBox/SoftCTA, DtiMeter, CompareTable, CostBars) and
-// is the first consumer of the shared branded report system
-// (ToolReportActions).
+// HeroStat/NoticeBox, DtiMeter, CompareTable, CostBars) and is the
+// first consumer of the shared branded report system
+// (ToolReportActions). Sprint B replaced the trailing SoftCTA with the
+// always-visible InlineConsultationCard.
 //
 // Analytics: bands and slugs only — never raw dollars (platform
 // privacy standard).
@@ -52,7 +53,8 @@ import {
   type CompareRow,
 } from "@/components/tools/CompareTable";
 import { DtiMeter, type MeterZone } from "@/components/tools/DtiMeter";
-import { HeroStat, NoticeBox, SoftCTA } from "@/components/tools/ResultBlocks";
+import { HeroStat, NoticeBox } from "@/components/tools/ResultBlocks";
+import { InlineConsultationCard } from "@/components/shared/InlineConsultationCard";
 import { ToolReportActions } from "@/components/tools/ToolReportActions";
 import { reportDateLabel, type ToolReportData } from "@/lib/calculators/report";
 import { ChevronDown } from "lucide-react";
@@ -496,6 +498,11 @@ export function PersonalLoanCalculator() {
             : (invalidReason ?? "")}
         </div>
 
+        {/* Sprint B — always-visible consultation card (Phase 2/3): never
+            gated on a result existing, replaces the trailing SoftCTA
+            (Phase 9 — one conversion surface, not two competing ones). */}
+        <InlineConsultationCard toolName="personal_loan" source="personal_loan_calculator" />
+
         {!result && (
           <NoticeBox tone="neutral">
             {invalidReason ??
@@ -677,14 +684,6 @@ export function PersonalLoanCalculator() {
             </NoticeBox>
 
             {reportData && <ToolReportActions data={reportData} />}
-
-            <SoftCTA
-              heading="Need help reviewing your financing options?"
-              body="Talk through personal loans, consolidation, settlement, or refinancing with a specialist — free and confidential."
-              tool="personal_loan"
-              source="personal_loan_calculator"
-              category="personal-loans"
-            />
           </>
         )}
       </div>

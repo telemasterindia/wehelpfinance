@@ -31,7 +31,8 @@ import { ToolSelect } from "@/components/tools/ToolSelect";
 import { StatCard } from "@/components/tools/ToolCharts";
 import { CostBars } from "@/components/tools/ComparisonCharts";
 import { CompareTable, type CompareColumn, type CompareRow } from "@/components/tools/CompareTable";
-import { NoticeBox, SoftCTA } from "@/components/tools/ResultBlocks";
+import { NoticeBox } from "@/components/tools/ResultBlocks";
+import { InlineConsultationCard } from "@/components/shared/InlineConsultationCard";
 import { DebtFreedomTimeline } from "@/components/tools/DebtFreedomTimeline";
 import { ToolReportActions } from "@/components/tools/ToolReportActions";
 import { reportDateLabel, type ToolReportData } from "@/lib/calculators/report";
@@ -301,6 +302,11 @@ export function DebtFreedomPlanner() {
             : invalidReason ?? ""}
         </div>
 
+        {/* Sprint B — always-visible consultation card (Phase 2/3): never
+            gated on a result existing, replaces the trailing SoftCTA
+            (Phase 9 — one conversion surface, not two competing ones). */}
+        <InlineConsultationCard toolName="debt_freedom" source="debt_freedom_planner" />
+
         {!result && (
           <NoticeBox tone="neutral">
             {invalidReason ?? "Enter your numbers on the left — the comparison updates live."}
@@ -478,14 +484,6 @@ export function DebtFreedomPlanner() {
             </NoticeBox>
 
             {reportData && <ToolReportActions data={reportData} />}
-
-            <SoftCTA
-              heading="Want to talk through the strategy comparison?"
-              body="Walk the six paths, the trade-offs, and your roadmap with a specialist — free and confidential."
-              tool="debt_freedom"
-              source="debt_freedom_planner"
-              category="debt-relief"
-            />
           </>
         )}
       </div>
