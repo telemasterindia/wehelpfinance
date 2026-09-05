@@ -1,5 +1,6 @@
 import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/seo";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { StateServicePage } from "@/components/StateServicePage";
 import { faqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
 import { STATES } from "@/lib/stateData";
@@ -181,13 +182,14 @@ export default function Page() {
 
             <h2>South Florida's Unique Challenges</h2>
             <p>
-              The Miami–Fort Lauderdale–West Palm Beach metro has cost of living
+              The <Link href="/debt-settlement/miami">Miami</Link>–Fort Lauderdale–West Palm Beach metro has cost of living
               pressures that rival New York City for many consumer categories —
               particularly housing and insurance — while wages for service,
               healthcare support, and hospitality workers often trail
               significantly behind. This gap is a primary driver of credit card
               dependency in South Florida's working-class and middle-income
-              communities.
+              communities. See our <Link href="/debt-settlement/miami">Miami-specific debt settlement guide</Link> for
+              local context and Florida's legal framework in more detail.
             </p>
             <p>
               For Floridians across all regions, the right approach to debt
