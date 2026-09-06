@@ -47,7 +47,15 @@ export function ServicePage({
       <section className="relative">
         <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-primary-soft/40 to-background" />
         <div className="container-page grid gap-10 py-16 lg:grid-cols-[1.1fr_1fr] lg:items-start lg:gap-12">
-          <div>
+          {/* Sprint G.4A: min-w-0 fixes a latent CSS Grid bug — a grid
+              item's default min-width is `auto`, so wide non-wrapping
+              content (a ComparisonTable) in `children` could force this
+              column, and the whole page, wider than the viewport on
+              mobile. This never surfaced before because no ServicePage
+              caller had passed wide content via `children`; it's a pure
+              overflow guard and changes nothing for existing shorter
+              content. */}
+          <div className="min-w-0">
             <span className="inline-flex rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
               {eyebrow}
             </span>

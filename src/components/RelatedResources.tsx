@@ -1,8 +1,23 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { STATES } from "@/lib/stateData";
 
 export type ResourceLink = { href: string; label: string };
 export type ResourceGroup = { heading: string; links: ResourceLink[] };
+
+// Sprint G.4A — none of the three vertical hub pages (/debt-relief,
+// /personal-loans, /tax-relief) linked to their own 5 state sub-pages
+// anywhere in their body content; GSC shows /personal-loans/florida
+// getting real impressions (427) at a very weak average position
+// (~86.6), and a hub page with zero internal links pointing at its own
+// state pages is a plausible contributor. Generated from the same
+// `STATES` data source sitemap.ts already uses, so a state added later
+// doesn't require a second hand-edit here.
+function stateLinks(vertical: "debt-relief" | "personal-loans" | "tax-relief"): ResourceLink[] {
+  return Object.values(STATES)
+    .map((s) => ({ href: `/${vertical}/${s.slug}`, label: s.name }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+}
 
 export function RelatedResources({
   groups,
@@ -55,8 +70,13 @@ export const DEBT_RELIEF_RELATED: ResourceGroup[] = [
     links: [{ href: "/debt-settlement-calculator", label: "Debt Settlement Calculator" }],
   },
   {
+    heading: "Browse by State",
+    links: stateLinks("debt-relief"),
+  },
+  {
     heading: "Learn More",
     links: [
+      { href: "/debt-relief-guide", label: "Complete Debt Relief Guide" },
       { href: "/editorial-policy", label: "Our Editorial Standards" },
       { href: "/about", label: "About WeHelpFinance" },
     ],
@@ -76,6 +96,10 @@ export const PERSONAL_LOANS_RELATED: ResourceGroup[] = [
     links: [{ href: "/debt-settlement-calculator", label: "Debt Settlement Calculator" }],
   },
   {
+    heading: "Browse by State",
+    links: stateLinks("personal-loans"),
+  },
+  {
     heading: "Learn More",
     links: [
       { href: "/editorial-policy", label: "Our Editorial Standards" },
@@ -91,6 +115,21 @@ export const TAX_RELIEF_RELATED: ResourceGroup[] = [
       { href: "/debt-relief", label: "Debt Relief" },
       { href: "/personal-loans", label: "Personal Loans" },
     ],
+  },
+  {
+    // Sprint G.4A: /tax-relief previously linked to neither of its own
+    // two most important sub-pages anywhere on the page. This is the
+    // page GSC-prioritized query cluster ("back taxes help", "IRS back
+    // taxes help") is supposed to funnel toward.
+    heading: "Tax Topics",
+    links: [
+      { href: "/back-taxes-help", label: "Back Taxes Help" },
+      { href: "/irs-debt-relief", label: "IRS Debt Relief Options" },
+    ],
+  },
+  {
+    heading: "Browse by State",
+    links: stateLinks("tax-relief"),
   },
   {
     heading: "Learn More",
