@@ -62,6 +62,14 @@ const FAQS = [
     q: "Can a debt collector threaten to sue me?",
     a: "A collector can tell you they intend to file a lawsuit if they actually intend to and have the legal authority to do so. However, threatening legal action they do not intend to take, or that they cannot legally pursue, is an FDCPA violation.",
   },
+  {
+    q: "Do my FDCPA rights change depending on which collection agency contacted me?",
+    a: "No. The FDCPA's protections apply the same way regardless of a collector's name — what matters is whether the company meets the legal definition of a \"debt collector\" under the Act and whether its specific conduct falls within the rules described on this page. We cannot say whether any particular company has violated the law in a specific case; that depends on the facts of the actual communication and is ultimately determined by a court, the CFPB, or a licensed attorney reviewing the details, not by this page.",
+  },
+  {
+    q: "Does the FDCPA cover business or commercial debt?",
+    a: "No. The FDCPA only applies to debt incurred primarily for personal, family, or household purposes — not business or commercial debt. If a debt was incurred for a business purpose, FDCPA protections generally do not apply, though other consumer or business protection laws may.",
+  },
 ];
 
 const TOC = [
@@ -74,6 +82,10 @@ const TOC = [
   },
   { id: "what-collectors-must-do", label: "What collectors must do" },
   { id: "your-rights-in-writing", label: "Using your rights in writing" },
+  {
+    id: "does-the-collector-name-matter",
+    label: "Does it matter which collection agency contacted you?",
+  },
   { id: "how-to-report-violations", label: "How to report FDCPA violations" },
   { id: "fdcpa-and-debt-relief", label: "FDCPA rights and debt relief" },
 ];
@@ -231,6 +243,12 @@ function Content() {
         FDCPA applies.
       </p>
       <p>
+        The law also only covers debt incurred primarily for <strong>personal,
+        family, or household purposes</strong> — credit cards, medical bills,
+        auto loans, and similar consumer debt. It generally does not apply to
+        business or commercial debt.
+      </p>
+      <p>
         Many states have their own debt collection laws that extend FDCPA-style
         protections to original creditors and provide consumers with additional
         rights beyond the federal minimum.
@@ -242,7 +260,8 @@ function Content() {
         following are illegal:
       </p>
       <p>
-        <strong>Harassment and abuse:</strong>
+        <strong>Harassment and abuse</strong> (15 U.S.C. § 1692d, sometimes
+        cited as "FDCPA Section 806"):
       </p>
       <ul>
         <li>
@@ -259,7 +278,8 @@ function Content() {
         <li>Failing to identify themselves as debt collectors when asked</li>
       </ul>
       <p>
-        <strong>False or misleading representations:</strong>
+        <strong>False or misleading representations</strong> (15 U.S.C. §
+        1692e, sometimes cited as "FDCPA Section 807"):
       </p>
       <ul>
         <li>Falsely claiming to be an attorney or government representative</li>
@@ -278,7 +298,8 @@ function Content() {
         </li>
       </ul>
       <p>
-        <strong>Unfair practices:</strong>
+        <strong>Unfair practices</strong> (15 U.S.C. § 1692f, sometimes cited
+        as "FDCPA Section 808"):
       </p>
       <ul>
         <li>
@@ -300,7 +321,8 @@ function Content() {
       </h2>
       <p>
         The FDCPA establishes specific rules about when and how debt collectors
-        can contact you:
+        can contact you (15 U.S.C. § 1692c, sometimes cited as "FDCPA Section
+        805"):
       </p>
       <p>
         <strong>Time restrictions:</strong> Collectors cannot contact you before
@@ -341,7 +363,13 @@ function Content() {
         <strong>Send a validation notice:</strong> Within five days of first
         contacting you, a collector must send you a written notice containing
         the amount of the debt, the name of the creditor, and a statement of
-        your right to dispute the debt and request validation within 30 days.
+        your right to dispute the debt and request validation within 30 days
+        (15 U.S.C. § 1692g, sometimes cited as "FDCPA Section 809"). Since
+        Regulation F took effect, the CFPB provides a standard format for this
+        — the <strong>Model Validation Notice</strong> (Form B-1) — which many
+        collectors use to satisfy this requirement, though using a differently
+        formatted notice that still contains the required information can also
+        be compliant.
       </p>
       <p>
         <strong>Identify themselves:</strong> Collectors must identify
@@ -390,6 +418,59 @@ function Content() {
         Keep copies of everything you send and receive. The documentation trail
         matters if you need to file a complaint or pursue legal action later.
       </p>
+
+      <h2 id="does-the-collector-name-matter">
+        Does It Matter Which Collection Agency Contacted You?
+      </h2>
+      <p>
+        No. Whether the company that contacted you is Financial Recovery
+        Services, National Credit Adjusters, Crown Asset Management, or any
+        other collection agency, the federal rights and rules described on
+        this page apply the same way. The FDCPA doesn't grant different
+        protections based on a collector's name — what matters is whether the
+        company meets the legal definition of a "debt collector" under the Act
+        (see <a href="#who-is-covered">Who Is Covered</a>, above), and whether
+        its specific conduct falls within the categories described in{" "}
+        <a href="#what-collectors-cannot-do">What Debt Collectors Cannot Do</a>
+        .
+      </p>
+      <p>
+        We are not able to say whether any particular company has or has not
+        violated the law in any specific case — that depends entirely on the
+        facts of the actual communication, and only a court, the CFPB, or a
+        licensed attorney reviewing those details can make that determination.
+        If you're unsure whether a specific interaction with any collector
+        crossed a legal line, the same steps apply regardless of the company's
+        name:
+      </p>
+      <ul>
+        <li>
+          Document the communication — date, time, what was said or written,
+          and who you spoke with
+        </li>
+        <li>
+          If you haven't already, consider sending a written debt validation
+          request (see our{" "}
+          <a href="/debt-validation-letter">debt validation letter template</a>
+          ) before making any payment
+        </li>
+        <li>
+          If you want the contact to stop, put that in writing as a cease
+          communication request
+        </li>
+        <li>
+          File a complaint with the{" "}
+          <a
+            href="https://www.consumerfinance.gov/complaint/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            CFPB
+          </a>{" "}
+          or your state attorney general if you believe your rights were
+          violated
+        </li>
+      </ul>
 
       <h2 id="how-to-report-violations">How to Report FDCPA Violations</h2>
       <p>If a debt collector violates the FDCPA, you have several options:</p>
