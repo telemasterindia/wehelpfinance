@@ -51,6 +51,7 @@ import {
   type Category,
 } from "@/components/LeadForm";
 import { getContextualFormHeading } from "@/lib/leads/formHeading";
+import { trackPhoneClick } from "@/lib/calculators/track";
 
 // Same option strings LeadForm's debt-relief category already sends —
 // preserves the existing backend values rather than inventing new ones.
@@ -284,7 +285,13 @@ export function CityConsultationForm({
         {submitError && (
           <div role="alert" className="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
             {submitError}{" "}
-            <a href="tel:+17183604806" className="font-semibold underline">Call (718) 360-4806</a>
+            <a
+              href="tel:+17183604806"
+              onClick={() => trackPhoneClick("content", { page_type: "city", service: category, city: cityLabel, state: stateAbbr, source_tool: `city_${citySlug}` })}
+              className="font-semibold underline"
+            >
+              Call (718) 360-4806
+            </a>
           </div>
         )}
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { Phone } from "lucide-react";
+import { trackPhoneClick } from "@/lib/calculators/track";
 
 const PHONE_NUMBER = "+17183604806";
 const PHONE_DISPLAY = "(718) 360-4806";
@@ -14,6 +15,7 @@ export function MobileCallButton() {
     >
       <a
         href={`tel:${PHONE_NUMBER}`}
+        onClick={() => trackPhoneClick("sticky")}
         className="flex min-h-[64px] w-full items-center justify-center gap-3 bg-primary px-5 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-primary-foreground shadow-2xl transition active:bg-primary/90"
         aria-label={`Call us at ${PHONE_DISPLAY}`}
       >

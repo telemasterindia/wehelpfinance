@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Phone, Mail, MapPin, Clock, ArrowRight } from "lucide-react";
 import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/seo";
 import { ContactForm } from "@/components/ContactForm";
+import { PhoneLink } from "@/components/PhoneLink";
 
 // Sprint C fix: this page was a client component ("use client", for the
 // form's useState/onSubmit), so its local `METADATA` object was never
@@ -45,7 +46,7 @@ export default function ContactPage() {
           <h1>Get in touch</h1>
           <p className="mt-4 max-w-xl text-lg text-muted-foreground">
             We respond to all messages within one business day. For faster service, call us directly
-            at <a href="tel:+17183604806" className="text-primary font-medium">(718) 360-4806</a>.
+            at <PhoneLink href="tel:+17183604806" placement="contact" className="text-primary font-medium">(718) 360-4806</PhoneLink>.
           </p>
         </div>
       </section>
@@ -63,7 +64,7 @@ export default function ContactPage() {
                 <Phone className="h-5 w-5 shrink-0 text-primary mt-0.5" aria-hidden="true" />
                 <div>
                   <p className="font-medium text-foreground">Phone</p>
-                  <a href="tel:+17183604806" className="text-muted-foreground hover:text-primary">(718) 360-4806</a>
+                  <PhoneLink href="tel:+17183604806" placement="contact" className="text-muted-foreground hover:text-primary">(718) 360-4806</PhoneLink>
                 </div>
               </div>
               <div className="flex items-start gap-3 text-sm">
