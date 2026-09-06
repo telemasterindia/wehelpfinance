@@ -18,6 +18,7 @@ import { ArrowLeft, ArrowRight, Lock, Phone } from "lucide-react";
 import { ConsentCheckbox } from "@/components/shared/ConsentCheckbox";
 import { CONSENT_VERSION, CONSENT_REQUIRED_ERROR } from "@/lib/leads/consent";
 import { getContextualFormHeading } from "@/lib/leads/formHeading";
+import { trackPhoneClick } from "@/lib/calculators/track";
 
 declare global {
   interface Window {
@@ -501,7 +502,11 @@ export function LeadForm({
           {submitError && (
             <div role="alert" className="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
               {submitError}{" "}
-              <a href="tel:+17183604806" className="font-semibold underline">
+              <a
+                href="tel:+17183604806"
+                onClick={() => trackPhoneClick("content", { service: data.category, city, source_tool: source })}
+                className="font-semibold underline"
+              >
                 Call (718) 360-4806
               </a>
             </div>

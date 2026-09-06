@@ -15,7 +15,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Phone, ArrowRight, AlertTriangle, Info } from "lucide-react";
-import { trackToolEvent } from "@/lib/calculators/track";
+import { trackToolEvent, trackPhoneClick } from "@/lib/calculators/track";
 import { buildHelpHref } from "@/lib/leads/sourceContext";
 import type { Category } from "@/components/LeadForm";
 
@@ -135,7 +135,7 @@ export function SoftCTA({
       <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
         <a
           href={phoneHref}
-          onClick={() => trackToolEvent("phone_clicked", { tool })}
+          onClick={() => trackPhoneClick("content", { page_type: "calculator", source_tool: tool, service: category })}
           className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full border border-primary bg-background px-5 text-sm font-semibold text-primary transition hover:bg-primary-soft focus:outline-none focus:ring-2 focus:ring-primary/30"
         >
           <Phone className="h-4 w-4" aria-hidden="true" />

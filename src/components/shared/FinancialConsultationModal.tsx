@@ -37,7 +37,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { X, Phone, ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { ORGANIZATION } from "@/lib/organizationConfig";
-import { trackToolEvent } from "@/lib/calculators/track";
+import { trackToolEvent, trackPhoneClick } from "@/lib/calculators/track";
 import { ConsentCheckbox } from "@/components/shared/ConsentCheckbox";
 import { CONSENT_REQUIRED_ERROR } from "@/lib/leads/consent";
 import {
@@ -299,7 +299,7 @@ export function FinancialConsultationModal({
             <div className="mt-3 flex flex-col gap-2 sm:flex-row">
               <a
                 href={PHONE_HREF}
-                onClick={() => trackToolEvent("phone_clicked", { tool: meta.toolName, source: "financial_consultation_modal" })}
+                onClick={() => trackPhoneClick("content", { page_type: "calculator", source_tool: meta.toolName })}
                 className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-primary bg-background px-4 text-sm font-semibold text-primary transition hover:bg-primary-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
@@ -339,7 +339,7 @@ export function FinancialConsultationModal({
             <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
               <a
                 href={PHONE_HREF}
-                onClick={() => trackToolEvent("phone_clicked", { tool: meta.toolName, source: "financial_consultation_modal" })}
+                onClick={() => trackPhoneClick("content", { page_type: "calculator", source_tool: meta.toolName })}
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-primary bg-background px-5 text-sm font-semibold text-primary transition hover:bg-primary-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />

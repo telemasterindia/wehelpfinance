@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { LeadForm } from "@/components/LeadForm";
 import { FAQ, type FAQItem } from "@/components/FAQ";
 import { ArrowRight, BookOpen, Calendar, Clock, Phone } from "lucide-react";
+import { PhoneLink } from "@/components/PhoneLink";
 
 export type Author = {
   name: string;
@@ -83,13 +84,14 @@ export function InlineCTA({
           <p className="font-display font-semibold text-foreground">{heading}</p>
           {subtext && <p className="mt-1 text-sm text-muted-foreground">{subtext}</p>}
         </div>
-        <a
+        <PhoneLink
           href={`tel:${PHONE_NUMBER}`}
+          placement="content"
           className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
         >
           <Phone className="h-4 w-4" aria-hidden="true" />
           {PHONE_DISPLAY}
-        </a>
+        </PhoneLink>
       </div>
     );
   }
@@ -120,13 +122,14 @@ export function InlineCTA({
         >
           {ctaLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
-        <a
+        <PhoneLink
           href={`tel:${PHONE_NUMBER}`}
+          placement="content"
           className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/40 px-5 text-sm font-semibold text-primary-foreground transition hover:bg-white/10"
         >
           <Phone className="h-4 w-4" aria-hidden="true" />
           {PHONE_DISPLAY}
-        </a>
+        </PhoneLink>
       </div>
     </div>
   );
@@ -349,8 +352,10 @@ export function BlogPost({
               </Link>
             </div>
             {showDefaultCtas && (
-              <a
+              <PhoneLink
                 href={`tel:${PHONE_NUMBER}`}
+                placement="sticky"
+                context={{ service: category }}
                 className="flex min-h-14 items-center gap-3 rounded-2xl border border-primary bg-primary-soft/40 px-4 py-3 text-sm font-semibold text-primary transition hover:bg-primary-soft"
               >
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
@@ -360,7 +365,7 @@ export function BlogPost({
                   <span className="block text-xs font-medium text-muted-foreground">Talk to a specialist</span>
                   {PHONE_DISPLAY}
                 </span>
-              </a>
+              </PhoneLink>
             )}
           </aside>
         </div>

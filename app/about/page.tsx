@@ -2,6 +2,7 @@ import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { breadcrumbJsonLd } from "@/lib/schema";
+import { PhoneLink } from "@/components/PhoneLink";
 import { ShieldCheck, Users, BookOpen, Phone } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -257,13 +258,14 @@ export default function Page() {
             <div>
               <p className="font-semibold text-foreground mb-1">Contact</p>
               <p>
-                <a
+                <PhoneLink
                   href="tel:+17183604806"
+                  placement="content"
                   className="hover:text-primary"
                   itemProp="telephone"
                 >
                   (718) 360-4806
-                </a>
+                </PhoneLink>
               </p>
               <p>
                 <a

@@ -18,6 +18,7 @@ import {
 import { FooterLogo, Logo } from "@/components/Logo";
 import { MobileCallButton } from "@/components/MobileCallButton";
 import { TrustSignals } from "@/components/TrustSignals";
+import { trackPhoneClick } from "@/lib/calculators/track";
 
 const PHONE_NUMBER = "+17183604806";
 const PHONE_DISPLAY = "(718) 360-4806";
@@ -103,6 +104,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <a
               href={`tel:${PHONE_NUMBER}`}
               aria-label={`Call ${PHONE_DISPLAY}`}
+              onClick={() => trackPhoneClick("header")}
               className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft sm:inline-flex"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
@@ -136,7 +138,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                   </Link>
                   <a
                     href={`tel:${PHONE_NUMBER}`}
-                    onClick={() => setOpen(false)}
+                    onClick={() => {
+                      trackPhoneClick("mobile_header");
+                      setOpen(false);
+                    }}
                     className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-primary/30 bg-primary-soft px-3 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft/75"
                   >
                     <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -156,7 +161,14 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               </nav>
 
               <div className="mt-3 rounded-2xl border border-border bg-card p-3 text-center shadow-sm">
-                <a href={`tel:${PHONE_NUMBER}`} onClick={() => setOpen(false)} className="text-sm font-semibold text-primary">
+                <a
+                  href={`tel:${PHONE_NUMBER}`}
+                  onClick={() => {
+                    trackPhoneClick("mobile_header");
+                    setOpen(false);
+                  }}
+                  className="text-sm font-semibold text-primary"
+                >
                   {PHONE_DISPLAY}
                 </a>
                 <p className="mt-1 text-xs text-muted-foreground">Speak with a financial help specialist.</p>
@@ -178,6 +190,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <div className="flex flex-wrap items-center gap-3">
             <a
               href={`tel:${PHONE_NUMBER}`}
+              onClick={() => trackPhoneClick("footer")}
               className="inline-flex min-h-12 items-center gap-2 rounded-full border border-primary bg-background px-5 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
@@ -208,7 +221,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <br />
               Dallas, TX 75208
               <br />
-              <a href={`tel:${PHONE_NUMBER}`} className="transition-colors hover:text-primary">
+              <a
+                href={`tel:${PHONE_NUMBER}`}
+                onClick={() => trackPhoneClick("footer")}
+                className="transition-colors hover:text-primary"
+              >
                 {PHONE_DISPLAY}
               </a>
             </address>

@@ -34,7 +34,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Phone, ArrowRight, CheckCircle2 } from "lucide-react";
 import { ORGANIZATION } from "@/lib/organizationConfig";
-import { trackToolEvent } from "@/lib/calculators/track";
+import { trackToolEvent, trackPhoneClick } from "@/lib/calculators/track";
 import { ConsentCheckbox } from "@/components/shared/ConsentCheckbox";
 import { ToolSelect } from "@/components/tools/ToolSelect";
 import { US_STATES } from "@/lib/calculators/usStates";
@@ -261,7 +261,7 @@ export function InlineConsultationCard({
             <span>Prefer to talk now?</span>
             <a
               href={PHONE_HREF}
-              onClick={() => trackToolEvent("phone_clicked", { tool: toolName, source })}
+              onClick={() => trackPhoneClick("content", { page_type: "calculator", source_tool: source })}
               className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline"
             >
               <Phone className="h-3.5 w-3.5" aria-hidden="true" />
@@ -285,7 +285,7 @@ export function InlineConsultationCard({
           </p>
           <a
             href={PHONE_HREF}
-            onClick={() => trackToolEvent("phone_clicked", { tool: toolName, source })}
+            onClick={() => trackPhoneClick("content", { page_type: "calculator", source_tool: source })}
             className="mt-4 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-primary bg-background px-5 text-sm font-semibold text-primary transition hover:bg-primary-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
