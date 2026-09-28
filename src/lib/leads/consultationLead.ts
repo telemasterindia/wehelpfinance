@@ -5,8 +5,9 @@
 // ADDITION 1 compliance: this does NOT introduce a new lead endpoint,
 // API route, or CRM path. It posts to the SAME Web3Forms endpoint,
 // with the SAME access key / env var, and the SAME field conventions
-// (from_name, first_name/last_name, phone, email, page_url, timestamp,
-// utm_*, botcheck) already used by the site's primary LeadForm — so
+// (from_name, replyto, first_name/last_name, phone, email, page_url,
+// timestamp, utm_*, botcheck) already used by the site's primary
+// LeadForm — so
 // every consultation lead lands in the same inbox with the same shape.
 // The battle-tested LeadForm is left untouched (regression-safe); this
 // is the one shared submitter the reusable modal — and every future
@@ -149,7 +150,13 @@ export async function submitConsultationLead(
       body: JSON.stringify({
         access_key: W3F_KEY,
         subject: `Free Financial Consultation Request — ${meta.toolName}`,
-        from_name: contact.fullName.trim() || "WeHelpFinance Consultation Lead",
+        // Lead Email Notification Fix: see LeadForm.tsx's sendFinalLead
+        // for the full rationale — from_name identifies the business
+        // (never the customer) as the Gmail sender; replyto is set
+        // explicitly to the customer's email so "Reply" in Gmail
+        // addresses them.
+        from_name: "WeHelpFinance Leads",
+        replyto: contact.email.trim(),
         // Customer-entered
         full_name: contact.fullName.trim(),
         first_name: contact.firstName?.trim() ?? "",

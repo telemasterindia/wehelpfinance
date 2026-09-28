@@ -162,7 +162,13 @@ export function CityConsultationForm({
         body: JSON.stringify({
           access_key: W3F_KEY,
           subject: `New Debt Relief Lead - ${cityLabel}, ${stateAbbr} - ${data.debtAmount}`,
-          from_name: data.firstName.trim() || "WeHelpFinance Lead",
+          // Lead Email Notification Fix: see LeadForm.tsx's sendFinalLead
+          // for the full rationale — from_name identifies the business
+          // (never the customer) as the Gmail sender; replyto is set
+          // explicitly to the customer's email so "Reply" in Gmail
+          // addresses them.
+          from_name: "WeHelpFinance Leads",
+          replyto: data.email,
           first_name: data.firstName.trim(),
           last_name: "",
           phone: data.phone,
