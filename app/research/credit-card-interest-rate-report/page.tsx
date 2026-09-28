@@ -1,6 +1,8 @@
 import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/seo";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ResearchReport } from "@/components/ResearchReport";
+import { ResearchLineChart } from "@/components/research/ResearchChart";
 import { faqJsonLd, breadcrumbJsonLd, articleJsonLd } from "@/lib/schema";
 import { RESEARCH_REPORTS } from "@/lib/researchData";
 
@@ -31,7 +33,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is the average credit card interest rate in 2026?",
-    a: "Average credit card APRs reached approximately 22.8% in 2025 — the highest on record in Federal Reserve data going back to 1994. While some moderation occurred in late 2025 as the Fed began cutting rates, average APRs for outstanding balances remained above 21% through Q1 2026. New card offers maintained elevated rates relative to pre-2022 levels.",
+    a: "Average credit card APRs reached approximately 22.8% in 2025 — the highest on record in Federal Reserve data going back to 1994. Federal Reserve data on accounts assessed interest shows the average moderating slightly to approximately 22.15% in Q2 2026 as the Fed's rate-cutting cycle continued. This is a modest decline from the 2025 peak, not a return to pre-2022 levels — new card offers and outstanding-balance rates both remained well above 20% through mid-2026.",
   },
   {
     q: "Why are credit card interest rates so high in 2026?",
@@ -157,17 +159,39 @@ export default function Page() {
         }
         content={
           <>
+            <p className="not-prose mb-6 rounded-xl border border-border bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
+              <strong className="text-foreground">Updated September 28, 2026.</strong>{" "}
+              Latest Federal Reserve data referenced: average APR on accounts assessed
+              interest through Q2 2026 (approximately 22.15%).
+            </p>
+
             <h2 id="current-rates">
               Current APR Environment: The Record Context
             </h2>
             <p>
               Federal Reserve G.19 consumer credit data, which has tracked
               credit card interest rates since 1994, shows average APRs on
-              outstanding balances reaching 22.8% in 2025. This surpassed the
-              prior records set during the early 1990s, when rates were high
-              partly due to the different interest rate environment of that
-              period.
+              outstanding balances reaching 22.8% in 2025 — the record referenced
+              throughout this report. Federal Reserve data on accounts assessed
+              interest shows a modest pullback to approximately 22.15% by Q2
+              2026, consistent with the gradual, incomplete rate relief described
+              below. The 22.8% figure remains the relevant record high; 22.15% is
+              the latest available reading, not a new record.
             </p>
+            <ResearchLineChart
+              title="Average Credit Card APR, 2022–2026"
+              data={[
+                { label: "Jan 2022", value: 18.0 },
+                { label: "2025 peak", value: 22.8 },
+                { label: "Q2 2026", value: 22.15 },
+              ]}
+              valueLabel="APR"
+              unit="percent"
+              source="Federal Reserve G.19 / H.15"
+              sourceUrl="https://www.federalreserve.gov/releases/g19/"
+              period="January 2022, 2025 annual average, Q2 2026"
+              note="Direct source figures at three specific points in time, not a smoothed monthly series — the sharp 2022–2023 rate-hike cycle and the slower, partial decline since are described in the text above rather than implied by a continuous line between only three points."
+            />
             <p>
               The current rate environment is particularly notable because it is
               occurring at a time of historically high consumer debt balances.
@@ -246,21 +270,29 @@ export default function Page() {
             </p>
 
             <h2 id="aggregate-cost">
-              Aggregate Consumer Cost: $275 Billion Per Year
+              Aggregate Consumer Cost: Approximately $300 Billion Per Year
             </h2>
             <p>
               Applying the average APR to the total outstanding revolving
-              balance provides an estimate of the aggregate interest cost
-              flowing from consumers to card issuers annually. At 22% average
-              APR on $1.25 trillion in outstanding balances, the annual
-              aggregate interest cost is approximately $275 billion.
+              balance provides a WeHelpFinance estimate of the aggregate interest
+              cost flowing from consumers to card issuers annually — this
+              specific total figure is a calculation, not a number the Federal
+              Reserve publishes directly. Using the Q2 2026 average APR of
+              approximately 22.15% against the June 2026 revolving balance of
+              approximately $1.35 trillion (both Federal Reserve G.19 figures),
+              the resulting estimate is approximately $299 billion per year — up
+              from the roughly $275 billion estimate this report previously
+              cited using 2025's $1.25 trillion balance figure. The increase
+              reflects a larger outstanding balance, not a higher rate — the
+              rate itself moderated slightly over the same period.
             </p>
             <p>
-              This figure represents a remarkable transfer: $275 billion per
-              year flowing from US household budgets — reducing their capacity
-              for savings, consumption, and investment — to credit card issuers.
-              For context, $275 billion exceeds the entire GDP of many mid-sized
-              countries and represents approximately 1% of US GDP.
+              This figure represents a remarkable transfer: on the order of $300
+              billion per year flowing from US household budgets — reducing
+              their capacity for savings, consumption, and investment — to
+              credit card issuers. For context, that figure exceeds the entire
+              GDP of many mid-sized countries and represents roughly 1% of US
+              GDP.
             </p>
             <p>
               The consumer financial protection implications are significant.
@@ -282,12 +314,20 @@ export default function Page() {
               products.
             </p>
             <p>
-              <strong>Personal loans:</strong> Consumers with good credit (680+)
-              can typically access personal loans at 10–16% APR — 6–12
-              percentage points below average credit card rates. Moving $15,000
-              from cards at 22% to a personal loan at 12% saves approximately
-              $1,500 per year in interest cost, or $125 per month. Over a
-              three-year repayment period, total savings exceed $4,500.
+              <strong>Personal loans:</strong> Consumers with good credit can
+              typically access{" "}
+              <Link href="/personal-loans">personal loans</Link> at meaningfully
+              lower rates than average credit card APRs — see our Personal Loans
+              guide for current qualification ranges. Moving $15,000 from cards
+              at 22% to a personal loan at 12% saves approximately $1,500 per
+              year in interest cost, or $125 per month. Over a three-year
+              repayment period, total savings exceed $4,500. The{" "}
+              <Link href="/financial-tools/personal-loan-calculator">
+                personal loan calculator
+              </Link>{" "}
+              can run the numbers for a specific balance and offered rate, and{" "}
+              <Link href="/debt-consolidation">debt consolidation</Link> covers
+              the full range of consolidation options beyond personal loans.
             </p>
             <p>
               <strong>Balance transfer cards:</strong> Consumers with excellent
@@ -353,19 +393,23 @@ export default function Page() {
             <h2 id="outlook">Rate Outlook: What Consumers Should Expect</h2>
             <p>
               The Federal Reserve began a modest rate-cutting cycle in late
-              2024, with cuts expected to continue gradually through 2026. Based
-              on the historical asymmetry between credit card rate increases and
-              decreases, consumers should not expect meaningful relief on
-              outstanding balance APRs even as the federal funds rate declines.
+              2024, which continued through 2026 — Federal Reserve data on
+              accounts assessed interest shows the average APR easing from 2025's
+              22.8% peak to approximately 22.15% by Q2 2026. Based on the
+              historical asymmetry between credit card rate increases and
+              decreases, this pace of relief — roughly 0.65 percentage points
+              over several quarters — illustrates why consumers should not
+              expect fast or complete relief on outstanding balance APRs even as
+              the federal funds rate declines further.
             </p>
             <p>
               CFPB analysis of prior rate cycles shows that credit card issuers
               consistently maintained spreads above the federal funds rate
               during easing cycles, returning to pre-hiking-cycle spread levels
-              only partially and gradually. A consumer with an APR of 22.8%
-              today should plan for an APR of approximately 20–21% at the end of
-              a 100 basis point Fed cutting cycle — meaningful but not
-              transformative.
+              only partially and gradually. Based on the moderation already
+              observed through Q2 2026, a consumer carrying a balance today
+              should plan for continued gradual, partial relief — meaningful
+              over time, but not transformative in any single quarter.
             </p>
             <p>
               The practical implication for consumers carrying credit card

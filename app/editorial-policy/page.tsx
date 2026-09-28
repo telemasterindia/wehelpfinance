@@ -127,10 +127,19 @@ export default function EditorialPolicyPage() {
 
         <PolicyBlock icon={RefreshCw} title="Update Policy">
           <p>
-            We review and update money pages, state pages, and city pages at
-            minimum annually, and sooner when we become aware of a material
-            regulatory change such as an FTC rule change, state statute
-            amendment, or updated IRS program term.
+            We review and update legal and regulatory content — money pages,
+            state pages, and city pages — at minimum annually, and sooner when
+            we become aware of a material regulatory change such as an FTC rule
+            change, state statute amendment, or updated IRS program term.
+          </p>
+          <p className="mt-3">
+            Our Research Center reports cite government economic data (Federal
+            Reserve, CFPB, Bureau of Labor Statistics, and similar sources) that
+            is itself published quarterly or monthly. We aim to refresh the key
+            figures in those reports against the latest available official
+            release at least once per quarter, and we label each report with
+            both its original publication date and its most recent update date
+            so it's clear which applies.
           </p>
           <p className="mt-3">
             Material corrections are reviewed and updated promptly when

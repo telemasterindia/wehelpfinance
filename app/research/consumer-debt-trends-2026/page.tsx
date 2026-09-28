@@ -1,6 +1,8 @@
 import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/seo";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ResearchReport } from "@/components/ResearchReport";
+import { ResearchBarChart } from "@/components/research/ResearchChart";
 import { faqJsonLd, breadcrumbJsonLd, articleJsonLd } from "@/lib/schema";
 import { RESEARCH_REPORTS } from "@/lib/researchData";
 
@@ -31,7 +33,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is the total US household debt in 2026?",
-    a: "Total US household debt reached approximately $18.8 trillion in the first quarter of 2026, according to Federal Reserve Bank of New York data. This includes mortgage debt (the largest component), auto loans, student loans, credit card debt, and personal loans. Non-mortgage consumer debt — the category most relevant to debt relief — accounts for approximately $5.1 trillion of the total.",
+    a: "Total US household debt stood at approximately $18.8 trillion in the second quarter of 2026, according to the Federal Reserve Bank of New York's Household Debt and Credit Report — essentially unchanged from Q1 2026 (the New York Fed reported a $13 billion, or 0.1%, decline quarter-over-quarter). This includes mortgage debt (the largest component), auto loans, student loans, credit card debt, and personal loans. Non-mortgage consumer debt — the category most relevant to debt relief — accounts for approximately $5.1 trillion of the total.",
   },
   {
     q: "Which type of debt is growing fastest in 2026?",
@@ -136,10 +138,12 @@ export default function Page() {
         relatedBlogPosts={RELATED_POSTS}
         executiveSummary={
           <p>
-            Total US household debt reached $18.8 trillion in the first quarter of 2026, with
-            the composition of that debt shifting in ways that carry significant
-            implications for consumer financial health. This report examines the
-            trajectory of household debt across all major categories, with
+            Total US household debt stood at $18.8 trillion in the second quarter
+            of 2026 — essentially flat versus Q1 2026, per the New York Fed's most
+            recent report — with the composition of that debt shifting in ways
+            that carry significant implications for consumer financial health.
+            This report examines the trajectory of household debt across all
+            major categories, with
             particular focus on the fastest-growing and highest-stress segments:
             credit card debt, personal loans, and the rising demand for
             structured debt relief. The analysis draws on Federal Reserve Bank
@@ -151,15 +155,24 @@ export default function Page() {
         }
         content={
           <>
+            <p className="not-prose mb-6 rounded-xl border border-border bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
+              <strong className="text-foreground">Updated September 28, 2026.</strong>{" "}
+              Latest data referenced: Federal Reserve Bank of New York Household Debt and
+              Credit Report, Q2 2026 (released August 2026).
+            </p>
+
             <h2 id="total-household-debt">
-              Total Household Debt: $18.8 Trillion and Rising
+              Total Household Debt: $18.8 Trillion, Near Its Record High
             </h2>
             <p>
               The Federal Reserve Bank of New York's Center for Microeconomic
               Data tracks total US household debt across all major categories on
-              a quarterly basis. Their Q1 2026 report places total outstanding
-              household debt at approximately $18.8 trillion — the highest level
-              ever recorded in nominal terms.
+              a quarterly basis. Their Q2 2026 report places total outstanding
+              household debt at approximately $18.8 trillion — a $13 billion
+              (0.1%) decline from Q1 2026, effectively flat and still near the
+              highest level ever recorded in nominal terms. A single quarter's
+              small decline does not, on its own, indicate a reversal of the
+              multi-year growth trend described throughout this report.
             </p>
             <p>
               The composition of this debt matters as much as the total.
@@ -167,10 +180,27 @@ export default function Page() {
               trillion, and its servicing burden has been mitigated for existing
               homeowners who locked in low rates before 2022. The more
               financially stressful categories are consumer debts that carry
-              variable or market-rate interest: credit cards ($1.25 trillion),
+              variable or market-rate interest: credit cards (approximately
+              $1.26 trillion as of Q2 2026, per the same New York Fed report),
               auto loans ($1.69 trillion), student loans ($1.66 trillion), and
               personal loans (approximately $0.5 trillion).
             </p>
+            <ResearchBarChart
+              title="US Household Debt by Category, Q2 2026"
+              data={[
+                { label: "Mortgage", value: 13.2 },
+                { label: "Student", value: 1.66 },
+                { label: "Auto", value: 1.69 },
+                { label: "Credit Card", value: 1.26 },
+                { label: "Personal Loan", value: 0.5 },
+              ]}
+              valueLabel="Trillion $"
+              unit="trillion-usd"
+              source="Federal Reserve Bank of New York, Household Debt and Credit Report"
+              sourceUrl="https://www.newyorkfed.org/microeconomics/hhdc"
+              period="Q2 2026 (released August 2026)"
+              note="Direct source figures. Categories shown do not sum to the full $18.8 trillion total — home equity revolving credit and other smaller categories are omitted from this comparison."
+            />
             <p>
               It is the consumer debt segment — particularly credit cards and
               personal loans — that has seen the sharpest increase in
@@ -341,8 +371,12 @@ export default function Page() {
               making minimum payments) but are in fact in a slow deterioration —
               balances growing, savings absent, and debt servicing consuming an
               increasing share of take-home pay. This is the population most
-              likely to seek structured debt relief as the arithmetic becomes
-              unmistakable.
+              likely to seek structured{" "}
+              <Link href="/debt-relief">debt relief</Link> as the arithmetic
+              becomes unmistakable — whether through{" "}
+              <Link href="/debt-consolidation">consolidation</Link>, a{" "}
+              <Link href="/personal-loans">personal loan</Link> for
+              qualifying borrowers, or settlement for genuine hardship cases.
             </p>
           </>
         }

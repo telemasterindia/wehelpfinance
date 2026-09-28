@@ -46,7 +46,7 @@ const FAQS = [
   },
   {
     q: "What credit score do I need to qualify?",
-    a: "Most lenders look for a credit score of 600 to 640 or higher, while the best rates typically require stronger credit.",
+    a: "There is no single universal minimum — each lender sets its own criteria — but 600 to 640 is a commonly cited general starting point across the personal loan industry, with the strongest rates typically reserved for scores of 670 or higher (Experian's own credit-score tiers). Borrowers below that range can sometimes still qualify, usually at a meaningfully higher rate.",
   },
   {
     q: "How is a personal loan different from debt settlement?",
@@ -305,7 +305,7 @@ export default function PersonalLoansPage() {
             },
             {
               label: "Reasonable debt-to-income ratio",
-              detail: "Many lenders prefer a DTI under roughly 40-45%.",
+              detail: "Many lenders prefer a DTI under roughly 40-45%, though this is a general lending-industry reference point, not a fixed rule — see the CFPB's explanation of DTI below.",
             },
             {
               label: "Current accounts",
@@ -352,11 +352,35 @@ export default function PersonalLoansPage() {
             >
               CFPB personal loans guide
             </a>{" "}
-            can help you compare offers.
+            can help you compare offers, and the CFPB's own explanation of{" "}
+            <a
+              href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              debt-to-income ratio
+            </a>{" "}
+            covers how lenders generally think about that qualification
+            criterion. For where personal-loan credit-score expectations
+            typically fall by tier, see{" "}
+            <a
+              href="https://www.experian.com/blogs/ask-experian/what-credit-score-is-needed-for-a-personal-loan/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Experian's personal loan credit score guide
+            </a>{" "}
+            — these are general industry reference points from a major credit
+            bureau, not a WeHelpFinance or government guarantee of approval at
+            any specific score.
           </p>
         </Content>
         <NextSteps
           steps={[
+            {
+              label: "See what a specific personal loan offer would actually cost",
+              href: "/financial-tools/personal-loan-calculator",
+            },
             {
               label: "Compare debt settlement vs. personal loan savings",
               href: "/debt-settlement-calculator",
