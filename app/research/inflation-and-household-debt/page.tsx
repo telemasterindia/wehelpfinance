@@ -115,6 +115,7 @@ export default function Page() {
               title: META.title,
               excerpt: META.excerpt,
               published: META.publishedDate,
+              updated: META.updatedDate,
               slug: META.slug,
               path: `/research/${META.slug}`,
               author: "WeHelpFinance Research Team",
@@ -169,7 +170,7 @@ export default function Page() {
               data through the original December 2025 reporting period and were not
               re-derived from a newer CPI release for this update; the credit card balance
               figure has been refreshed to the latest available Federal Reserve G.19 release
-              (June 2026).
+              (July 2026, published September 8, 2026).
             </p>
 
             <h2 id="inflation-timeline">
@@ -277,8 +278,9 @@ export default function Page() {
             <p>
               Federal Reserve G.19 consumer credit data shows revolving credit
               (primarily credit card balances) growing from approximately $1.07
-              trillion in Q1 2021 to approximately $1.35 trillion by June 2026 —
-              an approximately 26% nominal increase. But this average understates the impact on
+              trillion in Q1 2021 to approximately $1.32 trillion by July 2026
+              (the most recent release available) — an approximately 23% nominal
+              increase. But this average understates the impact on
               the households most affected, because many high-income households
               paid down balances during the pandemic and early recovery. For
               middle-income households, the balance increase was much larger in

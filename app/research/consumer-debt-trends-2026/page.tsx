@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is the total US household debt in 2026?",
-    a: "Total US household debt stood at approximately $18.8 trillion in the second quarter of 2026, according to the Federal Reserve Bank of New York's Household Debt and Credit Report — essentially unchanged from Q1 2026 (the New York Fed reported a $13 billion, or 0.1%, decline quarter-over-quarter). This includes mortgage debt (the largest component), auto loans, student loans, credit card debt, and personal loans. Non-mortgage consumer debt — the category most relevant to debt relief — accounts for approximately $5.1 trillion of the total.",
+    a: "Total US household debt stood at approximately $18.8 trillion in the second quarter of 2026, according to the Federal Reserve Bank of New York's Household Debt and Credit Report — essentially unchanged from Q1 2026 (the New York Fed reported a $13 billion, or 0.1%, decline quarter-over-quarter). This includes mortgage debt (the largest component), auto loans, student loans, credit card debt, and other consumer loans. Non-housing debt — everything except mortgages and home equity lines of credit, the category most relevant to debt relief — accounts for approximately $5.2 trillion of the total, per the New York Fed's own non-housing debt breakout.",
   },
   {
     q: "Which type of debt is growing fastest in 2026?",
@@ -59,7 +59,7 @@ const FAQS = [
 
 const SOURCES = [
   {
-    name: "Federal Reserve Bank of New York Household Debt and Credit Report Q1 2026",
+    name: "Federal Reserve Bank of New York Household Debt and Credit Report Q2 2026",
     url: "https://www.newyorkfed.org/microeconomics/hhdc",
   },
   {
@@ -104,6 +104,7 @@ export default function Page() {
               title: META.title,
               excerpt: META.excerpt,
               published: META.publishedDate,
+              updated: META.updatedDate,
               slug: META.slug,
               path: `/research/${META.slug}`,
               author: "WeHelpFinance Research Team",
@@ -176,30 +177,32 @@ export default function Page() {
             </p>
             <p>
               The composition of this debt matters as much as the total.
-              Mortgage debt remains the largest component at approximately $13.2
+              Mortgage debt remains the largest component at approximately $13.1
               trillion, and its servicing burden has been mitigated for existing
               homeowners who locked in low rates before 2022. The more
               financially stressful categories are consumer debts that carry
               variable or market-rate interest: credit cards (approximately
               $1.26 trillion as of Q2 2026, per the same New York Fed report),
-              auto loans ($1.69 trillion), student loans ($1.66 trillion), and
-              personal loans (approximately $0.5 trillion).
+              auto loans ($1.71 trillion), and student loans ($1.65 trillion).
+              The New York Fed also tracks a broader "other balances" category —
+              which combines personal loans, retail credit cards, and other
+              consumer finance loans rather than reporting personal loans as
+              their own line item — separately from the categories above.
             </p>
             <ResearchBarChart
               title="US Household Debt by Category, Q2 2026"
               data={[
-                { label: "Mortgage", value: 13.2 },
-                { label: "Student", value: 1.66 },
-                { label: "Auto", value: 1.69 },
+                { label: "Mortgage", value: 13.1 },
+                { label: "Student", value: 1.65 },
+                { label: "Auto", value: 1.71 },
                 { label: "Credit Card", value: 1.26 },
-                { label: "Personal Loan", value: 0.5 },
               ]}
               valueLabel="Trillion $"
               unit="trillion-usd"
               source="Federal Reserve Bank of New York, Household Debt and Credit Report"
               sourceUrl="https://www.newyorkfed.org/microeconomics/hhdc"
               period="Q2 2026 (released August 2026)"
-              note="Direct source figures. Categories shown do not sum to the full $18.8 trillion total — home equity revolving credit and other smaller categories are omitted from this comparison."
+              note="Direct source figures. Categories shown do not sum to the full $18.8 trillion total — home equity revolving credit (HELOC) and the New York Fed's blended 'other balances' category (personal loans, retail cards, and other consumer finance loans combined) are omitted from this comparison rather than presented as a single estimated bar."
             />
             <p>
               It is the consumer debt segment — particularly credit cards and
