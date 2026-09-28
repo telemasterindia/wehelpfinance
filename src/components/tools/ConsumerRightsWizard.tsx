@@ -130,6 +130,15 @@ export function ConsumerRightsWizard() {
           <p className="mt-3 text-center text-xs text-muted-foreground">
             Educational guidance only — never legal advice, never a promise of any outcome.
           </p>
+          {/* Independent consultation form audit fix: the wizard previously
+              only rendered InlineConsultationCard once phase === "results",
+              so a visitor who wanted help without answering every wizard
+              question had no lead-capture path on this page at all. Every
+              other calculator/tool shows this form unconditionally; mirror
+              that here rather than gating it on wizard completion. */}
+          <div className="mt-8 max-w-md">
+            <InlineConsultationCard toolName="consumer_rights" source="consumer_rights_wizard" />
+          </div>
         </div>
       )}
 
