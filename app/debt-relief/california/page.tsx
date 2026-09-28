@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { StateServicePage } from "@/components/StateServicePage";
 import { faqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
 import { STATES } from "@/lib/stateData";
+import { getCitiesForStatePage } from "@/lib/cityDirectory";
 
 const S = STATES.california;
 const CANONICAL = "https://www.wehelpfinance.com/debt-relief/california";
@@ -109,6 +110,10 @@ export default function Page() {
         ]}
         faqs={FAQS}
         relatedStatePages={RELATED}
+        relatedCities={getCitiesForStatePage("california").map((c) => ({
+          href: `/debt-settlement/${c.slug}`,
+          label: `${c.city}, ${c.stateAbbr}`,
+        }))}
         content={
           <>
             <h2>California's Debt Crisis</h2>

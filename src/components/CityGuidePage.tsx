@@ -40,6 +40,8 @@ import { FAQ, type FAQItem } from "@/components/FAQ";
 import { CheckCircle2, ArrowRight, MapPin, ShieldAlert, Scale, BookOpen } from "lucide-react";
 import type { CityGuideData } from "@/lib/cityGuideData";
 import { FEDERAL_SOURCES } from "@/lib/legal/stateDebtLaw";
+import { getSameStateCities } from "@/lib/cityDirectory";
+import { getStateData } from "@/lib/stateData";
 
 const RESEARCH_DATE = "September 2026";
 
@@ -66,6 +68,15 @@ const INTERNAL_LINKS = {
 
 export function CityGuidePage({ city, faqs }: { city: CityGuideData; faqs: FAQItem[] }) {
   const { law } = city;
+
+  // Sprint H.1 — this component previously had no path back up to the
+  // city's state page, the wider city directory, or any other city, so
+  // these 5 pages (Miami, Tampa, Orlando, Nashville, Memphis) were only
+  // reachable via /debt-settlement's flat city list. See
+  // src/lib/cityDirectory.ts.
+  const statePageSlug = city.state.toLowerCase().replace(/\s+/g, "-");
+  const hasStatePage = getStateData(statePageSlug) !== null;
+  const sameStateCities = getSameStateCities(city.slug);
 
   const article = (
     <div>
@@ -367,6 +378,48 @@ export function CityGuidePage({ city, faqs }: { city: CityGuideData; faqs: FAQIt
             </ul>
           </div>
         </div>
+      </section>
+
+      {/* 12.5. State & city discoverability — added Sprint H.1 */}
+      <section className="container-page max-w-4xl pb-10">
+        {hasStatePage && (
+          <div className="mb-5">
+            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              {city.state} Resources
+            </h3>
+            <Link
+              href={`/debt-relief/${statePageSlug}`}
+              className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+            >
+              <ArrowRight className="h-3 w-3 text-primary shrink-0" />
+              Debt Relief in {city.state}
+            </Link>
+          </div>
+        )}
+        {sameStateCities.length > 0 && (
+          <div className="mb-5">
+            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Debt settlement in other {city.state} cities
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {sameStateCities.map((c) => (
+                <Link
+                  key={c.slug}
+                  href={`/debt-settlement/${c.slug}`}
+                  className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition hover:border-primary hover:text-primary"
+                >
+                  {c.city}, {c.stateAbbr}
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+        <Link
+          href="/debt-settlement/cities"
+          className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+        >
+          Browse debt relief by city <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
       </section>
 
       {/* 13. Bottom CTA — contextual, no promises */}

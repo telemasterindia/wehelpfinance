@@ -4,8 +4,8 @@ import { TrustSignals } from "@/components/TrustSignals";
 import { FAQ, type FAQItem } from "@/components/FAQ";
 import { CheckCircle2, ArrowRight, MapPin, Calculator } from "lucide-react";
 import type { CityData } from "@/lib/cityData";
-import { OTHER_CITIES } from "@/lib/cityData";
 import { getStateData } from "@/lib/stateData";
+import { getSameStateCities } from "@/lib/cityDirectory";
 
 const INTERNAL_LINKS = {
   services: [
@@ -48,7 +48,10 @@ export function CityServicePage({
   stateWageNote,
   stateHomesteadNote,
 }: CityPageProps) {
-  const otherCities = OTHER_CITIES(city.slug).slice(0, 9);
+  // Sprint H.1: sensible, same-state cross-links (e.g. Los Angeles → San
+  // Diego, San Jose) instead of a mechanical link to any 9 other cities
+  // regardless of location — see src/lib/cityDirectory.ts.
+  const sameStateCities = getSameStateCities(city.slug);
   // Sprint C fix: only california, florida, new-york, pennsylvania, and
   // texas have real /debt-relief/{state} and /personal-loans/{state}
   // pages (see src/lib/stateData.ts — the STATES record IS the site's
@@ -261,22 +264,33 @@ export function CityServicePage({
         </div>
       </section>
 
-      {/* Other cities */}
+      {/* Other cities — same-state first (sensible, not mechanical), plus
+          a link to the full city directory. See Sprint H.1. */}
       <section className="container-page max-w-4xl pb-10">
-        <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Debt settlement in other cities
-        </h3>
-        <div className="flex flex-wrap gap-2">
-          {otherCities.map((c) => (
-            <Link
-              key={c.href}
-              href={c.href}
-              className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition hover:border-primary hover:text-primary"
-            >
-              {c.label}
-            </Link>
-          ))}
-        </div>
+        {sameStateCities.length > 0 && (
+          <>
+            <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Debt settlement in other {city.state} cities
+            </h3>
+            <div className="mb-5 flex flex-wrap gap-2">
+              {sameStateCities.map((c) => (
+                <Link
+                  key={c.slug}
+                  href={`/debt-settlement/${c.slug}`}
+                  className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition hover:border-primary hover:text-primary"
+                >
+                  {c.city}, {c.stateAbbr}
+                </Link>
+              ))}
+            </div>
+          </>
+        )}
+        <Link
+          href="/debt-settlement/cities"
+          className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+        >
+          Browse debt relief by city <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
       </section>
 
       {/* Nearby areas */}
