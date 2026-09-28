@@ -59,7 +59,7 @@ const FAQS = [
 
 const SOURCES = [
   {
-    name: "Federal Reserve Bank of New York Household Debt and Credit Report Q1 2026",
+    name: "Federal Reserve Bank of New York Household Debt and Credit Report Q2 2026",
     url: "https://www.newyorkfed.org/microeconomics/hhdc",
   },
   {
@@ -104,6 +104,7 @@ export default function Page() {
               title: META.title,
               excerpt: META.excerpt,
               published: META.publishedDate,
+              updated: META.updatedDate,
               slug: META.slug,
               path: `/research/${META.slug}`,
               author: "WeHelpFinance Research Team",

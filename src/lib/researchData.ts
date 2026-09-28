@@ -48,7 +48,7 @@ export const RESEARCH_REPORTS: ResearchReport[] = [
   {
     slug: "consumer-debt-trends-2026",
     title: "Consumer Debt Trends 2026: Household Debt, Personal Loans, and the Debt Settlement Surge",
-    excerpt: "Total household debt in the US reached $18.8 trillion in the first quarter of 2026. This report examines the composition of American household debt, the growth of personal lending, rising demand for debt settlement, and the economic pressures shaping consumer borrowing behavior.",
+    excerpt: "Total household debt in the US reached $18.8 trillion in the second quarter of 2026. This report examines the composition of American household debt, the growth of personal lending, rising demand for debt settlement, and the economic pressures shaping consumer borrowing behavior.",
     category: "consumer-debt",
     publishedDate: "2026-06-24",
     updatedDate: "2026-09-28",
@@ -94,7 +94,7 @@ export const RESEARCH_REPORTS: ResearchReport[] = [
       "Cumulative essential cost inflation 2021–2025: approximately 22–28% for middle-income households",
       "Grocery prices rose an estimated 23% cumulatively — the highest since the 1970s",
       "Household savings rate dropped to 3.6% — well below the pre-pandemic 8%",
-      "Credit card balances grew 47% from Q1 2021 to Q1 2026 across all income groups",
+      "Credit card balances grew approximately 26% from Q1 2021 to June 2026 (Fed G.19 revolving credit, nominal)",
       "Middle-income households ($50K–$100K) saw the sharpest decline in financial resilience",
     ],
     tags: ["inflation", "cost of living", "household debt", "middle income", "savings"],

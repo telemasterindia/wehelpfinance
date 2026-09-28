@@ -110,6 +110,7 @@ export default function Page() {
               title: META.title,
               excerpt: META.excerpt,
               published: META.publishedDate,
+              updated: META.updatedDate,
               slug: META.slug,
               path: `/research/${META.slug}`,
               author: "WeHelpFinance Research Team",
