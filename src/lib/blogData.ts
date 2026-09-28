@@ -19,6 +19,46 @@ export type BlogArticle = {
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
+    slug: "minimum-credit-card-payment-debt",
+    title: "Why Making the Minimum Credit-Card Payment Can Keep You in Debt for Years",
+    excerpt:
+      "You can pay on time, every month, for years — and still owe almost as much as when you started. Here's what a minimum payment is actually built to do, and what to look at on your own statement.",
+    category: "Debt Relief",
+    date: "2026-09-28",
+    readingTime: 10,
+    featured: true,
+  },
+  {
+    slug: "the-debt-trap-nobody-talks-about",
+    title: "The Debt Trap Nobody Talks About",
+    excerpt:
+      "It rarely starts with one bad decision. It starts with a shrinking gap between income and required expenses — and credit quietly filling that gap until the gap is the debt itself.",
+    category: "Debt Relief",
+    date: "2026-09-28",
+    readingTime: 11,
+    featured: true,
+  },
+  {
+    slug: "are-credit-cards-destroying-household-finances",
+    title: "Are Credit Cards Destroying Household Finances?",
+    excerpt:
+      "It's a provocative question, and the honest answer is more specific than yes or no. Here's what Federal Reserve and New York Fed data actually shows — and who is genuinely most exposed.",
+    category: "Research",
+    date: "2026-09-28",
+    readingTime: 11,
+    featured: true,
+  },
+  {
+    slug: "is-the-american-middle-class-getting-crushed-by-debt",
+    title: "Is the American Middle Class Getting Crushed by Debt?",
+    excerpt:
+      "Total household debt is near record levels, and so is income. Which one matters more depends on a distinction most headlines skip: the difference between how much is owed and how hard it is to pay.",
+    category: "Research",
+    date: "2026-09-28",
+    readingTime: 12,
+    featured: true,
+  },
+  {
     slug: "what-happens-if-i-stop-paying-my-credit-cards",
     title: "What Happens If I Stop Paying My Credit Cards?",
     excerpt:
