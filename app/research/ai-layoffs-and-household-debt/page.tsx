@@ -1,5 +1,6 @@
 import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/seo";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ResearchReport } from "@/components/ResearchReport";
 import { faqJsonLd, breadcrumbJsonLd, articleJsonLd } from "@/lib/schema";
 import { RESEARCH_REPORTS } from "@/lib/researchData";
@@ -57,7 +58,7 @@ const FAQS = [
 
 const SOURCES = [
   {
-    name: "Layoffs.fyi Technology Sector Layoff Tracker 2024–2025",
+    name: "Layoffs.fyi Technology Sector Layoff Tracker, 2024–2026",
     url: "https://layoffs.fyi",
   },
   {
@@ -65,15 +66,17 @@ const SOURCES = [
     url: "https://www.bls.gov/jlt/",
   },
   {
-    name: "Federal Reserve Bank of San Francisco Working Paper on AI and Labor Markets 2025",
+    name: "Federal Reserve Bank of San Francisco Working Paper on AI and Labor Markets 2025 (secondary — not independently re-verified in the September 2026 update)",
   },
-  { name: "LinkedIn Economic Graph Research on Tech Hiring Trends 2025" },
+  {
+    name: "LinkedIn Economic Graph Research on Tech Hiring Trends 2025 (secondary — not independently re-verified in the September 2026 update)",
+  },
   {
     name: "Congressional Budget Office Economic Outlook 2026–2028",
     url: "https://www.cbo.gov",
   },
   {
-    name: "McKinsey Global Institute The Future of Work in the Age of AI 2025",
+    name: "McKinsey Global Institute The Future of Work in the Age of AI 2025 (secondary — not independently re-verified in the September 2026 update)",
   },
   {
     name: "Federal Reserve Bank of New York SCE Labor Market Survey 2025",
@@ -156,6 +159,19 @@ export default function Page() {
         }
         content={
           <>
+            <p className="not-prose mb-6 rounded-xl border border-border bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
+              <strong className="text-foreground">Updated September 28, 2026.</strong>{" "}
+              The 280,000+ figure below describes the closed 2024–2025 period specifically
+              and is left unchanged, since that reporting period remains valid. Layoffs
+              continued into 2026; independent trackers report meaningfully different 2026
+              totals depending on methodology (see note below), so this update does not
+              assert a single new 2026 figure with the same confidence as the 2024–2025
+              total. The 4.1% national unemployment rate cited elsewhere on this site
+              (Bureau of Labor Statistics, August 2026) provides useful context: broad labor
+              market conditions have remained comparatively stable even as the technology
+              sector specifically continues to see concentrated job losses.
+            </p>
+
             <h2 id="scale-of-layoffs">
               The Scale of AI-Driven Technology Sector Layoffs
             </h2>
@@ -166,6 +182,18 @@ export default function Page() {
               technology companies as well as the ripple effects in smaller
               tech-adjacent companies that depend on large platform companies
               for revenue.
+            </p>
+            <p>
+              Technology sector layoffs continued into 2026, though the exact
+              scale is harder to pin to a single number than the 2024–2025
+              figure above: independent trackers report meaningfully different
+              2026 totals depending on methodology and cutoff date, ranging from
+              roughly 90,000 to over 220,000 positions through the first eight
+              months of the year. Rather than select one tracker's total and
+              present it as definitive, this report notes the range and the
+              reason for it — trackers differ in which company disclosures they
+              count, how they attribute a layoff to "AI" specifically versus
+              other stated reasons, and how frequently they update.
             </p>
             <p>
               What makes this layoff cycle distinct from prior technology
@@ -337,13 +365,17 @@ export default function Page() {
             </p>
             <p>
               For tech workers in this situation, the timing of engagement with
-              debt relief options matters significantly. Workers who engage with
-              consolidation options (personal loans, balance transfers) early in
-              the job search — while credit scores remain intact and income
-              documentation is recent — have more options available than those
-              who wait until accounts are seriously delinquent. Understanding
-              the full range of options at each stage of financial stress is the
-              most important first step.
+              debt relief options matters significantly. Workers who engage with{" "}
+              <Link href="/personal-loans">consolidation options</Link> (personal
+              loans, balance transfers) early in the job search — while credit
+              scores remain intact and income documentation is recent — have
+              more options available than those who wait until accounts are
+              seriously delinquent. Workers whose credit has already been
+              affected, or whose debt has grown beyond what consolidation can
+              meaningfully address, can review{" "}
+              <Link href="/debt-relief">debt relief options</Link> more broadly.
+              Understanding the full range of options at each stage of
+              financial stress is the most important first step.
             </p>
           </>
         }

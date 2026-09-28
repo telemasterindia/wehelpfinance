@@ -1,6 +1,8 @@
 import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/seo";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ResearchReport } from "@/components/ResearchReport";
+import { ResearchBarChart } from "@/components/research/ResearchChart";
 import { faqJsonLd, breadcrumbJsonLd, articleJsonLd } from "@/lib/schema";
 import { RESEARCH_REPORTS } from "@/lib/researchData";
 
@@ -73,12 +75,12 @@ const SOURCES = [
     url: "https://www.federalreserve.gov/releases/g19/",
   },
   {
-    name: "Bureau of Economic Analysis Personal Savings Rate Data",
-    url: "https://www.bea.gov",
+    name: "Bureau of Economic Analysis, Personal Income and Outlays (Personal Saving Rate)",
+    url: "https://www.bea.gov/data/income-saving/personal-income",
   },
   {
-    name: "Economic Policy Institute Real Wages and Inflation Analysis 2025",
-    url: "https://www.epi.org",
+    name: "Economic Policy Institute, Wage Tracker and Real Wage Analysis",
+    url: "https://www.epi.org/data/",
   },
   {
     name: "Federal Reserve Bank of New York Consumer Expectations Survey 2025",
@@ -161,6 +163,15 @@ export default function Page() {
         }
         content={
           <>
+            <p className="not-prose mb-6 rounded-xl border border-border bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
+              <strong className="text-foreground">Updated September 28, 2026.</strong>{" "}
+              The cumulative 2021–2025 CPI figures below reflect Bureau of Labor Statistics
+              data through the original December 2025 reporting period and were not
+              re-derived from a newer CPI release for this update; the credit card balance
+              figure has been refreshed to the latest available Federal Reserve G.19 release
+              (June 2026).
+            </p>
+
             <h2 id="inflation-timeline">
               The Inflation Timeline: Understanding the Cumulative Impact
             </h2>
@@ -197,6 +208,23 @@ export default function Page() {
                 cumulative increase depending on region
               </li>
             </ul>
+            <ResearchBarChart
+              title="Cumulative Price Increases by Category, January 2021 – December 2025"
+              data={[
+                { label: "Insurance", value: 42 },
+                { label: "Shelter", value: 28 },
+                { label: "Groceries", value: 23 },
+                { label: "Utilities", value: 22.5 },
+                { label: "Healthcare", value: 17.5 },
+                { label: "New Vehicles", value: 15 },
+              ]}
+              valueLabel="% cumulative increase"
+              valueFormatter={(v) => `${v}%`}
+              source="Bureau of Labor Statistics, Consumer Price Index"
+              sourceUrl="https://www.bls.gov/cpi/"
+              period="January 2021 – December 2025"
+              note="WeHelpFinance calculation: midpoint of each category's cited BLS-sourced range (e.g., the 15–20% healthcare range shown as 17.5%). See the figures above for the full stated ranges."
+            />
             <p>
               These are not discretionary categories. Groceries, rent,
               insurance, healthcare, and utilities represent the unavoidable
@@ -247,10 +275,10 @@ export default function Page() {
               — credit cards become the gap-filler.
             </p>
             <p>
-              Federal Reserve consumer credit data shows revolving credit
+              Federal Reserve G.19 consumer credit data shows revolving credit
               (primarily credit card balances) growing from approximately $1.07
-              trillion in Q1 2021 to approximately $1.25 trillion in Q1 2026 — an
-              approximately 17% nominal increase. But this average understates the impact on
+              trillion in Q1 2021 to approximately $1.35 trillion by June 2026 —
+              an approximately 26% nominal increase. But this average understates the impact on
               the households most affected, because many high-income households
               paid down balances during the pandemic and early recovery. For
               middle-income households, the balance increase was much larger in
@@ -365,9 +393,17 @@ export default function Page() {
             <p>
               The math of high-APR revolving debt is the mechanism by which a
               temporary crisis (inflation-era budget gaps) becomes a permanent
-              financial burden. Structured debt relief — whether through
+              financial burden. Structured{" "}
+              <Link href="/debt-relief">debt relief</Link> — whether through
               consolidation at lower rates, debt management plans, or settlement
-              in genuine hardship cases — is the tool that breaks this cycle.
+              in genuine hardship cases — is the tool that breaks this cycle. For
+              households still trying to close the monthly gap directly, the{" "}
+              <Link href="/financial-tools/budget-planner">budget planner</Link>{" "}
+              and{" "}
+              <Link href="/financial-tools/debt-freedom-planner">
+                debt freedom planner
+              </Link>{" "}
+              can help map a specific path forward.
             </p>
           </>
         }
