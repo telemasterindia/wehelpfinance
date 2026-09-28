@@ -140,7 +140,17 @@ async function sendFinalLead(
       body: JSON.stringify({
         access_key: W3F_KEY,
         subject: `New ${CAT_LABEL[data.category ?? "debt-relief"]} Lead - ${data.state ?? "Unknown State"} - ${qualifier}`,
-        from_name: `${data.firstName ?? ""} ${data.lastName ?? ""}`.trim() || "WeHelpFinance Lead",
+        // Lead Email Notification Fix: from_name is the Gmail sender
+        // display identity (Web3Forms docs: "how the sender appears in
+        // recipient inboxes") — it must identify the business, never the
+        // customer submitting the form. replyto is the Web3Forms field
+        // that controls where a Gmail "Reply" actually goes; set
+        // explicitly to the customer's email rather than relying on
+        // Web3Forms' undocumented-to-us implicit "use the `email` field"
+        // default, so the behavior is guaranteed regardless of field
+        // order or future payload changes.
+        from_name: "WeHelpFinance Leads",
+        replyto: data.email ?? "",
         first_name: data.firstName ?? "",
         last_name: data.lastName ?? "",
         phone: data.phone ?? "",
