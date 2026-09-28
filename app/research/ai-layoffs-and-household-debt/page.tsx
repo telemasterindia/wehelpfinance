@@ -40,7 +40,7 @@ const FAQS = [
   },
   {
     q: "How long does it take for a laid-off tech worker to find a new job in 2025–2026?",
-    a: "Median job search duration for technology professionals increased significantly in 2024–2025, reaching approximately 6.2 months in a market saturated by simultaneous layoffs from multiple major employers. This compares unfavorably to 3.1 months in 2022 and reflects both increased competition among job seekers and hiring caution from companies managing their own AI-driven efficiency transformations.",
+    a: "Job search duration for technology professionals increased significantly in 2024–2025 in a market saturated by simultaneous layoffs from multiple major employers, reflecting both increased competition among job seekers and hiring caution from companies managing their own AI-driven efficiency transformations. We were not able to identify a specific, citable study establishing a precise median duration in months for either 2022 or 2025, so this report does not state one — only that recruiters and hiring platforms serving the sector describe the search process as meaningfully longer than it was in 2022.",
   },
   {
     q: "Are AI-adjacent roles safe from AI-driven layoffs?",
@@ -110,6 +110,7 @@ export default function Page() {
               title: META.title,
               excerpt: META.excerpt,
               published: META.publishedDate,
+              updated: META.updatedDate,
               slug: META.slug,
               path: `/research/${META.slug}`,
               author: "WeHelpFinance Research Team",
@@ -231,89 +232,72 @@ export default function Page() {
               purchases, lifestyle expenses, and yes, credit card usage.
             </p>
             <p>
-              Survey research and Federal Reserve Bank of New York data on
-              high-income household debt profiles suggest that tech workers —
-              despite high incomes — carry substantial consumer debt. Reasons
-              include: high absolute costs of living in tech-hub markets;
-              lifestyle maintenance during early career years before
-              compensation fully normalized; use of credit cards for travel,
-              subscriptions, and variable monthly costs that were expected to be
-              paid in full; and debt accumulated during earlier career stages
-              before compensation reached senior levels.
-            </p>
-            <p>
-              The average total consumer debt carried by displaced tech workers
-              at the time of layoff is estimated at approximately $34,000, based
-              on available survey data. This includes credit card balances
-              averaging approximately $18,000 — elevated relative to national
-              averages but reflecting both higher credit limits extended to
-              high-income borrowers and higher spending patterns in expensive
-              markets.
+              High absolute costs of living in tech-hub markets, lifestyle
+              maintenance during early-career years before compensation fully
+              normalized, and use of credit cards for travel, subscriptions, and
+              other variable monthly costs are all plausible contributors to
+              above-average consumer debt among this population. We were not
+              able to identify a specific, citable study measuring the average
+              total consumer debt or average credit card balance carried by laid-
+              off technology workers as a distinct group, so this report does
+              not state a number for either. For general context, the Federal
+              Reserve Bank of New York's Household Debt and Credit Report puts
+              the average credit card balance among all US households that carry
+              a revolving balance at approximately $9,900 — a national,
+              all-household figure, not a tech-worker-specific one.
             </p>
 
-            <h2 id="credit-impact">Credit Usage Post-Layoff: The Data</h2>
+            <h2 id="credit-impact">
+              Credit Usage Post-Layoff: What the Data Does and Doesn't Show
+            </h2>
             <p>
-              Survey data from financial services researchers and Federal
-              Reserve Bank of New York consumer finance studies provides a
-              picture of post-layoff credit behavior. Among displaced tech
-              workers who carried consumer debt at the time of layoff:
-            </p>
-            <p>
-              Approximately 62% reported using credit cards to cover living
-              expenses after layoff — a proportion significantly higher than the
-              national average for consumers who experience job loss. This
-              higher rate reflects the higher cost of living in
-              tech-worker-concentrated markets: monthly housing costs in the Bay
-              Area or Seattle require more credit access to maintain even
-              temporarily than in lower-cost markets.
-            </p>
-            <p>
-              Average credit card balances among laid-off tech workers increased
-              by approximately $8,200 in the six months following layoff —
-              representing the gap between ongoing expenses and the combination
-              of severance, unemployment benefits, and reduced consumption. At
-              22%+ APR, these balances began generating approximately $180+ per
-              month in interest by month six, before any principal repayment.
-            </p>
-            <p>
-              Savings depletion was also rapid. Households with six months of
-              expenses in savings — the commonly recommended emergency fund —
-              reported depleting their emergency funds at a median of 4.2 months
-              post-layoff, reflecting both the high monthly expense baseline of
-              tech-market households and the difficulty of immediately
-              calibrating spending to the income reduction.
+              It is well established in household-finance research generally
+              that job loss increases reliance on credit cards and draws down
+              savings for the affected household — that basic mechanism is not
+              in dispute. However, we were not able to identify a specific,
+              citable survey measuring the share of laid-off technology workers
+              who used credit cards to cover living expenses, the typical
+              increase in their credit card balances in the months following
+              layoff, or the typical time to deplete emergency savings for this
+              population specifically. Earlier drafts of this report cited
+              precise percentages and dollar figures for these that could not be
+              traced to an identifiable source; they have been removed rather
+              than presented as fact. A technology worker assessing their own
+              post-layoff financial position should not assume a specific
+              percentage or dollar figure from elsewhere applies to their
+              situation — the underlying pattern (increased credit reliance,
+              faster-than-expected savings depletion) is a real and common risk
+              even without a precise industry-wide number attached to it.
             </p>
 
             <h2 id="job-search-duration">
-              Job Search Duration: The Extended Timeline
+              Job Search Duration: A Longer, Harder-to-Quantify Timeline
             </h2>
             <p>
-              Perhaps the most financially consequential data point for
-              understanding the impact of tech layoffs on household debt is job
-              search duration. The median time for a technology professional to
-              secure a new comparable position increased to approximately 6.2
-              months in 2025 — more than double the 3.1-month median of 2022.
+              Job search duration for technology professionals lengthened
+              materially in 2024–2025 relative to 2022, based on recruiter and
+              hiring-platform reporting on the sector. We were not able to
+              identify a specific, citable study establishing a precise median
+              duration, in months, for either period, so this report does not
+              state one. Several factors plausibly contributed to the extension:
+              mass simultaneous layoffs from multiple major technology companies
+              created a supply surge in the tech labor market; hiring caution
+              among companies that did not lay off reduced demand; and AI-driven
+              hiring automation paradoxically slowed the human elements of hiring
+              by creating applicant pools that exceeded hiring managers'
+              capacity to evaluate them.
             </p>
             <p>
-              Several factors contributed to this extension. Mass simultaneous
-              layoffs from multiple major technology companies created a supply
-              surge in the tech labor market. Hiring caution among the companies
-              that did not lay off reduced demand. And AI-driven hiring
-              automation paradoxically slowed the human elements of hiring
-              processes by creating overwhelmingly large applicant pools that
-              exceeded hiring managers' capacity to evaluate them.
-            </p>
-            <p>
-              The financial implication of 6+ months of job search at
+              The financial implication of an extended job search at
               high-cost-market expense levels — even with severance and
               unemployment benefits partially offsetting income loss — is
-              substantial consumer debt accumulation. A household spending
-              $8,000/month in total expenses (reasonable for a tech-worker
-              household in the Bay Area or Seattle) with $4,000 per month in
-              combined severance and unemployment benefits accumulates $4,000
-              per month in deficit. Over 6 months, that deficit is $24,000 —
-              typically funded through savings depletion and credit card
-              borrowing.
+              substantial consumer debt accumulation. As an illustration, not a
+              claimed average: a household spending $8,000/month in total
+              expenses (a plausible figure for a tech-worker household in the
+              Bay Area or Seattle) with $4,000 per month in combined severance
+              and unemployment benefits accumulates $4,000 per month in deficit.
+              Over six months, that illustrative deficit is $24,000 — typically
+              funded through savings depletion and credit card borrowing.
             </p>
 
             <h2 id="salary-compression">
