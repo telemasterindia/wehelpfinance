@@ -121,6 +121,18 @@
   h2 { font-size: clamp(1.6rem, 4.5vw, 2.4rem); }
   h3 { font-size: clamp(1.2rem, 3vw, 1.5rem); }
   h2[id], h3[id] { scroll-margin-top: 6rem; }
+  /* Sprint I — reserves scroll clearance above the sitewide fixed mobile
+     call bar (MobileCallButton, `fixed bottom-0`, `md:hidden`, ~4.5rem
+     tall plus any device safe-area inset) so the browser's default
+     scroll-into-view-on-focus never lands a form field directly behind
+     it, where the bar's own tel: link would intercept the tap instead
+     of focusing the field. Verified against the phone field on
+     /get-help in the Get Help Conversion Funnel Forensic Audit; scoped
+     to the same breakpoint the call bar itself uses so desktop (which
+     has no call bar) is unaffected. */
+  @media (max-width: 767px) {
+    html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  }
   input, select, textarea, button { font-size: 16px; }
   button, a { min-height: auto; }
   ::selection { background: var(--color-primary-soft); color: var(--color-primary); }
