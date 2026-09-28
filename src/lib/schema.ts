@@ -97,6 +97,36 @@ export function articleJsonLd({
   };
 }
 
+export function collectionPageJsonLd(opts: {
+  name: string;
+  description: string;
+  path: string;
+  itemNames: string[];
+}) {
+  const url = `${SITE_URL}${opts.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: opts.name,
+    description: opts.description,
+    url,
+    isPartOf: {
+      "@type": "WebSite",
+      name: ORGANIZATION.name,
+      url: SITE_URL,
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: opts.itemNames.length,
+      itemListElement: opts.itemNames.map((name, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name,
+      })),
+    },
+  };
+}
+
 export function howToJsonLd(opts: {
   name: string;
   description: string;

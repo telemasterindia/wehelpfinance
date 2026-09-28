@@ -49,6 +49,7 @@ const STATIC_ROUTES: Array<{ path: string; priority: number; changeFrequency: Me
   // Core service overviews
   { path: "/debt-relief", priority: 0.9, changeFrequency: "weekly" },
   { path: "/debt-settlement", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/debt-settlement/cities", priority: 0.7, changeFrequency: "monthly" },
   { path: "/personal-loans", priority: 0.9, changeFrequency: "weekly" },
   { path: "/tax-relief", priority: 0.9, changeFrequency: "weekly" },
   { path: "/debt-consolidation", priority: 0.8, changeFrequency: "monthly" },

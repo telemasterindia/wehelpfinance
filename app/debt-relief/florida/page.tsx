@@ -4,6 +4,7 @@ import Link from "next/link";
 import { StateServicePage } from "@/components/StateServicePage";
 import { faqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
 import { STATES } from "@/lib/stateData";
+import { getCitiesForStatePage } from "@/lib/cityDirectory";
 
 const S = STATES.florida;
 const CANONICAL = "https://www.wehelpfinance.com/debt-relief/florida";
@@ -109,6 +110,10 @@ export default function Page() {
         ]}
         faqs={FAQS}
         relatedStatePages={RELATED}
+        relatedCities={getCitiesForStatePage("florida").map((c) => ({
+          href: `/debt-settlement/${c.slug}`,
+          label: `${c.city}, ${c.stateAbbr}`,
+        }))}
         content={
           <>
             <h2>Florida's Debt Reality</h2>

@@ -264,9 +264,17 @@ export default function DebtSettlementPage() {
       <FAQ title="Debt settlement FAQs" items={FAQS} />
 
       <section id="cities" className="container-page max-w-4xl scroll-mt-24 pb-12">
-        <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-          Debt settlement by city
-        </h2>
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+            Debt settlement by city
+          </h2>
+          <Link
+            href="/debt-settlement/cities"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+          >
+            Browse by state <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
         <div className="flex flex-wrap gap-2">
           {CITY_LINKS.map((link) => (
             <Link

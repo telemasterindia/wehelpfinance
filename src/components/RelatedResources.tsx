@@ -70,8 +70,11 @@ export const DEBT_RELIEF_RELATED: ResourceGroup[] = [
     links: [{ href: "/debt-settlement-calculator", label: "Debt Settlement Calculator" }],
   },
   {
-    heading: "Browse by State",
-    links: stateLinks("debt-relief"),
+    heading: "Browse by State & City",
+    links: [
+      { href: "/debt-settlement/cities", label: "Debt Relief by City" },
+      ...stateLinks("debt-relief"),
+    ],
   },
   {
     heading: "Learn More",

@@ -19,6 +19,10 @@ export type StateServicePageProps = {
   content: ReactNode;
   faqs: FAQItem[];
   relatedStatePages: RelatedLink[];
+  /** Live /debt-settlement/{city} pages for cities in this state — Sprint
+   *  H.1. Only passed on debt-relief state pages; personal-loans and
+   *  tax-relief state pages don't have a matching city vertical. */
+  relatedCities?: RelatedLink[];
   author: string;
 };
 
@@ -31,7 +35,7 @@ const VERTICAL_LABEL: Record<string, string> = {
 export function StateServicePage({
   stateName, stateAbbr, vertical, category,
   title, eyebrow, lede, bullets, content,
-  faqs, relatedStatePages, author,
+  faqs, relatedStatePages, relatedCities, author,
 }: StateServicePageProps) {
   return (
     <article className="pb-24">
@@ -136,6 +140,28 @@ export function StateServicePage({
           </div>
         </div>
       </section>
+
+      {/* Cities in this state — Sprint H.1 */}
+      {relatedCities && relatedCities.length > 0 && (
+        <section className="container-page max-w-4xl pb-12">
+          <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            Debt relief in {stateName} cities
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {relatedCities.map((l) => (
+              <Link key={l.href} href={l.href} className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition hover:border-primary hover:text-primary">
+                {l.label}
+              </Link>
+            ))}
+          </div>
+          <Link
+            href="/debt-settlement/cities"
+            className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+          >
+            Browse debt relief by city <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </section>
+      )}
 
       {/* Other states */}
       {relatedStatePages.length > 0 && (
