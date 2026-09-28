@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is the average credit card interest rate in 2026?",
-    a: "Average credit card APRs reached approximately 22.8% in 2025 — the highest on record in Federal Reserve data going back to 1994. Federal Reserve data on accounts assessed interest shows the rate falling to approximately 21.52% in Q1 2026, then rising again to approximately 22.15% in Q2 2026 — the most recent quarter available. So while 22.15% is below the 2025 peak, the most recent quarter-over-quarter move was an increase, not a continued decline; new card offers and outstanding-balance rates both remained well above 20% throughout.",
+    a: "Average credit card APRs reached approximately 22.8% at the end of 2023 — the highest on record in Federal Reserve data going back to 1994 — and remained near that elevated level through 2024 and 2025. Federal Reserve data on accounts assessed interest shows the rate at approximately 21.52% in Q1 2026, then rising again to approximately 22.15% in Q2 2026 — the most recent quarter available. So while 22.15% is below the late-2023 peak, the most recent quarter-over-quarter move was an increase, not a continued decline; new card offers and outstanding-balance rates both remained well above 20% throughout.",
   },
   {
     q: "Why are credit card interest rates so high in 2026?",
@@ -145,8 +145,10 @@ export default function Page() {
         relatedBlogPosts={RELATED_POSTS}
         executiveSummary={
           <p>
-            Credit card APRs reached 22.8% in 2025 — the highest level recorded
-            in Federal Reserve data going back to 1994. This was not a gradual
+            Credit card APRs reached approximately 22.8% at the end of 2023 —
+            the highest level recorded in Federal Reserve data going back to
+            1994 — and have remained elevated since, including through 2025 and
+            into 2026. This was not a gradual
             drift but a rapid, policy-driven increase: average APRs rose
             approximately 5.5 percentage points in 18 months as the Federal
             Reserve raised the federal funds rate to combat inflation. For the
@@ -172,23 +174,24 @@ export default function Page() {
             <p>
               Federal Reserve G.19 consumer credit data, which has tracked
               credit card interest rates since 1994, shows average APRs on
-              outstanding balances reaching 22.8% in 2025 — the record referenced
-              throughout this report. Federal Reserve data on accounts assessed
-              interest shows the rate falling to approximately 21.52% in Q1 2026,
-              then rising again to approximately 22.15% in Q2 2026 — the most
-              recent quarter available as of this update. The most recent
-              quarter-over-quarter move was therefore an increase, not a
-              continuation of the earlier decline; this report does not describe
-              the rate as being on a steady downward path. The 22.8% figure
-              remains the relevant record high, and 22.15% is the latest
-              available reading — below that record, but above where the rate
-              stood just one quarter earlier.
+              outstanding balances reaching approximately 22.8% at the end of
+              2023 — the record referenced throughout this report. The rate
+              remained near that elevated level through 2024 and 2025. Federal
+              Reserve data on accounts assessed interest shows the rate at
+              approximately 21.52% in Q1 2026, then rising again to
+              approximately 22.15% in Q2 2026 — the most recent quarter
+              available as of this update. The most recent quarter-over-quarter
+              move was therefore an increase, not a decline; this report does
+              not describe the rate as being on a steady downward path. The
+              22.8% figure (late 2023) remains the relevant record high, and
+              22.15% is the latest available reading — below that record, but
+              above where the rate stood just one quarter earlier.
             </p>
             <ResearchLineChart
               title="Average Credit Card APR, 2022–2026"
               data={[
                 { label: "Jan 2022", value: 18.0 },
-                { label: "2025 peak", value: 22.8 },
+                { label: "Late 2023 peak", value: 22.8 },
                 { label: "Q1 2026", value: 21.52 },
                 { label: "Q2 2026", value: 22.15 },
               ]}
@@ -196,7 +199,7 @@ export default function Page() {
               unit="percent"
               source="Federal Reserve G.19 / H.15"
               sourceUrl="https://www.federalreserve.gov/releases/g19/"
-              period="January 2022, 2025 annual average, Q1 2026, Q2 2026"
+              period="January 2022, late 2023 peak, Q1 2026, Q2 2026"
               note="Direct source figures at four specific points in time, not a smoothed monthly series. Note the Q1-to-Q2 2026 move is an increase, not a continued decline — the two most recent points do not extend a downward trend."
             />
             <p>
@@ -404,27 +407,27 @@ export default function Page() {
             <p>
               The Federal Reserve began a modest rate-cutting cycle in late
               2024. Federal Reserve data on accounts assessed interest shows the
-              average APR falling from 2025's 22.8% peak to approximately 21.52%
-              in Q1 2026 — before rising again to approximately 22.15% in Q2
-              2026, the most recent quarter available as of this update. Netted
-              across both quarters, that is a modest decline of roughly 0.65
-              percentage points from the 2025 peak, but it has not arrived as a
-              straight line, and the most recent quarter-over-quarter move was an
-              increase. Consumers should not expect fast, complete, or
-              consistently one-directional relief on outstanding balance APRs
-              even as the federal funds rate changes.
+              average APR at approximately 21.52% in Q1 2026 — down from the
+              late-2023 peak of 22.8% — before rising again to approximately
+              22.15% in Q2 2026, the most recent quarter available as of this
+              update. Netted from the late-2023 peak, that is a modest decline
+              of roughly 0.65 percentage points over more than two years, but it
+              has not arrived as a straight line, and the most recent
+              quarter-over-quarter move was an increase. Consumers should not
+              expect fast, complete, or consistently one-directional relief on
+              outstanding balance APRs even as the federal funds rate changes.
             </p>
             <p>
               CFPB analysis of prior rate cycles shows that credit card issuers
               consistently maintained spreads above the federal funds rate
               during easing cycles, returning to pre-hiking-cycle spread levels
               only partially and gradually. Given the pattern described above —
-              a decline followed by a partial reversal within the same two
-              quarters — a consumer carrying a balance today should not assume
-              the rate will keep falling from here; the most recent data
-              available as of this update points the other way, even if the
-              broader multi-year direction since the 2025 peak remains modestly
-              downward.
+              a long, uneven decline from the late-2023 peak followed by a
+              partial reversal in the most recent quarter — a consumer carrying
+              a balance today should not assume the rate will keep falling from
+              here; the most recent data available as of this update points the
+              other way, even if the broader multi-year direction since the
+              late-2023 peak remains modestly downward.
             </p>
             <p>
               The practical implication for consumers carrying credit card

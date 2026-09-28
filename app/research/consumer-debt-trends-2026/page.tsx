@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is the total US household debt in 2026?",
-    a: "Total US household debt stood at approximately $18.8 trillion in the second quarter of 2026, according to the Federal Reserve Bank of New York's Household Debt and Credit Report — essentially unchanged from Q1 2026 (the New York Fed reported a $13 billion, or 0.1%, decline quarter-over-quarter). This includes mortgage debt (the largest component), auto loans, student loans, credit card debt, and personal loans. Non-mortgage consumer debt — the category most relevant to debt relief — accounts for approximately $5.1 trillion of the total.",
+    a: "Total US household debt stood at approximately $18.8 trillion in the second quarter of 2026, according to the Federal Reserve Bank of New York's Household Debt and Credit Report — essentially unchanged from Q1 2026 (the New York Fed reported a $13 billion, or 0.1%, decline quarter-over-quarter). This includes mortgage debt (the largest component), auto loans, student loans, credit card debt, and other consumer loans. Non-housing debt — everything except mortgages and home equity lines of credit, the category most relevant to debt relief — accounts for approximately $5.2 trillion of the total, per the New York Fed's own non-housing debt breakout.",
   },
   {
     q: "Which type of debt is growing fastest in 2026?",

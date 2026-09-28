@@ -102,14 +102,14 @@ export const RESEARCH_REPORTS: ResearchReport[] = [
   {
     slug: "credit-card-interest-rate-report",
     title: "Credit Card Interest Rate Report 2026: APR Trends, Real Costs, and What Consumers Can Do",
-    excerpt: "Average credit card APRs reached 22.8% in 2025 — the highest on record. This report analyzes APR trends, the real dollar cost of carrying a balance at current rates, historical comparisons, and the options available to consumers trapped in high-interest credit card debt.",
+    excerpt: "Average credit card APRs reached approximately 22.8% at the end of 2023 — the highest on record — and have remained elevated since. This report analyzes APR trends, the real dollar cost of carrying a balance at current rates, historical comparisons, and the options available to consumers trapped in high-interest credit card debt.",
     category: "interest-rates",
     publishedDate: "2026-06-24",
     updatedDate: "2026-09-28",
     wordCount: 3100,
     featured: false,
     keyFindings: [
-      "Average credit card APR reached 22.8% in 2025 — highest on record — falling to 21.52% in Q1 2026 before rising again to approximately 22.15% in Q2 2026, the most recent quarter available",
+      "Average credit card APR reached approximately 22.8% at the end of 2023 — highest on record — down to 21.52% in Q1 2026 before rising again to approximately 22.15% in Q2 2026, the most recent quarter available",
       "The Fed rate hike cycle added approximately 5.5 percentage points to average card APRs from 2022 to 2024",
       "A $10,000 balance at 22.8% APR costs $2,280 per year in interest alone",
       "Minimum payments on $10,000 at 22.8% would take 32+ years to pay off",
