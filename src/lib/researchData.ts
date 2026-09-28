@@ -37,7 +37,7 @@ export const RESEARCH_REPORTS: ResearchReport[] = [
     wordCount: 3200,
     featured: true,
     keyFindings: [
-      "Revolving credit (Fed G.19) reached approximately $1.35 trillion by June 2026; the New York Fed's separate panel-based measure put credit cards at $1.26 trillion in Q2 2026",
+      "Revolving credit (Fed G.19) reached approximately $1.32 trillion by July 2026; the New York Fed's separate panel-based measure put credit cards at $1.26 trillion in Q2 2026",
       "Average credit card balance per household with debt: approximately $9,900",
       "Delinquency rates (90+ days past due) reached approximately 3.2% during 2025–early 2026 — highest since 2012",
       "Americans aged 35–54 carry the highest average credit card balances",
@@ -48,7 +48,7 @@ export const RESEARCH_REPORTS: ResearchReport[] = [
   {
     slug: "consumer-debt-trends-2026",
     title: "Consumer Debt Trends 2026: Household Debt, Personal Loans, and the Debt Settlement Surge",
-    excerpt: "Total household debt in the US reached $18.8 trillion in the first quarter of 2026. This report examines the composition of American household debt, the growth of personal lending, rising demand for debt settlement, and the economic pressures shaping consumer borrowing behavior.",
+    excerpt: "Total household debt in the US reached $18.8 trillion in the second quarter of 2026. This report examines the composition of American household debt, the growth of personal lending, rising demand for debt settlement, and the economic pressures shaping consumer borrowing behavior.",
     category: "consumer-debt",
     publishedDate: "2026-06-24",
     updatedDate: "2026-09-28",
@@ -74,9 +74,9 @@ export const RESEARCH_REPORTS: ResearchReport[] = [
     featured: true,
     keyFindings: [
       "Technology sector eliminated approximately 280,000+ positions in 2024–2025",
-      "Average laid-off tech worker carried $34,000 in total consumer debt at time of layoff",
-      "62% of surveyed displaced tech workers used credit cards to cover living expenses post-layoff",
-      "Median job search duration for tech workers reached 6.2 months in 2025 — up from 3.1 months in 2022",
+      "Displaced tech workers commonly carry above-average consumer debt, but we could not verify a specific average dollar figure for this group and do not state one",
+      "Job loss commonly increases reliance on credit cards and draws down savings, a general pattern — precise percentages specific to laid-off tech workers could not be verified and are not stated",
+      "Job search duration for tech workers lengthened materially from 2022 to 2025, per recruiter and hiring-platform reporting; a precise median in months could not be verified and is not stated",
       "AI-adjacent roles saw the sharpest salary compression even for employed workers",
     ],
     tags: ["AI", "layoffs", "tech workers", "employment", "household debt"],
@@ -94,7 +94,7 @@ export const RESEARCH_REPORTS: ResearchReport[] = [
       "Cumulative essential cost inflation 2021–2025: approximately 22–28% for middle-income households",
       "Grocery prices rose an estimated 23% cumulatively — the highest since the 1970s",
       "Household savings rate dropped to 3.6% — well below the pre-pandemic 8%",
-      "Credit card balances grew 47% from Q1 2021 to Q1 2026 across all income groups",
+      "Credit card balances grew approximately 23% from Q1 2021 to July 2026 (Fed G.19 revolving credit, nominal)",
       "Middle-income households ($50K–$100K) saw the sharpest decline in financial resilience",
     ],
     tags: ["inflation", "cost of living", "household debt", "middle income", "savings"],
@@ -109,7 +109,7 @@ export const RESEARCH_REPORTS: ResearchReport[] = [
     wordCount: 3100,
     featured: false,
     keyFindings: [
-      "Average credit card APR reached 22.8% in 2025 — highest on record — before easing slightly to approximately 22.15% by Q2 2026",
+      "Average credit card APR reached 22.8% in 2025 — highest on record — falling to 21.52% in Q1 2026 before rising again to approximately 22.15% in Q2 2026, the most recent quarter available",
       "The Fed rate hike cycle added approximately 5.5 percentage points to average card APRs from 2022 to 2024",
       "A $10,000 balance at 22.8% APR costs $2,280 per year in interest alone",
       "Minimum payments on $10,000 at 22.8% would take 32+ years to pay off",

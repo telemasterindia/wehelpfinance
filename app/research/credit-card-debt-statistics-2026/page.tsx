@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "How much credit card debt do Americans have in 2026?",
-    a: "Federal Reserve G.19 consumer credit data through June 2026 shows total revolving credit — primarily credit card balances — at approximately $1.35 trillion, up from roughly $1.1 trillion at the end of 2019. Using a different methodology (a sample of individual consumer credit files rather than lender balance-sheet aggregates), the Federal Reserve Bank of New York's Household Debt and Credit Report put credit card balances at $1.26 trillion in Q2 2026. Both measures point to the same conclusion: credit card debt remains at or near its highest level ever recorded, reflecting persistent borrowing driven by high costs of living, elevated interest rates, and reduced household savings buffers.",
+    a: "Federal Reserve G.19 consumer credit data through July 2026 (the most recent release, published September 8, 2026) shows total revolving credit — primarily credit card balances — at approximately $1.32 trillion, up from roughly $1.1 trillion at the end of 2019. Using a different methodology (a sample of individual consumer credit files rather than lender balance-sheet aggregates), the Federal Reserve Bank of New York's Household Debt and Credit Report put credit card balances at $1.26 trillion in Q2 2026. Both measures point to the same conclusion: credit card debt remains at or near its highest level ever recorded, reflecting persistent borrowing driven by high costs of living, elevated interest rates, and reduced household savings buffers.",
   },
   {
     q: "What is the average credit card balance per household?",
@@ -110,6 +110,7 @@ export default function Page() {
               title: META.title,
               excerpt: META.excerpt,
               published: META.publishedDate,
+              updated: META.updatedDate,
               slug: META.slug,
               path: `/research/${META.slug}`,
               author: "WeHelpFinance Research Team",
@@ -145,8 +146,8 @@ export default function Page() {
         executiveSummary={
           <p>
             American credit card debt reached record levels in 2025–2026, with
-            total revolving credit outstanding at approximately $1.35 trillion as
-            of June 2026 — a figure that would have seemed extraordinary just
+            total revolving credit outstanding at approximately $1.32 trillion as
+            of July 2026 — a figure that would have seemed extraordinary just
             five years ago. This report synthesizes available Federal Reserve
             data, credit bureau research, and consumer finance surveys to
             provide a comprehensive picture of who is carrying credit card debt
@@ -160,26 +161,29 @@ export default function Page() {
             <p className="not-prose mb-6 rounded-xl border border-border bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
               <strong className="text-foreground">Updated September 28, 2026.</strong>{" "}
               Latest Federal Reserve data referenced: G.19 Consumer Credit release through
-              June 2026; Federal Reserve Bank of New York Household Debt and Credit Report,
-              Q2 2026. Figures below are dated inline — a reporting period that hasn't
-              changed since original publication is left as originally stated rather than
-              re-labeled with a newer date.
+              July 2026 (published September 8, 2026); Federal Reserve Bank of New York
+              Household Debt and Credit Report, Q2 2026. Figures below are dated inline — a
+              reporting period that hasn't changed since original publication is left as
+              originally stated rather than re-labeled with a newer date.
             </p>
 
             <h2 id="national-overview">
-              National Credit Card Debt: Approaching $1.35 Trillion
+              National Credit Card Debt: Approximately $1.32 Trillion
             </h2>
             <p>
-              Federal Reserve G.19 consumer credit data through June 2026 shows
-              revolving credit — primarily credit card balances — at
-              approximately $1.35 trillion outstanding, up from about $1.34
-              trillion in the Federal Reserve's Q1 2026 reporting. This figure
-              represents a dramatic acceleration from pre-pandemic levels: in Q4
-              2019, total revolving credit was approximately $1.1 trillion. A
-              temporary paydown occurred during 2020–2021 as pandemic stimulus
+              Federal Reserve G.19 consumer credit data through July 2026 — the
+              most recent release available, published September 8, 2026 — shows
+              revolving credit, primarily credit card balances, at approximately
+              $1.32 trillion outstanding, up $7.1 billion from June 2026. This
+              figure represents a dramatic acceleration from pre-pandemic levels:
+              in Q4 2019, total revolving credit was approximately $1.1 trillion.
+              A temporary paydown occurred during 2020–2021 as pandemic stimulus
               and reduced consumer spending allowed millions of households to
-              reduce balances. That paydown reversed sharply in 2022 and has
-              continued through 2026.
+              reduce balances. That paydown reversed sharply in 2022. Revolving
+              credit has fluctuated within a narrow band through 2026 — this
+              report does not assert an uninterrupted month-over-month increase,
+              only that the level remains dramatically elevated versus
+              pre-pandemic and near its highest recorded range.
             </p>
             <p className="text-sm text-muted-foreground">
               A separate, sample-based measure — the Federal Reserve Bank of New
@@ -196,13 +200,13 @@ export default function Page() {
               title="Revolving Credit Outstanding: Q4 2019 vs. Mid-2026"
               data={[
                 { label: "Q4 2019", value: 1.1 },
-                { label: "June 2026", value: 1.35 },
+                { label: "July 2026", value: 1.32 },
               ]}
               valueLabel="Trillion $"
               unit="trillion-usd"
               source="Federal Reserve G.19 Consumer Credit"
               sourceUrl="https://www.federalreserve.gov/releases/g19/"
-              period="Q4 2019 and June 2026 releases"
+              period="Q4 2019 and July 2026 releases"
               note="Direct source figures, not a WeHelpFinance calculation. Intermediate years are not shown because a smooth trend line between these two points would imply a steadiness the underlying data does not establish — the intervening period included a 2020–2021 paydown followed by renewed growth from 2022 onward, described in the text above."
             />
             <p>
@@ -348,17 +352,23 @@ export default function Page() {
               Impact and What It Means for Consumers
             </h2>
             <p>
-              The approximately $1.35 trillion in outstanding revolving credit
-              (Fed G.19, June 2026) is not merely a macroeconomic statistic. At
-              the current average APR of approximately 22.15% (see our{" "}
+              The approximately $1.32 trillion in outstanding revolving credit
+              (Fed G.19, July 2026) is not merely a macroeconomic statistic. At
+              the average APR on accounts assessed interest of approximately
+              22.15% (see our{" "}
               <Link href="/research/credit-card-interest-rate-report">
                 Credit Card Interest Rate Report
               </Link>{" "}
-              for the full analysis), Americans are collectively paying on the
-              order of $299 billion per year in credit card interest — a
-              WeHelpFinance calculation, not a figure the Federal Reserve
-              publishes directly — money that flows from household budgets to
-              card issuers rather than to savings, consumption, or investment.
+              for the full analysis), applying that rate to the outstanding
+              balance implies an illustrative $1.32T × 22.15% ≈ $292 billion in
+              annualized interest — a simple WeHelpFinance calculation, not a
+              figure the Federal Reserve publishes directly and not a measure of
+              interest actually collected. Real-world interest collected would
+              differ based on grace periods, the share of balances held by
+              accounts that pay in full each month, and repayment behavior over
+              the year. The estimate is meant to illustrate the scale of the
+              carrying cost at current rates, not to state actual industry
+              revenue.
             </p>
             <p>
               For individual households, the arithmetic of high-APR revolving
