@@ -8,6 +8,10 @@
 // a new charting library. Every chart requires a `source` and `period`
 // caption so a reader (and Google) can see exactly what data is shown and
 // where it came from — no chart renders without attribution.
+//
+// `unit` is a plain string (not a formatter function) because this
+// component is a Client Component rendered from Server Component pages —
+// functions cannot be passed as props across that boundary.
 
 import {
   Line,
@@ -26,10 +30,17 @@ import {
 } from "@/components/ui/chart";
 
 type SeriesPoint = { label: string; value: number };
+type ValueUnit = "trillion-usd" | "percent";
 
 const DEFAULT_CONFIG: ChartConfig = {
   value: { label: "Value", color: "hsl(var(--primary))" },
 };
+
+function formatValue(value: number, unit?: ValueUnit): string {
+  if (unit === "trillion-usd") return `$${value}T`;
+  if (unit === "percent") return `${value}%`;
+  return String(value);
+}
 
 function ChartCaption({
   title,
@@ -72,7 +83,7 @@ export function ResearchLineChart({
   title,
   data,
   valueLabel,
-  valueFormatter,
+  unit,
   source,
   sourceUrl,
   period,
@@ -81,7 +92,7 @@ export function ResearchLineChart({
   title: string;
   data: SeriesPoint[];
   valueLabel: string;
-  valueFormatter?: (v: number) => string;
+  unit?: ValueUnit;
   source: string;
   sourceUrl?: string;
   period: string;
@@ -99,15 +110,12 @@ export function ResearchLineChart({
             axisLine={false}
             tickMargin={8}
             width={56}
-            tickFormatter={valueFormatter}
+            tickFormatter={(v) => formatValue(v, unit)}
           />
           <ChartTooltip
             content={
               <ChartTooltipContent
-                formatter={(value) => [
-                  valueFormatter ? valueFormatter(Number(value)) : String(value),
-                  valueLabel,
-                ]}
+                formatter={(value) => [formatValue(Number(value), unit), valueLabel]}
               />
             }
           />
@@ -125,7 +133,7 @@ export function ResearchBarChart({
   title,
   data,
   valueLabel,
-  valueFormatter,
+  unit,
   source,
   sourceUrl,
   period,
@@ -134,7 +142,7 @@ export function ResearchBarChart({
   title: string;
   data: SeriesPoint[];
   valueLabel: string;
-  valueFormatter?: (v: number) => string;
+  unit?: ValueUnit;
   source: string;
   sourceUrl?: string;
   period: string;
@@ -152,15 +160,12 @@ export function ResearchBarChart({
             axisLine={false}
             tickMargin={8}
             width={56}
-            tickFormatter={valueFormatter}
+            tickFormatter={(v) => formatValue(v, unit)}
           />
           <ChartTooltip
             content={
               <ChartTooltipContent
-                formatter={(value) => [
-                  valueFormatter ? valueFormatter(Number(value)) : String(value),
-                  valueLabel,
-                ]}
+                formatter={(value) => [formatValue(Number(value), unit), valueLabel]}
               />
             }
           />

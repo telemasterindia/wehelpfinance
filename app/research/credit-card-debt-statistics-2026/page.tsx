@@ -199,7 +199,7 @@ export default function Page() {
                 { label: "June 2026", value: 1.35 },
               ]}
               valueLabel="Trillion $"
-              valueFormatter={(v) => `$${v}T`}
+              unit="trillion-usd"
               source="Federal Reserve G.19 Consumer Credit"
               sourceUrl="https://www.federalreserve.gov/releases/g19/"
               period="Q4 2019 and June 2026 releases"

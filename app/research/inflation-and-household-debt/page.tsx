@@ -219,7 +219,7 @@ export default function Page() {
                 { label: "New Vehicles", value: 15 },
               ]}
               valueLabel="% cumulative increase"
-              valueFormatter={(v) => `${v}%`}
+              unit="percent"
               source="Bureau of Labor Statistics, Consumer Price Index"
               sourceUrl="https://www.bls.gov/cpi/"
               period="January 2021 – December 2025"

@@ -186,7 +186,7 @@ export default function Page() {
                 { label: "Q2 2026", value: 22.15 },
               ]}
               valueLabel="APR"
-              valueFormatter={(v) => `${v}%`}
+              unit="percent"
               source="Federal Reserve G.19 / H.15"
               sourceUrl="https://www.federalreserve.gov/releases/g19/"
               period="January 2022, 2025 annual average, Q2 2026"

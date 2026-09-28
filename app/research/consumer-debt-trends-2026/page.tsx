@@ -195,7 +195,7 @@ export default function Page() {
                 { label: "Personal Loan", value: 0.5 },
               ]}
               valueLabel="Trillion $"
-              valueFormatter={(v) => `$${v}T`}
+              unit="trillion-usd"
               source="Federal Reserve Bank of New York, Household Debt and Credit Report"
               sourceUrl="https://www.newyorkfed.org/microeconomics/hhdc"
               period="Q2 2026 (released August 2026)"
