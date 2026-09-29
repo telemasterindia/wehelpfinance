@@ -35,11 +35,11 @@ const FAQS = [
   },
   {
     q: "Can creditors garnish my wages in Chicago?",
-    a: "Yes. Illinois allows wage garnishment at 15% of gross wages or the amount by which disposable earnings exceed 45 times the federal minimum wage per week, whichever is less. Unlike Texas, Illinois does not prohibit wage garnishment for consumer debt. This is one reason many Chicago residents in financial hardship prioritize resolving debts before creditors obtain judgments.",
+    a: "Yes. Illinois allows wage garnishment at 15% of gross wages or the amount by which disposable earnings exceed 45 times the applicable minimum hourly wage per week, whichever is less. Unlike Texas, Illinois does not prohibit wage garnishment for consumer debt. This is one reason many Chicago residents in financial hardship prioritize resolving debts before creditors obtain judgments.",
   },
   {
     q: "Is debt settlement licensed in Illinois?",
-    a: "Yes. Illinois requires licensing under the Illinois Debt Settlement Consumer Protection Act. All-party consent is required for call recording, meaning both parties must consent before a call is recorded. Always verify that any company you work with holds a current Illinois debt settlement license.",
+    a: "Yes. Illinois requires licensing under the Illinois Debt Settlement Consumer Protection Act. Always verify that any company you work with holds a current Illinois debt settlement license.",
   },
   {
     q: "What areas in the Chicago metro have the highest debt stress?",

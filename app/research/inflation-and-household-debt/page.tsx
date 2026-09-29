@@ -100,7 +100,7 @@ const RELATED_POSTS = [
   },
   {
     href: "/blog/credit-card-apr-all-time-high",
-    title: "Credit Card APR Is at an All-Time High — Here's What To Do",
+    title: "Credit Card APR Is Near Historic Highs — Here's What To Do",
   },
 ];
 

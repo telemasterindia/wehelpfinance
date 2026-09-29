@@ -130,13 +130,11 @@ export default function CitiesDirectoryPage() {
             <Link href="/debt-relief" className="text-primary hover:underline">
               Debt Relief overview
             </Link>{" "}
-            and, where available, your{" "}
-            <Link href="/debt-relief" className="text-primary hover:underline">
-              state&apos;s debt relief page
-            </Link>{" "}
-            cover the same information at a national or state level, and a
+            covers the same information at a national level, and several
+            states — including California, Texas, Florida, New York, and
+            Pennsylvania — have their own dedicated debt relief guide. A
             free consultation is available regardless of whether your
-            specific city has its own page.
+            specific city or state has its own page.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link

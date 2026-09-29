@@ -249,8 +249,7 @@ export function BlogPost({
 
             {faqs && faqs.length > 0 && (
               <div className="mt-12">
-                <h2 className="mb-6">Frequently Asked Questions</h2>
-                <FAQ items={faqs} />
+                <FAQ items={faqs} title="Frequently Asked Questions" />
               </div>
             )}
 

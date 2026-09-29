@@ -14,6 +14,13 @@ export const metadata: Metadata = {
     type: "website",
     images: [DEFAULT_OG_IMAGE],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | WeHelpFinance",
+    description:
+      "How WeHelpFinance collects, uses, and protects your information.",
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 export default function Privacy() {

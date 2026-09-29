@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "Can creditors garnish my wages in California?",
-    a: "Yes, but with meaningful limits. California caps wage garnishment at 25% of disposable earnings or the amount by which disposable earnings exceed 40 times the state minimum wage, whichever is less. Given California's high minimum wage ($16–20+/hour depending on employer), the 40x calculation often protects lower-wage workers more than the 25% rule.",
+    a: "Yes, but with meaningful limits. Since September 1, 2023 (under SB 1477), California caps wage garnishment for most debts at the lesser of 20% of disposable earnings for the week, or 40% of the amount by which disposable earnings exceed 48 times the applicable state or local minimum hourly wage. Given California's high minimum wage, the 48x calculation often protects lower-wage workers more than the 20% figure alone — some may have most or all of their pay protected.",
   },
   {
     q: "What is California's statute of limitations on credit card debt?",
@@ -158,8 +158,8 @@ export default function Page() {
             <p>{S.debtRelief.wageGarnishmentNote}</p>
             <p>
               For California's large low-wage workforce in service, hospitality,
-              and agriculture, the 40x minimum wage calculation often provides
-              more protection than the 25% federal rule. Workers earning near
+              and agriculture, the 48x minimum-wage calculation often provides
+              more protection than the 20% cap alone. Workers earning near
               minimum wage may have all or most of their disposable earnings
               protected from garnishment.
             </p>

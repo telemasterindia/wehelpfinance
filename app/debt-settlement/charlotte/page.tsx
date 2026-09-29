@@ -47,7 +47,7 @@ const FAQS = [
   },
   {
     q: "How does North Carolina license debt settlement companies?",
-    a: "North Carolina requires licensing under the NC Debt Settlement Act. One-party consent applies for call recording. Always verify that any company you work with holds a current North Carolina debt settlement license before enrolling accounts.",
+    a: "North Carolina requires licensing under the NC Debt Settlement Act. Always verify that any company you work with holds a current North Carolina debt settlement license before enrolling accounts.",
   },
   {
     q: "What areas in the Charlotte metro have the highest debt settlement demand?",

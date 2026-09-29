@@ -4,9 +4,9 @@ import { BlogPost, AUTHORS } from "@/components/BlogPost";
 import { faqJsonLd, breadcrumbJsonLd, articleJsonLd } from "@/lib/schema";
 
 const SLUG = "credit-card-apr-all-time-high";
-const TITLE = "Credit Card APR Is at an All-Time High — Here's What To Do";
+const TITLE = "Credit Card APR Is Near Historic Highs — Here's What To Do";
 const EXCERPT =
-  "Average credit card interest rates hit record highs in 2025–2026. Here's what that means for your balance and what practical steps you can take right now.";
+  "Average credit card interest rates have stayed near historic highs through 2025–2026. Here's what that means for your balance and what practical steps you can take right now.";
 const PUBLISHED = "2026-05-13";
 const AUTHOR = AUTHORS.research;
 
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is the average credit card APR in 2026?",
-    a: "Average credit card APRs in 2025–2026 have been in the range of 20–24% for most consumer cards, with some penalty rates reaching 29.99%. This is historically high — rates were closer to 15–17% in 2019.",
+    a: "Average credit card APRs in 2025–2026 have been in the range of 20–24% for most consumer cards, with some penalty rates reaching 29.99%. Federal Reserve data shows the average rate on accounts assessed interest peaked at 22.8% in late 2023 and has stayed close to that level since — well above the 15–17% range typical in 2019.",
   },
   {
     q: "Will credit card interest rates go down in 2026?",
@@ -154,7 +154,7 @@ function Content() {
       <p>
         If your credit card balance feels harder to pay down than it used to,
         you are not imagining it. Average credit card interest rates have
-        climbed to historically high levels over the past two years, and for the
+        stayed near historic highs for more than two years, and for the
         tens of millions of Americans carrying a balance, this is directly and
         measurably making their financial situation worse.
       </p>
@@ -165,10 +165,12 @@ function Content() {
 
       <h2 id="where-rates-are-now">Where Credit Card Rates Are Right Now</h2>
       <p>
-        According to Federal Reserve data, average credit card APRs reached
-        record highs in 2025, with many consumer cards sitting in the 20–24%
-        range. Cards issued to borrowers with lower credit scores often carry
-        rates well above that — some reaching 29.99%.
+        According to Federal Reserve data, the average credit card interest
+        rate on accounts assessed interest reached a record 22.8% in late
+        2023 and has stayed close to that level since, with many consumer
+        cards sitting in the 20–24% range. Cards issued to borrowers with
+        lower credit scores often carry rates well above that — some
+        reaching 29.99%.
       </p>
       <p>
         To understand how unusual this is: in 2019, average credit card rates

@@ -12,6 +12,12 @@ export const metadata: Metadata = {
     type: "website",
     images: [DEFAULT_OG_IMAGE],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms of Service | WeHelpFinance",
+    description: "The terms and conditions for using WeHelpFinance.",
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 export default function Terms() {

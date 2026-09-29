@@ -1,4 +1,4 @@
-import { DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { buildMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LeadForm } from "@/components/LeadForm";
@@ -8,23 +8,12 @@ import {
   sanitizeSourceSlug,
 } from "@/lib/leads/sourceContext";
 
-const CANONICAL = "https://www.wehelpfinance.com/get-help";
-const title = "Get Free Help - Start Your Free Consultation | WeHelpFinance";
-const description =
-  "Tell us a little about your situation. An independent specialist will reach out to discuss your options - free, confidential, no obligation.";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: CANONICAL },
-  openGraph: {
-    title,
-    description,
-    url: CANONICAL,
-    type: "website",
-    images: [DEFAULT_OG_IMAGE],
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Get Free Help - Start Your Free Consultation | WeHelpFinance",
+  description:
+    "Tell us a little about your situation. An independent specialist will reach out to discuss your options - free, confidential, no obligation.",
+  path: "/get-help",
+});
 
 // REMEDIATION SPRINT A (item 8): calculators now link here with a
 // `source` slug (and sometimes a `category`) instead of a bare

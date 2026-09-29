@@ -42,6 +42,17 @@ export function StateServicePage({
       {/* Hero */}
       <section className="bg-gradient-to-b from-primary-soft/40 to-background">
         <div className="container-page max-w-6xl py-10 lg:py-16">
+          {/* Breadcrumb — matches the BreadcrumbList JSON-LD each state page
+              already emits, which previously had no visible on-page
+              equivalent. */}
+          <nav className="breadcrumb-nav" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-primary">Home</Link>
+            <span className="mx-2">/</span>
+            <Link href={`/${vertical}`} className="hover:text-primary">{VERTICAL_LABEL[vertical]}</Link>
+            <span className="mx-2">/</span>
+            <span data-current="true">{stateName}</span>
+          </nav>
+
           <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-start lg:gap-12">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
@@ -91,10 +102,7 @@ export function StateServicePage({
       </section>
 
       {/* FAQ */}
-      <section className="container-page max-w-4xl pb-12">
-        <h2 className="mb-6">Frequently Asked Questions — {VERTICAL_LABEL[vertical]} in {stateName}</h2>
-        <FAQ items={faqs} />
-      </section>
+      <FAQ items={faqs} title={`Frequently Asked Questions — ${VERTICAL_LABEL[vertical]} in ${stateName}`} />
 
       {/* Internal links */}
       <section className="container-page max-w-4xl pb-12">

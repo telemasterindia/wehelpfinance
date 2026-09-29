@@ -272,10 +272,7 @@ export function CityGuidePage({ city, faqs }: { city: CityGuideData; faqs: FAQIt
       </div>
 
       {/* 11. Local FAQs */}
-      <div className="mt-2 -mx-4 sm:mx-0">
-        <h2 className="mb-6">Frequently Asked Questions — {city.city}</h2>
-        <FAQ items={faqs} />
-      </div>
+      <FAQ items={faqs} title={`Frequently Asked Questions — ${city.city}`} />
 
       {/* 12. Sources */}
       <div className="mt-2 rounded-2xl border border-border bg-card p-6">

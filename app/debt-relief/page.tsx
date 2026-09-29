@@ -36,6 +36,13 @@ export const metadata: Metadata = {
     type: "website",
     images: [DEFAULT_OG_IMAGE],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Debt Relief Help | WeHelpFinance",
+    description:
+      "Compare debt settlement, consolidation, and management plans. Free, no-obligation specialist consultation.",
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 const FAQS = [

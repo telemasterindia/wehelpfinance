@@ -48,7 +48,7 @@ const FAQS = [
   },
   {
     q: "What is Pennsylvania's debt settlement regulatory environment?",
-    a: "Pennsylvania requires all-party consent for call recording — both parties must consent before a recording begins. Pennsylvania has specific licensing requirements for debt settlement companies. Always verify that any company you work with is properly licensed in Pennsylvania.",
+    a: "Pennsylvania has specific licensing requirements for debt settlement companies. Always verify that any company you work with is properly licensed in Pennsylvania.",
   },
   {
     q: "Does Pennsylvania's low homestead exemption affect debt settlement?",

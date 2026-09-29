@@ -37,12 +37,12 @@ const PHOENIX_FAQS = [
     a: "Yes. Arizona has one of the strongest homestead exemptions in the country at $400,000 for a primary residence. Combined with Arizona's generally favorable regulatory environment, Phoenix homeowners have meaningful protection from creditor claims even after a judgment.",
   },
   {
-    q: "Why do Phoenix residents carry higher than average credit card debt?",
-    a: "Phoenix is a migration-driven market — many residents relocated from California, Illinois, and the Midwest, bringing debt from higher cost-of-living origin markets. Phoenix has also experienced its own sharp housing cost inflation, adding new debt stress on top of debt that arrived with migrants. The result is average confirmed debt in Phoenix campaigns that runs higher than the state average.",
+    q: "Why has credit card debt been a growing concern in Phoenix?",
+    a: "Phoenix is a migration-driven market — many residents relocated from California, Illinois, and the Midwest, sometimes bringing existing debt from higher cost-of-living origin markets. Phoenix has also experienced its own sharp housing cost inflation in recent years, which can add new financial pressure on top of debt some residents arrived with.",
   },
   {
     q: "Is Arizona a good state for debt settlement negotiations?",
-    a: "Yes. Arizona's one-party consent for call recording and its generally favorable regulatory environment make Arizona one of the simpler states to operate debt settlement programs in. Arizona's $400,000 homestead exemption also means homeowners have strong asset protection, which affects creditor leverage in negotiations.",
+    a: "Yes. Arizona's generally favorable regulatory environment for debt settlement, combined with its $400,000 homestead exemption, gives homeowners strong asset protection that can affect creditor leverage in negotiations.",
   },
   {
     q: "Are there military base considerations for Phoenix debt settlement?",
@@ -86,7 +86,7 @@ export default function PhoenixPage() {
         city={C}
         faqs={PHOENIX_FAQS}
         stateSOL={6}
-        stateWageNote="Arizona limits wage garnishment to 25% of disposable earnings or the amount exceeding 30 times the federal minimum wage, whichever is less — consistent with federal limits. Arizona does not observe daylight saving time, which is important for understanding calling window timing from out-of-state."
+        stateWageNote="Arizona limits wage garnishment to 25% of disposable earnings or the amount exceeding 30 times the federal minimum wage, whichever is less — consistent with federal limits. Arizona does not observe daylight saving time, which residents dealing with out-of-state creditors or agencies may want to keep in mind."
         stateHomesteadNote="Arizona has one of the strongest homestead exemptions in the country at $400,000 for a primary residence. This provides substantial protection for Phoenix-area homeowners facing creditor judgments."
       />
     </>

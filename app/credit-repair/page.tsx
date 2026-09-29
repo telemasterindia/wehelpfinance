@@ -12,6 +12,12 @@ export const metadata: Metadata = {
     type: "website",
     images: [DEFAULT_OG_IMAGE],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Credit Repair — Coming Soon | WeHelpFinance",
+    description: "Credit repair support is coming soon to WeHelpFinance.",
+    images: [DEFAULT_OG_IMAGE.url],
+  },
   robots: { index: false, follow: false },
 };
 

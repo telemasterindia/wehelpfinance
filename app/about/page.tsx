@@ -18,6 +18,13 @@ export const metadata: Metadata = {
     type: "website",
     images: [DEFAULT_OG_IMAGE],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "About WeHelpFinance | WeHelpFinance",
+    description:
+      "Learn who we are, how we help Americans navigate financial hardship, and our commitment to consumer-first transparency.",
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 export default function Page() {

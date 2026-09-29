@@ -182,10 +182,7 @@ export function CityServicePage({
       </section>
 
       {/* FAQ */}
-      <section className="container-page max-w-4xl pb-10">
-        <h2 className="mb-6">Frequently Asked Questions — Debt Settlement in {city.city}</h2>
-        <FAQ items={faqs} />
-      </section>
+      <FAQ items={faqs} title={`Frequently Asked Questions — Debt Settlement in ${city.city}`} />
 
       {/* Internal links */}
       <section className="container-page max-w-4xl pb-10">

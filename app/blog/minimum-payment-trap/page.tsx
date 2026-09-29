@@ -78,9 +78,9 @@ const RELATED_ARTICLES = [
   },
   {
     href: "/blog/credit-card-apr-all-time-high",
-    title: "Credit Card APR Is at an All-Time High — Here's What To Do",
+    title: "Credit Card APR Is Near Historic Highs — Here's What To Do",
     excerpt:
-      "Record-high interest rates are making this problem worse for everyone.",
+      "Interest rates near historic highs are making this problem worse for everyone.",
   },
 ];
 
@@ -238,8 +238,9 @@ function Content() {
         Why This System Is Designed This Way
       </h2>
       <p>
-        It is worth being direct about this: minimum payments are designed to
-        maximize the interest you pay over time. Credit card interest is one of
+        It is worth being direct about this: minimum payment formulas are
+        structured in a way that keeps balances outstanding — and interest
+        accruing — for as long as possible. Credit card interest is one of
         the most profitable products in consumer banking.
       </p>
       <p>

@@ -10,12 +10,12 @@ const CANONICAL = "https://www.wehelpfinance.com/debt-settlement/atlanta";
 export const metadata: Metadata = {
   title: "Debt Settlement in Atlanta, GA — Free Consultation | WeHelpFinance",
   description:
-    "Atlanta is the fastest-growing major Southern metro and a top-10 debt settlement market. Georgia has one-party consent and a 6-year statute of limitations. Free consultation.",
+    "Atlanta is the fastest-growing major Southern metro and a top-10 debt settlement market. Georgia has a 6-year statute of limitations. Free consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Settlement in Atlanta | WeHelpFinance",
     description:
-      "Debt settlement for Atlanta and metro Georgia residents. One-party consent, favorable regulations. Free consultation.",
+      "Debt settlement for Atlanta and metro Georgia residents. Favorable regulations. Free consultation.",
     url: CANONICAL,
     type: "website",
     images: [DEFAULT_OG_IMAGE],
@@ -43,7 +43,7 @@ const FAQS = [
   },
   {
     q: "Are there specific debt settlement requirements in Georgia?",
-    a: "Georgia's regulatory environment for debt settlement is considered favorable compared to highly regulated states like California and New York. One-party consent simplifies compliance. Georgia does have licensing requirements for debt settlement companies — verify that any company you work with holds a current Georgia license.",
+    a: "Georgia's regulatory environment for debt settlement is generally considered less heavily regulated compared to states like California and New York. Georgia does have licensing requirements for debt settlement companies — verify that any company you work with holds a current Georgia license.",
   },
   {
     q: "Does Atlanta's film and TV industry create special debt situations?",

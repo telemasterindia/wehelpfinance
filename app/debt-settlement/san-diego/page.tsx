@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "How much of my paycheck can creditors garnish in San Diego?",
-    a: "California limits wage garnishment to the lesser of 25% of your disposable earnings, or the amount by which your disposable earnings exceed 40 times the state minimum wage per week. This applies uniformly across California, including San Diego. California's relatively high minimum wage means this cap offers stronger practical protection for lower-wage workers than the federal standard used in many other states.",
+    a: "Since September 1, 2023, California limits wage garnishment to the lesser of 20% of your disposable earnings, or 40% of the amount by which your disposable earnings exceed 48 times the applicable minimum hourly wage. This applies uniformly across California, including San Diego. California's relatively high minimum wage means this cap offers stronger practical protection for lower-wage workers than the federal standard used in many other states.",
   },
   {
     q: "Does San Diego's high home value affect the homestead exemption?",
@@ -69,7 +69,7 @@ export default function SanDiegoPage() {
         city={C}
         faqs={FAQS}
         stateSOL={4}
-        stateWageNote="California limits wage garnishment to 25% of disposable earnings or the amount by which disposable earnings exceed 40 times the state minimum wage per week, whichever is less. California's high minimum wage provides stronger protection for lower-wage workers than the federal standard."
+        stateWageNote="Since September 1, 2023, California limits wage garnishment to the lesser of 20% of disposable earnings for the week, or 40% of the amount by which disposable earnings exceed 48 times the applicable minimum hourly wage. California's high minimum wage provides stronger protection for lower-wage workers than the federal standard."
         stateHomesteadNote="California's homestead exemption ranges from $300,000 to $600,000 depending on county median home prices, following a 2021 expansion. San Diego County's high home values mean most San Diego homeowners qualify at or near the maximum $600,000 exemption."
       />
     </>

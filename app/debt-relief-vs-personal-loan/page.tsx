@@ -103,7 +103,7 @@ const RELATED_ARTICLES = [
   },
   {
     href: "/blog/credit-card-apr-all-time-high",
-    title: "Credit Card APR Is at an All-Time High — Here's What To Do",
+    title: "Credit Card APR Is Near Historic Highs — Here's What To Do",
     excerpt:
       "Why the rate gap between cards and personal loans matters right now.",
   },

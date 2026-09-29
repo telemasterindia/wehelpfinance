@@ -36,6 +36,13 @@ export const metadata: Metadata = {
     type: "website",
     images: [DEFAULT_OG_IMAGE],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tax Relief | WeHelpFinance",
+    description:
+      "Compare IRS resolution options: Offer in Compromise, installment agreements, and more. Free, no-obligation specialist consultation.",
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 const FAQS = [

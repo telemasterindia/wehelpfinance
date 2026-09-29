@@ -37,6 +37,13 @@ export const metadata: Metadata = {
     type: "website",
     images: [DEFAULT_OG_IMAGE],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Personal Loans | WeHelpFinance",
+    description:
+      "Compare personal loans to debt settlement and consolidation. Free, no-obligation specialist consultation.",
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 const FAQS = [

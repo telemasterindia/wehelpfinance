@@ -43,7 +43,7 @@ const FAQS = [
   },
   {
     q: "Does Ohio require licensing for debt settlement companies?",
-    a: "Yes. Ohio requires licensing under the Ohio Debt Settlement Act. One-party consent applies for call recording. Always verify that any company you work with holds a current Ohio license before enrolling your accounts.",
+    a: "Yes. Ohio requires licensing under the Ohio Debt Settlement Act. Always verify that any company you work with holds a current Ohio license before enrolling your accounts.",
   },
   {
     q: "How does Ohio State University affect Columbus's debt profile?",

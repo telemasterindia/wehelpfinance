@@ -9,7 +9,7 @@ const CANONICAL = `https://www.wehelpfinance.com/debt-settlement/${C.slug}`;
 
 export const metadata: Metadata = {
   title: `Debt Settlement in Los Angeles, CA — Free Consultation | WeHelpFinance`,
-  description: `Los Angeles residents carry $9,200–$11,400 in average credit card debt. Explore debt settlement options for LA residents — free, confidential consultation with independent specialists.`,
+  description: `Explore debt settlement options for Los Angeles residents — free, confidential consultation with independent specialists.`,
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: `Debt Settlement in Los Angeles | WeHelpFinance`,
@@ -79,7 +79,7 @@ export default function Page() {
         city={C}
         faqs={FAQS}
         stateSOL={4}
-        stateWageNote="California limits wage garnishment to 25% of disposable earnings or the amount by which disposable earnings exceed 40 times the state minimum wage per week, whichever is less. California's high minimum wage provides stronger protection for lower-wage workers than the federal standard."
+        stateWageNote="Since September 1, 2023, California limits wage garnishment to the lesser of 20% of disposable earnings for the week, or 40% of the amount by which disposable earnings exceed 48 times the applicable minimum hourly wage. California's high minimum wage provides stronger protection for lower-wage workers than the federal standard."
         stateHomesteadNote="California significantly expanded its homestead exemption in 2021 to $300,000–$600,000 depending on county median home prices — one of the most protective in the country. Los Angeles County's high home values mean most LA homeowners qualify for the maximum $600,000 exemption."
       />
     </>

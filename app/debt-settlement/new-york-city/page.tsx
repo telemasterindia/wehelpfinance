@@ -9,11 +9,11 @@ const CANONICAL = `https://www.wehelpfinance.com/debt-settlement/new-york-city`;
 
 export const metadata: Metadata = {
   title: `Debt Settlement in New York City, NY — Free Consultation | WeHelpFinance`,
-  description: `NYC residents carry $10,400–$13,800 in average credit card debt — the highest of any major US city. New York has a 3-year statute of limitations on credit card debt. Free consultation.`,
+  description: `New York City residents facing high credit card balances have debt settlement options. New York has a 3-year statute of limitations on credit card debt. Free consultation.`,
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: `Debt Settlement in New York City | WeHelpFinance`,
-    description: `NYC has the highest average credit card debt of any US city. Explore debt settlement options — free consultation.`,
+    description: `Explore debt settlement options for New York City residents — free consultation.`,
     url: CANONICAL,
     type: "website",
     images: [DEFAULT_OG_IMAGE],
