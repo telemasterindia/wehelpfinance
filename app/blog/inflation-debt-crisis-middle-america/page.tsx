@@ -81,6 +81,12 @@ const RELATED_ARTICLES = [
     excerpt:
       "For many, the inflation debt problem was compounded by a job loss.",
   },
+  {
+    href: "/research/inflation-and-household-debt",
+    title: "Inflation and Household Debt: How Rising Prices Created a Consumer Debt Crisis for Middle America",
+    excerpt:
+      "The full data-driven research report behind this article, with sources and methodology.",
+  },
 ];
 
 const RELATED_SERVICES = [

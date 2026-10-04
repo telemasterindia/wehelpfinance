@@ -84,6 +84,11 @@ const RELATED_ARTICLES = [
     title: "What Happens If I Stop Paying My Credit Cards?",
     excerpt: "The alternatives and their real consequences.",
   },
+  {
+    href: "/debt-settlement-vs-bankruptcy",
+    title: "Debt Settlement vs. Bankruptcy: Which Is Right for You?",
+    excerpt: "How the two options actually compare on cost, credit impact, and timeline.",
+  },
 ];
 
 const RELATED_SERVICES = [
