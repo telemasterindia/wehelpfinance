@@ -81,7 +81,7 @@ export default function ChicagoPage() {
         city={C}
         faqs={FAQS}
         stateSOL={5}
-        stateWageNote="Illinois allows wage garnishment at 15% of gross wages or the amount by which disposable earnings exceed 45 times the federal minimum wage per week, whichever is less. Unlike Texas and Pennsylvania, Illinois does not prohibit wage garnishment for consumer debt."
+        stateWageNote="Illinois allows wage garnishment at 15% of gross wages or the amount by which disposable earnings exceed 45 times the applicable minimum hourly wage per week, whichever is less. Unlike Texas and Pennsylvania, Illinois does not prohibit wage garnishment for consumer debt."
         stateHomesteadNote="Illinois homestead exemption is $15,000 per individual or $30,000 for a married couple. This is modest compared to Texas and Florida but provides some protection for Chicago-area homeowners facing creditor judgments."
       />
     </>
