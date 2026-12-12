@@ -154,7 +154,7 @@ export default function DebtSettlementPage() {
               {[
                 "Settle credit card, medical, and personal loan debt",
                 "Most programs resolve in 24–48 months",
-                "Free, confidential consultation with no obligation",
+                "Free consultation with no obligation",
                 "Specialists negotiate directly with your creditors",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm">
@@ -311,7 +311,7 @@ export default function DebtSettlementPage() {
             Ready to explore your options?
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-primary-foreground/85">
-            A free, confidential consultation can show you what settlement may
+            A free, no-obligation consultation can show you what settlement may
             look like for your actual creditors.
           </p>
           <a href="#get-help" className="btn-gold mt-7 inline-flex">

@@ -11,7 +11,7 @@ import {
 export const metadata: Metadata = buildMetadata({
   title: "Get Free Help - Start Your Free Consultation | WeHelpFinance",
   description:
-    "Tell us a little about your situation. An independent specialist will reach out to discuss your options - free, confidential, no obligation.",
+    "Tell us a little about your situation. An independent specialist will reach out to discuss your options - free, with no obligation.",
   path: "/get-help",
 });
 
@@ -45,7 +45,7 @@ export default async function GetHelpPage({
         >
           Back home
         </Link>
-        <h1 className="mt-3">Get free, confidential help</h1>
+        <h1 className="mt-3">Get free, no-obligation help</h1>
         <p className="mt-4 text-lg text-muted-foreground">
           It takes about 2 minutes. No obligation, no pressure - just real
           options from real specialists.

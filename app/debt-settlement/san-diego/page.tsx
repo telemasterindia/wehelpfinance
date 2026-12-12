@@ -9,7 +9,7 @@ const CANONICAL = "https://www.wehelpfinance.com/debt-settlement/san-diego";
 export const metadata: Metadata = {
   title: "Debt Settlement in San Diego, CA - Free Consultation | WeHelpFinance",
   description:
-    "Debt settlement in San Diego, CA: how California's wage garnishment cap and homestead exemption apply. Free, confidential consultation.",
+    "Debt settlement in San Diego, CA: how California's wage garnishment cap and homestead exemption apply. Free, no-obligation consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Settlement in San Diego | WeHelpFinance",

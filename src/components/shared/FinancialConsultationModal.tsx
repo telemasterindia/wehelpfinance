@@ -211,8 +211,7 @@ export function FinancialConsultationModal({
             </h2>
             <p id="fc-desc" className="mt-2 text-sm text-muted-foreground">
               A WeHelpFinance specialist can walk you through your personalized report, the
-              financial options that may fit your situation, and possible next steps. Free,
-              confidential, and no obligation.
+              financial options that may fit your situation, and possible next steps. Free, with no obligation.
             </p>
 
             <ul className="mt-4 space-y-2">

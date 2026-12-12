@@ -9,7 +9,7 @@ const CANONICAL = "https://www.wehelpfinance.com/debt-settlement/san-antonio";
 export const metadata: Metadata = {
   title: "Debt Settlement in San Antonio, TX - Free Consultation | WeHelpFinance",
   description:
-    "San Antonio residents benefit from Texas's no-wage-garnishment and unlimited homestead protections. Explore debt settlement options for San Antonio and Bexar County - free, confidential consultation.",
+    "San Antonio residents benefit from Texas's no-wage-garnishment and unlimited homestead protections. Explore debt settlement options for San Antonio and Bexar County - free, no-obligation consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Settlement in San Antonio | WeHelpFinance",

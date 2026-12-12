@@ -9,7 +9,7 @@ const CANONICAL = "https://www.wehelpfinance.com/debt-settlement/san-jose";
 export const metadata: Metadata = {
   title: "Debt Settlement in San Jose, CA - Free Consultation | WeHelpFinance",
   description:
-    "Silicon Valley's cost of living drives unsecured debt even among employed households. See how California's consumer protections apply to San Jose residents - free, confidential consultation.",
+    "Silicon Valley's cost of living drives unsecured debt even among employed households. See how California's consumer protections apply to San Jose residents - free, no-obligation consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Settlement in San Jose | WeHelpFinance",

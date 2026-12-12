@@ -9,7 +9,7 @@ const CANONICAL = "https://www.wehelpfinance.com/debt-settlement/jacksonville";
 export const metadata: Metadata = {
   title: "Debt Settlement in Jacksonville, FL - Free Consultation | WeHelpFinance",
   description:
-    "Jacksonville residents may qualify for Florida's head-of-household wage garnishment exemption and unlimited-value homestead protection. Free, confidential debt settlement consultation.",
+    "Jacksonville residents may qualify for Florida's head-of-household wage garnishment exemption and unlimited-value homestead protection. Free, no-obligation debt settlement consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Settlement in Jacksonville | WeHelpFinance",

@@ -125,7 +125,7 @@ export default function PersonalLoansPage() {
             <ul className="mt-7 space-y-3">
               {[
                 "Compare personal loans against debt settlement and consolidation",
-                "Free, confidential consultation - no obligation",
+                "Free consultation - no obligation",
                 "Independent specialists matched to your credit profile",
                 "Pre-qualification typically does not affect your credit score",
               ].map((item) => (

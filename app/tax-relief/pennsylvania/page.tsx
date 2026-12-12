@@ -105,7 +105,7 @@ export default function Page() {
           "3.07% flat state income tax rate — one of the lowest in the country",
           "Philadelphia wage tax at 3.75% for city residents — among the highest municipal rates",
           "IRS Offer in Compromise and payment plan options for qualifying residents",
-          "Free, confidential consultation — no obligation",
+          "Free consultation — no obligation",
         ]}
         faqs={FAQS}
         relatedStatePages={RELATED}

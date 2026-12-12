@@ -105,7 +105,7 @@ export default function Page() {
           "FTB has its own Offer in Compromise program distinct from the IRS",
           "Help for tech workers with RSU income tax problems",
           "13.3% top state rate — combined federal + state marginal rates above 50%",
-          "Free, confidential consultation — no obligation",
+          "Free consultation — no obligation",
         ]}
         faqs={FAQS}
         relatedStatePages={RELATED}

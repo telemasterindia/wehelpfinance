@@ -104,7 +104,7 @@ export default function Page() {
           "DTF has its own Offer in Compromise program separate from the IRS",
           "NYS income tax up to 10.9% + NYC city tax up to 3.876%",
           "Help with unfiled federal and state returns",
-          "Free, confidential consultation — no obligation",
+          "Free consultation — no obligation",
         ]}
         faqs={FAQS}
         relatedStatePages={RELATED}

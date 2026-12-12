@@ -10,7 +10,7 @@ const CANONICAL = "https://www.wehelpfinance.com/debt-settlement/chicago";
 export const metadata: Metadata = {
   title: "Debt Settlement in Chicago, IL — Free Consultation | WeHelpFinance",
   description:
-    "Chicago residents face some of the highest combined tax burdens in the country. Explore debt settlement options for Chicago and Cook County residents — free, confidential consultation.",
+    "Chicago residents face some of the highest combined tax burdens in the country. Explore debt settlement options for Chicago and Cook County residents — free, no-obligation consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Settlement in Chicago | WeHelpFinance",

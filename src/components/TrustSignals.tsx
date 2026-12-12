@@ -17,8 +17,8 @@ const TRUST_ITEMS: TrustItem[] = [
   },
   {
     icon: Lock,
-    label: "Secure & Confidential",
-    sub: "Your information stays private",
+    label: "Secure Form",
+    sub: "Encrypted connection; never sold to unrelated third parties",
   },
   {
     icon: Phone,

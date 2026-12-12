@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Debt Relief in Florida | WeHelpFinance",
     description:
-      "Explore debt relief options for Florida residents. Free, confidential consultation.",
+      "Explore debt relief options for Florida residents. Free, no-obligation consultation.",
     images: [DEFAULT_TWITTER_IMAGE],
   },
 };
@@ -106,7 +106,7 @@ export default function Page() {
           "Head-of-household wage garnishment exemption for qualifying Florida residents",
           "5-year statute of limitations on credit card debt",
           "Programs for $7,500+ in unsecured debt",
-          "Free, confidential consultation — no obligation",
+          "Free consultation — no obligation",
         ]}
         faqs={FAQS}
         relatedStatePages={RELATED}

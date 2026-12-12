@@ -472,7 +472,7 @@ function Content() {
         A free consultation with a debt relief specialist can help you evaluate
         whether the debt(s) you are dealing with make sense to address
         individually or as part of a structured relief program. The consultation
-        is free, confidential, and carries no obligation.
+        is free and carries no obligation.
       </p>
     </>
   );

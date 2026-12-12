@@ -152,7 +152,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 </div>
                 <div className="mt-3 flex items-center gap-2 rounded-xl bg-muted/70 px-3 py-2 text-xs font-medium text-muted-foreground">
                   <ShieldCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                  Free, confidential consultation
+                  Free, no-obligation consultation
                 </div>
               </div>
 
@@ -186,7 +186,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <div className="container-page flex flex-col gap-5 py-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="font-display text-lg font-semibold text-foreground">Need help? We're here.</p>
-            <p className="mt-1 text-sm text-muted-foreground">Free, confidential consultation — no obligation.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Free consultation — no obligation.</p>
             <TrustSignals variant="compact" className="mt-3 justify-start" />
           </div>
           <div className="flex flex-wrap items-center gap-3">

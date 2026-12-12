@@ -99,7 +99,7 @@ export function CityServicePage({
                   `Average ${city.city} debt settled for 40–60% of original balance`,
                   `Programs for $10,000+ in credit card, medical, or personal loan debt`,
                   `${city.stateAbbr} consumer protections: ${stateSOL}-year statute of limitations`,
-                  "Free, confidential consultation — no obligation to enroll",
+                  "Free consultation — no obligation to enroll",
                   "Specialists with experience in the " + city.metroArea + " market",
                 ].map((b) => (
                   <li key={b} className="flex items-start gap-3 text-[15px]">
@@ -309,7 +309,7 @@ export function CityServicePage({
             Ready to explore your options in {city.city}?
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-primary-foreground/85">
-            A free, confidential consultation with a specialist can show you exactly what settlement could save you — no obligation to enroll.
+            A free consultation with a specialist can show you exactly what settlement could save you — no obligation to enroll.
           </p>
           <div className="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
             <a href="#get-help" className="btn-gold inline-flex min-h-[48px]">

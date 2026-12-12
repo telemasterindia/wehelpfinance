@@ -166,7 +166,7 @@ export function PostReportModal({
           worth exploring, and answer your questions.
         </p>
         <p className="mt-2 text-sm font-medium text-foreground">
-          Free, confidential, and no obligation.
+          Free, with no obligation.
         </p>
 
         <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">

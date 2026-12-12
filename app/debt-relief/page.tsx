@@ -126,7 +126,7 @@ export default function DebtReliefPage() {
             <ul className="mt-7 space-y-3">
               {[
                 "Compare debt settlement, consolidation, and management plans",
-                "Free, confidential consultation - no obligation",
+                "Free consultation - no obligation",
                 "Independent specialists matched to your specific situation",
                 "No upfront fees to speak with a specialist",
               ].map((item) => (

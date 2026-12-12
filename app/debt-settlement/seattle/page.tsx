@@ -9,7 +9,7 @@ const CANONICAL = "https://www.wehelpfinance.com/debt-settlement/seattle";
 export const metadata: Metadata = {
   title: "Debt Settlement in Seattle, WA - Free Consultation | WeHelpFinance",
   description:
-    "Debt settlement in Seattle, WA: how Washington's wage garnishment limits and homestead exemption apply. Free, confidential consultation.",
+    "Debt settlement in Seattle, WA: how Washington's wage garnishment limits and homestead exemption apply. Free, no-obligation consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Settlement in Seattle | WeHelpFinance",

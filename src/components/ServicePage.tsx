@@ -134,7 +134,7 @@ export function ServicePage({
         <div className="rounded-3xl bg-primary px-6 py-12 text-center text-primary-foreground sm:px-12">
           <h2 className="text-primary-foreground">Ready to explore your options?</h2>
           <p className="mx-auto mt-3 max-w-xl text-primary-foreground/85">
-            A free, confidential conversation with a specialist can show you exactly what's possible
+            A free, no-obligation conversation with a specialist can show you exactly what's possible
             for your situation — no obligation, no pressure.
           </p>
           <a href="#get-help" className="btn-gold mt-7 inline-flex">
