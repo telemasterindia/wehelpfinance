@@ -132,7 +132,7 @@ export const LEAD_SOURCE_CONTEXT: Record<string, LeadSourceContext> = {
     label: "Debt Letter Generator",
     category: "debt-relief",
     inlineHeading: "Want Help Beyond the Letter?",
-    inlineDescription: "A letter is one step. Share a few details and a specialist can help you understand the debt relief options that may fit your situation — free and confidential.",
+    inlineDescription: "A letter is one step. Share a few details and a specialist can help you understand the debt relief options that may fit your situation — free, with no obligation.",
     inlineCta: "Discuss My Options",
   },
 };

@@ -433,7 +433,7 @@ const settlementOffer: LetterDef = {
     },
     {
       q: "How will a settled debt show on my credit report?",
-      a: "Usually as \"settled\" or \"paid for less than the full balance,\" which is better than an unpaid collection but not as good as paid in full. The letter asks them to state in writing how they will report it.",
+      a: "Usually as \"settled\" or \"paid for less than the full balance.\" That is still a negative mark, though many lenders and newer credit scoring models view a resolved account more favorably than an unpaid one. The letter asks them to state in writing how they will report it.",
     },
   ],
   build: (v) => {
@@ -504,7 +504,7 @@ const settlementConfirmation: LetterDef = {
     },
     {
       q: "What if they won't put it in writing?",
-      a: "Be cautious about paying. Ask again for written terms on company letterhead. If you are working with a debt settlement company or attorney, ask them to get the agreement in writing.",
+      a: "Be cautious about paying. Ask again for written terms on company letterhead. Some states require it — for example, New York requires debt collectors to send written confirmation of a settlement or payment agreement within five business days (23 NYCRR 1.5). If you are working with a debt settlement company or attorney, ask them to get the agreement in writing.",
     },
   ],
   build: (v) => {
@@ -571,7 +571,7 @@ const paidInFull: LetterDef = {
   faqs: [
     {
       q: "Do creditors have to send a paid-in-full letter?",
-      a: "Not always, but many will on request. Your own payment records are also proof, so keep them.",
+      a: "No federal law requires it, but many will on request, and some states require it — for example, New York requires debt collectors to send written confirmation within 20 business days of receiving a payment that satisfies the debt (23 NYCRR 1.5). Your own payment records are also proof, so keep them.",
     },
     {
       q: "Will this remove the account from my credit report?",
