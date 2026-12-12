@@ -267,13 +267,13 @@ export type GuidanceOutput = GuidanceResult | GuidanceError;
 
 // ─── Document catalog (Document Center — future tools) ───────────────────────
 
-export const DOCUMENT_CATALOG: { name: string; blurb: string }[] = [
-  { name: "Debt Validation Letter", blurb: "Ask a collector for written proof of a debt within the federal dispute window." },
-  { name: "Collection Dispute Letter", blurb: "Dispute a debt you don't recognize or believe is inaccurate." },
-  { name: "Creditor Hardship Letter", blurb: "Explain a temporary hardship and request modified terms from an original creditor." },
-  { name: "Debt Settlement Offer Letter", blurb: "Put a lump-sum or structured settlement offer in writing." },
-  { name: "Settlement Confirmation Letter", blurb: "Confirm agreed settlement terms in writing before paying." },
-  { name: "Paid-in-Full Confirmation Letter", blurb: "Request written confirmation that a balance is fully resolved." },
+export const DOCUMENT_CATALOG: { name: string; blurb: string; href?: string }[] = [
+  { name: "Debt Validation Letter", blurb: "Ask a collector for written proof of a debt within the federal dispute window.", href: "/financial-tools/letter-generator/debt-validation" },
+  { name: "Collection Dispute Letter", blurb: "Dispute a debt you don't recognize or believe is inaccurate.", href: "/financial-tools/letter-generator/collection-dispute" },
+  { name: "Creditor Hardship Letter", blurb: "Explain a temporary hardship and request modified terms from an original creditor.", href: "/financial-tools/letter-generator/hardship" },
+  { name: "Debt Settlement Offer Letter", blurb: "Put a lump-sum or structured settlement offer in writing.", href: "/financial-tools/letter-generator/settlement-offer" },
+  { name: "Settlement Confirmation Letter", blurb: "Confirm agreed settlement terms in writing before paying.", href: "/financial-tools/letter-generator/settlement-confirmation" },
+  { name: "Paid-in-Full Confirmation Letter", blurb: "Request written confirmation that a balance is fully resolved.", href: "/financial-tools/letter-generator/paid-in-full" },
   { name: "Goodwill Letter", blurb: "Ask a creditor to remove a late mark after the account is brought current." },
   { name: "Pay-for-Delete Letter", blurb: "Propose payment in exchange for removing a collection tradeline." },
   { name: "Mortgage Hardship Letter", blurb: "Explain hardship to a mortgage servicer when exploring assistance options." },
@@ -282,6 +282,11 @@ export const DOCUMENT_CATALOG: { name: string; blurb: string }[] = [
   { name: "Medical Debt Letter", blurb: "Request itemized bills, billing review, or financial-assistance screening." },
   { name: "Late Payment Explanation Letter", blurb: "Provide context for a past late payment to a lender or underwriter." },
 ];
+
+/** Link to the live letter builder for a document, if one exists. */
+export function documentHref(name: string): string | undefined {
+  return DOCUMENT_CATALOG.find((d) => d.name === name)?.href;
+}
 
 // ─── Guidance builder ────────────────────────────────────────────────────────
 

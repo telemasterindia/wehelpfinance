@@ -1,5 +1,6 @@
 import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/seo";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { BlogPost, AUTHORS } from "@/components/BlogPost";
 import { faqJsonLd, breadcrumbJsonLd, articleJsonLd } from "@/lib/schema";
 
@@ -244,6 +245,22 @@ function Content() {
         Below is a complete template you can adapt for your situation. Replace
         the bracketed fields with your information.
       </p>
+      <div className="not-prose my-6 rounded-2xl border border-primary/30 bg-primary-soft/40 p-5">
+        <p className="font-display text-lg text-foreground">
+          Prefer to fill in a form?
+        </p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Our free Debt Validation Letter Generator builds this letter from your
+          answers, flags anything missing, and lets you edit, print, or save it
+          as a PDF. Nothing you type is stored.
+        </p>
+        <Link
+          href="/financial-tools/letter-generator/debt-validation"
+          className="mt-3 inline-flex min-h-[44px] items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+        >
+          Create my validation letter
+        </Link>
+      </div>
 
       <div className="my-6 rounded-2xl border border-border bg-card p-6 font-mono text-sm text-foreground/90 whitespace-pre-wrap leading-relaxed">
         {`[Your Full Name]

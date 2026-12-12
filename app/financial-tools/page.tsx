@@ -7,7 +7,7 @@ import type { ResourceGroup } from "@/components/RelatedResources";
 import { faqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
 import {
   Calculator, PiggyBank, Scale, Wallet, ArrowRight, ShieldCheck,
-  BookOpen, LockKeyhole, Home, Gauge, Map,
+  BookOpen, LockKeyhole, Home, Gauge, Map, FileText,
 } from "lucide-react";
 
 const CANONICAL = "https://www.wehelpfinance.com/financial-tools";
@@ -85,6 +85,15 @@ const LIVE_TOOLS = [
     description:
       "Know your rights with debt collectors, understand debt validation, and see every option worth exploring — a guided educational wizard with a printable summary.",
     icon: Scale,
+    badge: "New",
+    featured: false,
+  },
+  {
+    href: "/financial-tools/letter-generator",
+    name: "Debt Letter Generator",
+    description:
+      "Build a debt validation, collection dispute, hardship, settlement offer, settlement confirmation, or paid-in-full letter — edit it, then print or save as PDF. Nothing is stored.",
+    icon: FileText,
     badge: "New",
     featured: false,
   },

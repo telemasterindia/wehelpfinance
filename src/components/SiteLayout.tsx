@@ -46,6 +46,7 @@ const RESOURCES: NavItem[] = [
   { to: "/consumer-rights", label: "Consumer Rights" },
   { to: "/debt-validation", label: "Debt Validation" },
   { to: "/debt-validation-letter", label: "Debt Validation Letter" },
+  { to: "/financial-tools/letter-generator", label: "Debt Letter Generator" },
   { to: "/fdcpa-rights", label: "FDCPA Rights" },
   { to: "/collection-agency-rights", label: "Collection Rights" },
   { to: "/editorial-policy", label: "Editorial Policy" },

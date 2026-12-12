@@ -128,6 +128,13 @@ export const LEAD_SOURCE_CONTEXT: Record<string, LeadSourceContext> = {
     inlineDescription: "Share a few details if you'd like to discuss your situation with a specialist.",
     inlineCta: "Discuss My Options",
   },
+  letter_generator: {
+    label: "Debt Letter Generator",
+    category: "debt-relief",
+    inlineHeading: "Want Help Beyond the Letter?",
+    inlineDescription: "A letter is one step. Share a few details and a specialist can help you understand the debt relief options that may fit your situation — free, with no obligation.",
+    inlineCta: "Discuss My Options",
+  },
 };
 
 /** Only allow known, safe characters through into a URL/context lookup. */
