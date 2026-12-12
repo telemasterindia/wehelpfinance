@@ -99,7 +99,7 @@ export default function Page() {
           "Stop the interest cycle — reduce what you actually owe",
           "One monthly payment instead of juggling multiple cards",
           "Specialists with experience negotiating with major credit card issuers",
-          "Free, confidential consultation — no obligation to enroll",
+          "Free consultation — no obligation to enroll",
         ]}
         faqs={FAQS}
         category="debt-relief"

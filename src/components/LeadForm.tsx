@@ -314,7 +314,7 @@ export function LeadForm({
         <div>
           <h3 className="text-xl">What do you need help with?</h3>
           <p className="mt-1 text-sm text-muted-foreground">
-            Pick the area where you'd like support. It's free, confidential, and no obligation.
+            Pick the area where you'd like support. It's free, with no obligation.
           </p>
           <div className="mt-5 grid gap-3">
             {(["debt-relief", "personal-loans", "tax-relief"] as Category[]).map((c) => (
@@ -554,7 +554,7 @@ export function LeadForm({
 
           <p className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-            Your information is kept private and confidential.
+            We never sell your information to unrelated third parties; we share it only with providers matched to your request.
           </p>
         </form>
       )}

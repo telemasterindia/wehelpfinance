@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title:
       "IRS Debt Relief — Stop Collections & Resolve Tax Debt | WeHelpFinance",
     description:
-      "Resolve IRS tax debt with an independent specialist. Offer in Compromise, payment plans, levy release and more. Free, confidential consultation.",
+      "Resolve IRS tax debt with an independent specialist. Offer in Compromise, payment plans, levy release and more. Free, no-obligation consultation.",
     url: "https://www.wehelpfinance.com/irs-debt-relief",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
@@ -103,7 +103,7 @@ export default function Page() {
           "Wage garnishment and levy release",
           "Penalty abatement — remove or reduce IRS penalties",
           "Currently Not Collectible status for qualifying taxpayers",
-          "Free, confidential consultation — no obligation",
+          "Free consultation — no obligation",
         ]}
         faqs={FAQS}
         category="tax-relief"

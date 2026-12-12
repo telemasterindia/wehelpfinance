@@ -6,7 +6,7 @@ const DEFAULT_POINTS: TrustPoint[] = [
   { icon: Phone, text: "Free consultation - no cost to speak with a specialist" },
   { icon: FileCheck, text: "No obligation to enroll in any program" },
   { icon: Lock, text: "Secure form - your information is encrypted in transit" },
-  { icon: ShieldCheck, text: "Information handled confidentially, never sold to unrelated third parties" },
+  { icon: ShieldCheck, text: "Never sold to unrelated third parties; shared only with providers matched to your request" },
   { icon: BookOpen, text: "Educational content reviewed under our editorial standards" },
 ];
 

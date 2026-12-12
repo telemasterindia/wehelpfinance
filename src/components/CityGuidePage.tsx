@@ -97,7 +97,7 @@ export function CityGuidePage({ city, faqs }: { city: CityGuideData; faqs: FAQIt
           "Educational information about debt settlement, written for " + city.city + " and " + city.county + " residents",
           `${city.stateAbbr} consumer-protection and legal context, explained in plain language`,
           "Independent service providers may be able to help — availability and eligibility vary",
-          "Free, confidential consultation — no obligation, and no fee to use this page",
+          "Free consultation — no obligation, and no fee to use this page",
         ].map((b) => (
           <li key={b} className="flex items-start gap-3 text-[15px]">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden="true" />

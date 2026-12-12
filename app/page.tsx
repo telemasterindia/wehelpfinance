@@ -4,12 +4,12 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "WeHelpFinance — Debt Relief, Tax Relief & Personal Loan Help",
   description:
-    "Making good money but still struggling with debt? WeHelpFinance connects you with independent specialists for debt relief, tax relief, and personal loans. Free, confidential, no obligation.",
+    "Making good money but still struggling with debt? WeHelpFinance connects you with independent specialists for debt relief, tax relief, and personal loans. Free, with no obligation.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "WeHelpFinance — Debt Relief, Tax Relief & Personal Loan Help",
     description:
-      "Making good money but still struggling with debt? WeHelpFinance connects you with independent specialists for debt relief, tax relief, and personal loans. Free, confidential, no obligation.",
+      "Making good money but still struggling with debt? WeHelpFinance connects you with independent specialists for debt relief, tax relief, and personal loans. Free, with no obligation.",
     url: "/",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "WeHelpFinance - Debt Relief, Tax Relief & Personal Loan Help",
     description:
-      "Making good money but still struggling with debt? WeHelpFinance connects you with independent specialists for debt relief, tax relief, and personal loans. Free, confidential, no obligation.",
+      "Making good money but still struggling with debt? WeHelpFinance connects you with independent specialists for debt relief, tax relief, and personal loans. Free, with no obligation.",
     images: [DEFAULT_TWITTER_IMAGE],
   },
 };
@@ -103,7 +103,7 @@ export default function HomePage() {
               {[
                 "Free Consultation",
                 "No Obligation",
-                "Secure & Confidential",
+                "Secure Form",
               ].map((t) => (
                 <li key={t} className="flex items-center gap-2 text-foreground">
                   <CheckCircle2 className="h-5 w-5 text-success" /> {t}
@@ -223,7 +223,7 @@ export default function HomePage() {
                 },
                 {
                   Icon: Lock,
-                  t: "Secure & confidential",
+                  t: "Secure form",
                   d: "Your information is never sold to unrelated third parties.",
                 },
                 {
@@ -261,8 +261,7 @@ export default function HomePage() {
             Take the first step today.
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-primary-foreground/85">
-            A short conversation can open the door to real options. It's free,
-            confidential, and no obligation.
+            A short conversation can open the door to real options. It's free, with no obligation.
           </p>
           <Link href="/get-help" className="btn-gold mt-7 inline-flex">
             Get Free Help Now <ArrowRight className="h-4 w-4" />

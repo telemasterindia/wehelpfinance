@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Debt Relief in New York | WeHelpFinance",
     description:
-      "Debt relief options for New York residents. Free, confidential consultation.",
+      "Debt relief options for New York residents. Free, no-obligation consultation.",
     images: [DEFAULT_TWITTER_IMAGE],
   },
 };
@@ -105,7 +105,7 @@ export default function Page() {
           "Wage garnishment capped at 10% of gross wages — more protective than federal standard",
           "Homestead exemption up to $150,000 in high-cost counties",
           "Programs for $7,500+ in credit card, medical, or personal loan debt",
-          "Free, confidential consultation — no obligation",
+          "Free consultation — no obligation",
         ]}
         faqs={FAQS}
         relatedStatePages={RELATED}

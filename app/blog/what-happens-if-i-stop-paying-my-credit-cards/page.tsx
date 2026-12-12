@@ -337,7 +337,7 @@ function Content() {
         A debt relief specialist can help you understand what options are
         realistically available for your specific situation — your balance, your
         income, your state's laws, and how far into the delinquency timeline you
-        are. The consultation is free, confidential, and carries no obligation
+        are. The consultation is free and carries no obligation
         to enroll in any program.
       </p>
       <p>

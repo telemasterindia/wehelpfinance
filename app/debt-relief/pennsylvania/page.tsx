@@ -106,7 +106,7 @@ export default function Page() {
           "4-year statute of limitations on credit card debt",
           "Programs for $7,500+ in credit card, medical, or personal loan debt",
           "Available statewide — Philadelphia, Pittsburgh, and all Pennsylvania communities",
-          "Free, confidential consultation — no obligation",
+          "Free consultation — no obligation",
         ]}
         faqs={FAQS}
         relatedStatePages={RELATED}

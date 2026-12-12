@@ -104,7 +104,7 @@ export default function Page() {
           "IRS Offer in Compromise — potentially settle for less than the full balance",
           "Installment Agreements structured around your actual income",
           "Help with unfiled returns from prior years",
-          "Free, confidential consultation — no obligation to enroll",
+          "Free consultation — no obligation to enroll",
         ]}
         faqs={FAQS}
         relatedStatePages={RELATED}

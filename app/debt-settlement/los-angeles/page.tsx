@@ -9,7 +9,7 @@ const CANONICAL = `https://www.wehelpfinance.com/debt-settlement/${C.slug}`;
 
 export const metadata: Metadata = {
   title: `Debt Settlement in Los Angeles, CA — Free Consultation | WeHelpFinance`,
-  description: `Explore debt settlement options for Los Angeles residents — free, confidential consultation with independent specialists.`,
+  description: `Explore debt settlement options for Los Angeles residents — free, no-obligation consultation with independent specialists.`,
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: `Debt Settlement in Los Angeles | WeHelpFinance`,

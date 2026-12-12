@@ -103,7 +103,7 @@ export default function Page() {
           "IRS Offer in Compromise — potentially settle for less than you owe",
           "IRS payment plans tailored to your income and expenses",
           "Wage levy and bank levy release for qualifying hardship cases",
-          "Free, confidential consultation — no obligation to enroll",
+          "Free consultation — no obligation to enroll",
         ]}
         faqs={FAQS}
         relatedStatePages={RELATED}

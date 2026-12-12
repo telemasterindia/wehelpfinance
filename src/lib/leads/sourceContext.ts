@@ -87,7 +87,7 @@ export const LEAD_SOURCE_CONTEXT: Record<string, LeadSourceContext> = {
     // an inline card (it wasn't in that sprint's named 9). Copy below
     // mirrors the SoftCTA text it replaces.
     inlineHeading: "Want to Talk Through Your Situation?",
-    inlineDescription: "Share a few details and a specialist can help you understand which options actually fit your situation — free and confidential.",
+    inlineDescription: "Share a few details and a specialist can help you understand which options actually fit your situation — free, with no obligation.",
     inlineCta: "Discuss My Options",
   },
   dti_calculator: {

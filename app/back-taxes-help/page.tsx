@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     title:
       "Back Taxes Help — Resolve Unfiled & Unpaid Tax Debt | WeHelpFinance",
     description:
-      "Owe back taxes? Get expert help resolving IRS debt. Free, confidential consultation.",
+      "Owe back taxes? Get expert help resolving IRS debt. Free, no-obligation consultation.",
     images: [DEFAULT_TWITTER_IMAGE],
   },
 };
@@ -158,7 +158,7 @@ export default function Page() {
           "Penalty and interest reduction through abatement",
           "Offer in Compromise for qualifying taxpayers",
           "Self-employed and 1099 contractor specialists available",
-          "Free, confidential consultation — no obligation",
+          "Free consultation — no obligation",
         ]}
         faqs={FAQS}
         category="tax-relief"

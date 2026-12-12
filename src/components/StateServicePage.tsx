@@ -192,7 +192,7 @@ export function StateServicePage({
         <div className="rounded-3xl bg-primary px-6 py-12 text-center text-primary-foreground sm:px-12">
           <h2 className="text-primary-foreground">Ready to explore your options in {stateName}?</h2>
           <p className="mx-auto mt-3 max-w-xl text-primary-foreground/85">
-            A free, confidential consultation with an independent specialist can show you exactly what is available for {stateName} residents in your situation — no obligation.
+            A free consultation with an independent specialist can show you exactly what is available for {stateName} residents in your situation — no obligation.
           </p>
           <a href="#get-help" className="btn-gold mt-7 inline-flex">
             Get Free Help Now <ArrowRight className="h-4 w-4" aria-hidden="true" />

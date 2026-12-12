@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title:
     "Debt Relief in California — Free Consultation for CA Residents | WeHelpFinance",
   description:
-    "California's expanded homestead exemption and Rosenthal Act protections are among the strongest in the US. Explore debt relief options for California residents — free, confidential consultation.",
+    "California's expanded homestead exemption and Rosenthal Act protections are among the strongest in the US. Explore debt relief options for California residents — free, no-obligation consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Relief in California | WeHelpFinance",
@@ -106,7 +106,7 @@ export default function Page() {
           "Rosenthal Act extends debt collection protections beyond the federal FDCPA",
           "Wage garnishment limited by California's high minimum wage calculation",
           "4-year statute of limitations on credit card debt",
-          "Free, confidential consultation — no obligation",
+          "Free consultation — no obligation",
         ]}
         faqs={FAQS}
         relatedStatePages={RELATED}

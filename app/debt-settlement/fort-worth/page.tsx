@@ -9,7 +9,7 @@ const CANONICAL = "https://www.wehelpfinance.com/debt-settlement/fort-worth";
 export const metadata: Metadata = {
   title: "Debt Settlement in Fort Worth, TX - Free Consultation | WeHelpFinance",
   description:
-    "Fort Worth's manufacturing and aviation workforce benefits from Texas's no-wage-garnishment and unlimited homestead protections. Explore debt settlement options - free, confidential consultation.",
+    "Fort Worth's manufacturing and aviation workforce benefits from Texas's no-wage-garnishment and unlimited homestead protections. Explore debt settlement options - free, no-obligation consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Settlement in Fort Worth | WeHelpFinance",

@@ -9,7 +9,7 @@ const CANONICAL = "https://www.wehelpfinance.com/debt-settlement/boston";
 export const metadata: Metadata = {
   title: "Debt Settlement in Boston, MA - Free Consultation | WeHelpFinance",
   description:
-    "Debt settlement in Boston, MA: how Massachusetts wage garnishment protections and homestead exemption apply. Free, confidential consultation.",
+    "Debt settlement in Boston, MA: how Massachusetts wage garnishment protections and homestead exemption apply. Free, no-obligation consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Settlement in Boston | WeHelpFinance",

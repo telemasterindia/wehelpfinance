@@ -124,7 +124,7 @@ export default function TaxReliefPage() {
             <ul className="mt-7 space-y-3">
               {[
                 "Compare Offer in Compromise, installment agreements, and CNC status",
-                "Free, confidential consultation - no obligation",
+                "Free consultation - no obligation",
                 "Independent specialists experienced with IRS resolution",
                 "Understand options before garnishment or levy action escalates",
               ].map((item) => (

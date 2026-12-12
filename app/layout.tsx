@@ -23,7 +23,7 @@ const inter = Inter({
 
 const title = "WeHelpFinance — Debt Relief, Tax Relief & Personal Loan Help";
 const description =
-  "WeHelpFinance connects Americans with independent specialists for debt relief, tax relief, and personal loans. Free, confidential, no obligation.";
+  "WeHelpFinance connects Americans with independent specialists for debt relief, tax relief, and personal loans. Free, with no obligation.";
 const siteUrl = "https://www.wehelpfinance.com";
 
 export const metadata: Metadata = {
