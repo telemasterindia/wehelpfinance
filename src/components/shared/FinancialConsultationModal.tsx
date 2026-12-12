@@ -323,7 +323,8 @@ export function FinancialConsultationModal({
             </div>
             <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
               We use the details you provide only to contact you about your consultation. We
-              never sell your information.
+              never sell it to unrelated third parties; it is shared only with providers matched to
+              your request.
             </p>
           </>
         ) : (

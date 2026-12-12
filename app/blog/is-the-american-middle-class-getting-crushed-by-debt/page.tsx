@@ -10,6 +10,7 @@ const TITLE = "Is the American Middle Class Getting Crushed by Debt?";
 const EXCERPT =
   "Total household debt is near record levels, and so is income. Which one matters more depends on a distinction most headlines skip: the difference between how much is owed and how hard it is to pay.";
 const PUBLISHED = "2026-09-28";
+const UPDATED = "2026-12-12";
 const AUTHOR = AUTHORS.research;
 
 export const metadata: Metadata = {
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "Is U.S. household debt at a record high?",
-    a: "In nominal dollar terms, yes — the Federal Reserve Bank of New York's Household Debt and Credit Report put total household debt at approximately $18.8 trillion in the second quarter of 2026, among the highest levels on record. Nominal dollar totals naturally rise over time as the economy and population grow, so the more useful question is whether the burden of servicing that debt has also risen, which requires looking at income and interest rates alongside the total.",
+    a: "In nominal dollar terms, yes — the Federal Reserve Bank of New York's Household Debt and Credit Report put total household debt at approximately $19.1 trillion in the third quarter of 2026, among the highest levels on record. Nominal dollar totals naturally rise over time as the economy and population grow, so the more useful question is whether the burden of servicing that debt has also risen, which requires looking at income and interest rates alongside the total.",
   },
   {
     q: "What's the difference between debt level and debt burden?",
@@ -100,7 +101,7 @@ export default function Page() {
               title: TITLE,
               excerpt: EXCERPT,
               published: PUBLISHED,
-              updated: PUBLISHED,
+              updated: UPDATED,
               slug: SLUG,
               author: AUTHOR.name,
             }),
@@ -127,6 +128,7 @@ export default function Page() {
         title={TITLE}
         excerpt={EXCERPT}
         publishedDate={PUBLISHED}
+        updatedDate={UPDATED}
         readingTime={12}
         author={AUTHOR}
         category="Research"
@@ -202,20 +204,20 @@ function Content() {
       <h2 id="the-current-numbers">The Current Numbers, by Category</h2>
       <p>
         According to the Federal Reserve Bank of New York's Household Debt and
-        Credit Report, total U.S. household debt reached approximately $18.8
-        trillion in the second quarter of 2026 — essentially flat compared to
-        the first quarter, a 0.1% decline. The composition matters as much as
+        Credit Report, total U.S. household debt reached approximately $19.1
+        trillion in the third quarter of 2026 — up $334 billion, or 1.8%, from
+        the second quarter. The composition matters as much as
         the total:
       </p>
       <ComparisonTable
-        title="U.S. household debt by category, Q2 2026 (NY Fed)"
+        title="U.S. household debt by category, Q3 2026 (NY Fed)"
         columns={["Approximate Balance"]}
         rows={[
-          { label: "Mortgage debt", values: ["~$13.1 trillion"] },
-          { label: "Auto loans", values: ["~$1.71 trillion"] },
-          { label: "Student loans", values: ["~$1.65 trillion"] },
-          { label: "Credit card debt", values: ["~$1.26 trillion"] },
-          { label: "Non-housing debt (everything except mortgages and HELOC)", values: ["~$5.2 trillion"] },
+          { label: "Mortgage debt", values: ["~$13.37 trillion"] },
+          { label: "Auto loans", values: ["~$1.73 trillion"] },
+          { label: "Student loans", values: ["~$1.66 trillion"] },
+          { label: "Credit card debt", values: ["~$1.29 trillion"] },
+          { label: "Non-housing debt (everything except mortgages and HELOC)", values: ["~$5.25 trillion"] },
         ]}
       />
       <p>
@@ -256,10 +258,10 @@ function Content() {
       <p>
         <strong>Interest rates</strong> then raised the cost of carrying any
         balance that did accumulate. The Federal Reserve's rate-hiking cycle
-        from 2022 pushed average credit card APRs to approximately 22.8% by
-        the end of 2023 — the highest level in Federal Reserve data going back
-        to 1994 — and rates have remained elevated since, at approximately
-        22.15% as of the second quarter of 2026. Full detail is in{" "}
+        from 2022 pushed average credit card APRs to a record of approximately
+        23.4% in the third quarter of 2024 — the highest level in Federal
+        Reserve data going back to 1994 — and rates have remained elevated
+        since, at approximately 22.36% as of the third quarter of 2026. Full detail is in{" "}
         <Link href="/research/credit-card-interest-rate-report">
           the Credit Card Interest Rate Report
         </Link>

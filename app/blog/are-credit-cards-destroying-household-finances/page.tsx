@@ -10,6 +10,7 @@ const TITLE = "Are Credit Cards Destroying Household Finances?";
 const EXCERPT =
   "It's a provocative question, and the honest answer is more specific than yes or no. Here's what Federal Reserve and New York Fed data actually shows — and who is genuinely most exposed.";
 const PUBLISHED = "2026-09-28";
+const UPDATED = "2026-12-12";
 const AUTHOR = AUTHORS.research;
 
 export const metadata: Metadata = {
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "Is credit card debt actually at a record level?",
-    a: "By dollar amount, yes — Federal Reserve G.19 data put total revolving credit (primarily credit card balances) at approximately $1.32 trillion as of July 2026, and the New York Fed's separate household-survey measure put credit card balances at approximately $1.26 trillion in Q2 2026, both near the highest nominal levels on record. That is a statement about the dollar total, not a claim that every household's situation has worsened equally.",
+    a: "By dollar amount, yes — Federal Reserve G.19 data put total revolving credit (primarily credit card balances) at approximately $1.36 trillion as of October 2026, and the New York Fed's separate household-survey measure put credit card balances at approximately $1.285 trillion in Q3 2026, both near the highest nominal levels on record. That is a statement about the dollar total, not a claim that every household's situation has worsened equally.",
   },
   {
     q: "What percentage of Americans carry a credit card balance?",
@@ -100,7 +101,7 @@ export default function Page() {
               title: TITLE,
               excerpt: EXCERPT,
               published: PUBLISHED,
-              updated: PUBLISHED,
+              updated: UPDATED,
               slug: SLUG,
               author: AUTHOR.name,
             }),
@@ -127,6 +128,7 @@ export default function Page() {
         title={TITLE}
         excerpt={EXCERPT}
         publishedDate={PUBLISHED}
+        updatedDate={UPDATED}
         readingTime={11}
         author={AUTHOR}
         category="Research"
@@ -228,11 +230,11 @@ function Content() {
         different methodologies, and both currently point in the same
         direction. The Federal Reserve's G.19 Consumer Credit release —
         tracking lender balance-sheet totals — put total revolving credit,
-        primarily credit card balances, at approximately $1.32 trillion as of
-        July 2026, the most recent available data. The Federal Reserve Bank of
+        primarily credit card balances, at approximately $1.36 trillion as of
+        October 2026, the most recent available data. The Federal Reserve Bank of
         New York's Household Debt and Credit Report — built from a
         representative panel of individual credit files — put credit card
-        balances at approximately $1.26 trillion for the second quarter of
+        balances at approximately $1.285 trillion for the third quarter of
         2026. The two figures differ because they measure the same underlying
         trend with different methodologies, and both are near the highest
         nominal levels either measure has recorded.
@@ -328,11 +330,11 @@ function Content() {
       <p>
         Interest rates are the multiplier that turns a balance into a
         long-term burden. The average APR on accounts actually assessed
-        interest reached approximately 22.8% at the end of 2023 — the highest
-        level in Federal Reserve data going back to 1994 — and has remained
-        elevated since, at approximately 21.52% in the first quarter of 2026
-        and approximately 22.15% in the second quarter, the most recent
-        reading available. That second move was an increase, not a
+        interest peaked at approximately 23.4% in the third quarter of 2024 — the
+        highest level in Federal Reserve data going back to 1994 — and has
+        remained elevated since: 21.52% in the first quarter of 2026, 22.15%
+        in the second, and 22.36% in the third, the most recent reading
+        available. Those last two moves were increases, not a
         continuation of the earlier decline, which is a useful reminder that
         rate relief for existing balances has not been steady or guaranteed.
       </p>

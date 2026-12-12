@@ -58,7 +58,7 @@ const FAQS = [
   },
   {
     q: "How long can a collection agency try to collect?",
-    a: "Collection agencies are limited by two timeframes: the statute of limitations on debt (which varies by state and debt type, typically 3–10 years) and the credit reporting period (seven years from original delinquency). After the statute of limitations expires, they can still contact you but cannot successfully sue you for the debt.",
+    a: "Collection agencies are limited by two timeframes: the statute of limitations on debt (which varies by state and debt type, typically 3–10 years) and the credit reporting period (seven years from original delinquency). After the statute of limitations expires, they can still contact you, but federal Regulation F bars debt collectors from suing or threatening to sue on time-barred debt — and if any lawsuit is filed anyway, you can raise the expired limitations period as a defense.",
   },
   {
     q: "What is a debt buyer vs. a collection agency?",

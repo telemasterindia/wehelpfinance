@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is the statute of limitations on credit card debt in New York?",
-    a: "New York has a 3-year statute of limitations on credit card debt — one of the shortest in the country. After 3 years from the date of last payment or default, creditors cannot successfully sue you. This is a significant protection for New Yorkers dealing with older collection accounts. Never make any payment on a debt without first verifying where you stand on the statute of limitations.",
+    a: "New York has a 3-year statute of limitations on credit card debt — one of the shortest in the country. After 3 years from the date of last payment or default, the debt is generally time-barred — a lawsuit may still be filed, but you can raise the expired limitations period as a defense if you respond to it. This is a significant protection for New Yorkers dealing with older collection accounts. Before making any payment on an old debt, verify where you stand on the statute of limitations.",
   },
   {
     q: "Why do NYC residents carry so much more credit card debt than other cities?",

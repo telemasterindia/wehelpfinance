@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "What is the statute of limitations on credit card debt in Seattle?",
-    a: "Washington has a 6-year statute of limitations on both written and open-account debt, which covers most credit card debt. After 6 years from the date of last payment or default, a creditor generally cannot successfully sue to collect in Washington court. Making a payment on an old account can restart this clock.",
+    a: "Washington has a 6-year statute of limitations on both written and open-account debt, which covers most credit card debt. After 6 years from the date of last payment or default, the debt is generally time-barred in Washington courts — a lawsuit may still be filed, but you can raise the expired limitations period as a defense if you respond to it. Making a payment on an old account can restart this clock.",
   },
   {
     q: "Is debt settlement realistic for tech workers affected by layoffs in Seattle?",

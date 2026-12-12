@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "What is the statute of limitations on credit card debt in California?",
-    a: "California has a 4-year statute of limitations on written contracts, which covers most credit card agreements. After 4 years from the date of default, a creditor generally cannot successfully sue in California court to collect, though attempts to collect informally may continue. A payment on an old debt can restart this clock, so verifying your last payment date is an important first step before engaging with a collector.",
+    a: "California has a 4-year statute of limitations on written contracts, which covers most credit card agreements. After 4 years from the date of default, the debt is generally time-barred in California courts — a lawsuit may still be filed, but you can raise the expired limitations period as a defense if you respond to it, though attempts to collect informally may continue. A payment on an old debt can restart this clock, so verifying your last payment date is an important first step before engaging with a collector.",
   },
   {
     q: "Is debt settlement realistic in a high cost-of-living city like San Diego?",

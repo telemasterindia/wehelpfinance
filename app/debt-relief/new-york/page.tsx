@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is New York's statute of limitations on credit card debt?",
-    a: "New York has a 3-year statute of limitations on credit card debt — one of the shortest in the country. After 3 years from the date of last payment or default, creditors cannot successfully sue you to collect the debt. This is a meaningful protection for New Yorkers with older delinquent accounts.",
+    a: "New York has a 3-year statute of limitations on credit card debt — one of the shortest in the country. After 3 years from the date of last payment or default, the debt is generally time-barred — a lawsuit may still be filed, but you can raise the expired limitations period as a defense if you respond to it. This is a meaningful protection for New Yorkers with older delinquent accounts.",
   },
   {
     q: "Can creditors garnish my wages in New York?",
@@ -146,10 +146,12 @@ export default function Page() {
             <p>{S.debtRelief.uniqueProtection}</p>
             <p>
               Before making any payment on a collection account, New Yorkers
-              should verify the date of last payment or default. Making any
-              payment — even a small one — or acknowledging the debt in writing
-              can restart the statute of limitations clock under New York law,
-              potentially giving collectors new legal standing.
+              should verify the date of last payment or default. Under New
+              York&apos;s Consumer Credit Fairness Act (CPLR 214-i), once the
+              3-year limitations period on a consumer credit debt has expired, a
+              later payment or acknowledgment does not revive or extend it. A
+              payment made before it expires is a different matter, so confirm
+              the dates first.
             </p>
 
             <h3>Wage Garnishment Protections</h3>

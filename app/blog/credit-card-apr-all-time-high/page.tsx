@@ -8,6 +8,7 @@ const TITLE = "Credit Card APR Is Near Historic Highs — Here's What To Do";
 const EXCERPT =
   "Average credit card interest rates have stayed near historic highs through 2025–2026. Here's what that means for your balance and what practical steps you can take right now.";
 const PUBLISHED = "2026-05-13";
+const UPDATED = "2026-12-12";
 const AUTHOR = AUTHORS.research;
 
 export const metadata: Metadata = {
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is the average credit card APR in 2026?",
-    a: "Average credit card APRs in 2025–2026 have been in the range of 20–24% for most consumer cards, with some penalty rates reaching 29.99%. Federal Reserve data shows the average rate on accounts assessed interest peaked at 22.8% in late 2023 and has stayed close to that level since — well above the 15–17% range typical in 2019.",
+    a: "Average credit card APRs in 2025–2026 have been in the range of 20–24% for most consumer cards, with some penalty rates reaching 29.99%. Federal Reserve data shows the average rate on accounts assessed interest peaked at 23.37% in Q3 2024 and was still 22.36% in Q3 2026 — well above the 15–17% range typical in 2019.",
   },
   {
     q: "Will credit card interest rates go down in 2026?",
@@ -105,6 +106,7 @@ export default function Page() {
               title: TITLE,
               excerpt: EXCERPT,
               published: PUBLISHED,
+              updated: UPDATED,
               slug: SLUG,
               author: AUTHOR.name,
             }),
@@ -134,6 +136,7 @@ export default function Page() {
         title={TITLE}
         excerpt={EXCERPT}
         publishedDate={PUBLISHED}
+        updatedDate={UPDATED}
         readingTime={7}
         author={AUTHOR}
         category="Research"
@@ -166,8 +169,9 @@ function Content() {
       <h2 id="where-rates-are-now">Where Credit Card Rates Are Right Now</h2>
       <p>
         According to Federal Reserve data, the average credit card interest
-        rate on accounts assessed interest reached a record 22.8% in late
-        2023 and has stayed close to that level since, with many consumer
+        rate on accounts assessed interest reached a record 23.37% in the
+        third quarter of 2024 and was still 22.36% in the third quarter of
+        2026, with many consumer
         cards sitting in the 20–24% range. Cards issued to borrowers with
         lower credit scores often carry rates well above that — some
         reaching 29.99%.

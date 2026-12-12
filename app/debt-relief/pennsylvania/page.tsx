@@ -38,7 +38,7 @@ const FAQS = [
   },
   {
     q: "What is the statute of limitations on credit card debt in Pennsylvania?",
-    a: "Pennsylvania has a 4-year statute of limitations on credit card debt from the date of last payment or default. After 4 years, creditors cannot successfully sue you to collect. As in all states, making a payment or acknowledging the debt in writing can restart this clock.",
+    a: "Pennsylvania has a 4-year statute of limitations on credit card debt from the date of last payment or default. After 4 years, the debt is generally time-barred — a lawsuit may still be filed, but you can raise the expired limitations period as a defense if you respond to it. As in all states, making a payment or acknowledging the debt in writing can restart this clock.",
   },
   {
     q: "Why does Philadelphia have such high rates of debt in collections?",

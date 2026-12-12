@@ -37,7 +37,7 @@ const FAQS = [
   },
   {
     q: "What is the statute of limitations on credit card debt in Indianapolis?",
-    a: "Indiana has a 6-year statute of limitations on written contracts and accounts, which covers most credit card and medical debt. After 6 years from the date of last payment or default, a creditor generally cannot successfully sue to collect in Indiana court. Making even a small payment can restart this clock, so verifying the last payment date is an important first step before responding to a collector.",
+    a: "Indiana has a 6-year statute of limitations on written contracts and accounts, which covers most credit card and medical debt. After 6 years from the date of last payment or default, the debt is generally time-barred in Indiana courts — a lawsuit may still be filed, but you can raise the expired limitations period as a defense if you respond to it. Making even a small payment can restart this clock, so verifying the last payment date is an important first step before responding to a collector.",
   },
   {
     q: "How does Indianapolis's logistics-heavy job market affect debt settlement eligibility?",

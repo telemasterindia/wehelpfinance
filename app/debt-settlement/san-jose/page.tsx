@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "What is the statute of limitations on credit card debt in San Jose?",
-    a: "California's 4-year statute of limitations on written contracts applies to most credit card debt in San Jose. After 4 years from the date of default, a creditor generally cannot successfully sue to collect in California court. Making a payment on an old account can restart this clock, so confirming the last payment date is an important step before responding to a collector.",
+    a: "California's 4-year statute of limitations on written contracts applies to most credit card debt in San Jose. After 4 years from the date of default, the debt is generally time-barred in California courts — a lawsuit may still be filed, but you can raise the expired limitations period as a defense if you respond to it. Making a payment on an old account can restart this clock, so confirming the last payment date is an important step before responding to a collector.",
   },
   {
     q: "Is debt settlement a realistic option for tech workers who've had a layoff or pay cut?",
