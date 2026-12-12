@@ -263,7 +263,7 @@ export default function Page() {
                   {t.description}
                 </p>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                  Open calculator
+                  Open {t.name}
                   <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true" />
                 </span>
               </Link>

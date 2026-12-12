@@ -16,7 +16,7 @@ const CANONICAL = "https://www.wehelpfinance.com/financial-tools/debt-freedom-pl
 export const metadata: Metadata = {
   title: "Debt Freedom Planner — Compare 6 Payoff Strategies Side by Side | WeHelpFinance",
   description:
-    "Free debt freedom planner. Compare minimum payments, snowball, avalanche, consolidation, settlement, and a hybrid strategy — with debt-free dates, total costs, DTI and credit impact, a milestone timeline, and a what-if simulator. No sign-up.",
+    "Compare snowball, avalanche, consolidation, and settlement side by side — debt-free dates, total cost, and a what-if simulator. Free, no sign-up.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Free Debt Freedom Planner — 6 Strategies Compared | WeHelpFinance",
@@ -161,14 +161,14 @@ export default function Page() {
             Free Tool · No Sign-Up
           </span>
           <h1 className="mt-4">Debt Freedom Planner</h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+          <p className="mt-3 max-w-2xl text-base text-muted-foreground sm:mt-4 sm:text-lg">
             Every major payoff strategy — minimums, snowball, avalanche, consolidation,
             settlement, and a hybrid — priced side by side for your numbers, with debt-free
             dates, honest totals, DTI and credit impact, a milestone timeline, and a
             recommendation tuned to <em>your</em> goal, not ours.
           </p>
 
-          <ul className="mt-6 grid gap-2.5 sm:grid-cols-3">
+          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 sm:mt-6 sm:grid sm:grid-cols-3 sm:gap-2.5">
             {["6 strategies, one honest table", "Goal-based recommendation", "Nothing saved or submitted"].map((b) => (
               <li key={b} className="flex items-center gap-2 text-sm text-foreground/90">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />

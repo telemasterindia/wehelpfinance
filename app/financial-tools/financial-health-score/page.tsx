@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title:
     "Financial Health Score — Free 0–100 Financial Wellness Check | WeHelpFinance",
   description:
-    "Get your free Financial Health Score: one 0–100 wellness score built from cash flow, DTI, debt burden, emergency savings, credit, and payment history — with a personalized action plan and what-if simulator. Not a credit score. No sign-up.",
+    "Get a free 0–100 Financial Health Score from your cash flow, DTI, savings, and credit, plus a personalized action plan. Not a credit score.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Free Financial Health Score | WeHelpFinance",
@@ -185,14 +185,14 @@ export default function Page() {
             Flagship Tool · Free · No Sign-Up
           </span>
           <h1 className="mt-4">Your Financial Health Score</h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+          <p className="mt-3 max-w-2xl text-base text-muted-foreground sm:mt-4 sm:text-lg">
             One honest 0–100 score for your whole financial picture — cash flow, cushion,
             debt, credit, and history — with disclosed weights, a personalized action plan,
             and a what-if simulator that shows exactly which lever moves your number most.
             It&rsquo;s a wellness score, not a credit score.
           </p>
 
-          <ul className="mt-6 grid gap-2.5 sm:grid-cols-3">
+          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 sm:mt-6 sm:grid sm:grid-cols-3 sm:gap-2.5">
             {[
               "Disclosed weights, no mystery math",
               "Action plan + what-if simulator",

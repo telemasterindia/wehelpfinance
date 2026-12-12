@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title:
     "Mortgage Refinance Calculator — Savings, Break-Even & DTI Impact | WeHelpFinance",
   description:
-    "Free mortgage refinance calculator. See your new payment, monthly and lifetime savings, break-even on closing costs, LTV, and your DTI before and after — the numbers lenders actually weigh. No sign-up.",
+    "Free mortgage refinance calculator: new payment, monthly and lifetime savings, break-even on closing costs, LTV, and DTI before and after.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Free Mortgage Refinance Savings Calculator | WeHelpFinance",
@@ -184,13 +184,13 @@ export default function Page() {
             Free Tool · No Sign-Up
           </span>
           <h1 className="mt-4">Mortgage Refinance Savings Calculator</h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+          <p className="mt-3 max-w-2xl text-base text-muted-foreground sm:mt-4 sm:text-lg">
             The honest refinance math: your new payment, the break-even month on closing
             costs, the true lifetime cost — and your DTI before and after, because lenders
             weigh your whole picture, not just the rate.
           </p>
 
-          <ul className="mt-6 grid gap-2.5 sm:grid-cols-3">
+          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 sm:mt-6 sm:grid sm:grid-cols-3 sm:gap-2.5">
             {[
               "Break-even & lifetime cost",
               "DTI and LTV, lender-style",

@@ -9,7 +9,7 @@ const CANONICAL = "https://www.wehelpfinance.com/debt-settlement/washington";
 export const metadata: Metadata = {
   title: "Debt Settlement in Washington, D.C. - Free Consultation | WeHelpFinance",
   description:
-    "Washington, D.C. has one of the shortest statutes of limitations on consumer debt in the country and an unlimited homestead exemption. See how D.C.'s unique legal system applies - free, confidential consultation.",
+    "Debt settlement in Washington, D.C.: how the District's 3-year statute of limitations and homestead rules apply. Free, confidential consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Settlement in Washington, D.C. | WeHelpFinance",

@@ -9,7 +9,7 @@ const CANONICAL = "https://www.wehelpfinance.com/debt-settlement/seattle";
 export const metadata: Metadata = {
   title: "Debt Settlement in Seattle, WA - Free Consultation | WeHelpFinance",
   description:
-    "Seattle's high cost of living drives credit card debt even among employed households. See how Washington's above-average wage garnishment and homestead protections apply - free, confidential consultation.",
+    "Debt settlement in Seattle, WA: how Washington's wage garnishment limits and homestead exemption apply. Free, confidential consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Settlement in Seattle | WeHelpFinance",

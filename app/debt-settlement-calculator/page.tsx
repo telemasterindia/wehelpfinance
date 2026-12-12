@@ -162,13 +162,13 @@ export default function Page() {
             Free Tool · No Sign-Up
           </span>
           <h1 className="mt-4">Debt Settlement Calculator</h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+          <p className="mt-3 max-w-2xl text-base text-muted-foreground sm:mt-4 sm:text-lg">
             See what your debt could realistically settle for — with the full cost breakdown,
             monthly deposit, timeline, and an honest comparison against continuing minimum
             payments. Every assumption is visible and adjustable.
           </p>
 
-          <ul className="mt-6 grid gap-2.5 sm:grid-cols-3">
+          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 sm:mt-6 sm:grid sm:grid-cols-3 sm:gap-2.5">
             {[
               "Realistic AFCC-based ranges",
               "Live results as you type",

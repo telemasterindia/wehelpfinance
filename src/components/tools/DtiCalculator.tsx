@@ -172,6 +172,15 @@ export function DtiCalculator() {
   );
   const result: DtiResult | null = output && output.ok ? output : null;
   const blockingReason = output && !output.ok ? output.reason : null;
+  // Dec 2026 audit: tell the visitor exactly what is still needed instead of
+  // a generic "enter your details" message while the result is hidden.
+  const stillNeeded: string[] = [];
+  if (!(parseMoney(income) + parseMoney(coIncome) > 0)) stillNeeded.push("your gross income");
+  if (mode === "mortgage") {
+    if (!(parseMoney(proposedHousing) > 0)) stillNeeded.push("the proposed housing payment");
+  } else if (housingStatus === "") {
+    stillNeeded.push("your housing status");
+  }
 
   // calculation_completed — debounced, ratios only (privacy standard §15).
   useEffect(() => {
@@ -476,7 +485,7 @@ export function DtiCalculator() {
         <div aria-live="polite" className="sr-only">
           {result
             ? `Your back-end debt-to-income ratio is ${result.backEnd.toFixed(1)} percent — ${result.band.label}.`
-            : "Enter your income and monthly debts to see your DTI."}
+            : blockingReason ?? (stillNeeded.length ? `Still needed: ${stillNeeded.join(" and ")}.` : "Enter your income and monthly debts to see your DTI.")}
         </div>
 
         {!result ? (
@@ -488,9 +497,14 @@ export function DtiCalculator() {
             <p className="mt-3 font-display text-lg text-foreground">
               Your DTI appears here
             </p>
+            {stillNeeded.length > 0 || blockingReason ? (
+              <p className="mt-1.5 text-sm font-medium text-foreground">
+                {blockingReason ?? `Still needed: ${stillNeeded.join(" and ")}.`}
+              </p>
+            ) : null}
             <p className="mt-1.5 text-sm text-muted-foreground">
-              Enter your income and monthly debts — results update live. Nothing
-              is saved or submitted.
+              Results update automatically as you type — no submit button.
+              Nothing is saved or submitted.
             </p>
           </div>
         ) : (

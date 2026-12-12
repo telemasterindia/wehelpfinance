@@ -15,7 +15,7 @@ const CANONICAL = "https://www.wehelpfinance.com/financial-tools/debt-solutions-
 export const metadata: Metadata = {
   title: "Debt Solutions Comparison Calculator — Settlement vs. Consolidation vs. DMP | WeHelpFinance",
   description:
-    "Compare all your debt options side by side: minimum payments, debt settlement, consolidation loans, debt management plans, and bankruptcy basics — with honest numbers for your exact situation. Free, no sign-up.",
+    "Compare minimum payments, settlement, consolidation, debt management plans, and bankruptcy side by side, with numbers for your situation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Compare Every Debt Solution, Side by Side | WeHelpFinance",
@@ -147,13 +147,13 @@ export default function Page() {
             Free Tool · No Sign-Up
           </span>
           <h1 className="mt-4">Debt Solutions Comparison Calculator</h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+          <p className="mt-3 max-w-2xl text-base text-muted-foreground sm:mt-4 sm:text-lg">
             Minimum payments, settlement, a consolidation loan, a debt management plan — and the
             bankruptcy facts nobody explains calmly. One honest table, computed from your numbers,
             with the trade-offs of every path including the recommended one.
           </p>
 
-          <ul className="mt-6 grid gap-2.5 sm:grid-cols-3">
+          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 sm:mt-6 sm:grid sm:grid-cols-3 sm:gap-2.5">
             {[
               "All five paths, one table",
               "Goal-based, never sales-based",

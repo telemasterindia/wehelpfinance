@@ -6,7 +6,7 @@ import { faqJsonLd, breadcrumbJsonLd, articleJsonLd } from "@/lib/schema";
 const SLUG = "debt-settlement-vs-bankruptcy";
 const TITLE = "Debt Settlement vs. Bankruptcy: Which Is Right for You?";
 const EXCERPT =
-  "Both debt settlement and bankruptcy can resolve overwhelming debt — but they work differently, cost differently, and leave different marks on your financial life. Here is an honest, side-by-side comparison to help you decide.";
+  "Debt settlement vs. bankruptcy: an honest side-by-side comparison of cost, credit impact, timeline, and public records to help you decide.";
 const PUBLISHED = "2026-06-24";
 const AUTHOR = AUTHORS.financial_education;
 

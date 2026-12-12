@@ -6,7 +6,7 @@ import { faqJsonLd, breadcrumbJsonLd, articleJsonLd } from "@/lib/schema";
 const SLUG = "collection-agency-rights";
 const TITLE = "Collection Agency Rights: What They Can and Cannot Do to You";
 const EXCERPT =
-  "Collection agencies have real legal authority — but they also have firm legal limits. Understanding both sides of the equation helps you respond to collections intelligently and from a position of knowledge.";
+  "What debt collection agencies can and cannot do under federal law — and how to respond to collectors calmly and from a position of knowledge.";
 const PUBLISHED = "2026-06-24";
 const AUTHOR = AUTHORS.financial_education;
 
