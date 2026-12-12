@@ -36,6 +36,7 @@ import { CITY_GUIDE_SLUGS } from "@/lib/cityGuideData";
 import { STATES } from "@/lib/stateData";
 import { RESEARCH_REPORTS } from "@/lib/researchData";
 import { BLOG_ARTICLES } from "@/lib/blogData";
+import { LETTER_SLUGS } from "@/lib/letters/letters";
 
 export const BASE_URL = "https://www.wehelpfinance.com";
 
@@ -70,6 +71,7 @@ const STATIC_ROUTES: Array<{ path: string; priority: number; changeFrequency: Me
   { path: "/financial-tools/financial-health-score", priority: 0.8, changeFrequency: "monthly" },
   { path: "/financial-tools/mortgage-refinance-calculator", priority: 0.8, changeFrequency: "monthly" },
   { path: "/financial-tools/consumer-rights-wizard", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/financial-tools/letter-generator", priority: 0.8, changeFrequency: "monthly" },
 
   // Comparisons / education
   { path: "/debt-settlement-vs-bankruptcy", priority: 0.6, changeFrequency: "monthly" },
@@ -105,6 +107,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${BASE_URL}${r.path}`,
       changeFrequency: r.changeFrequency,
       priority: r.priority,
+    });
+  }
+
+  // Letter generator pages — one per letter template (Dec 2026).
+  for (const slug of LETTER_SLUGS) {
+    entries.push({
+      url: `${BASE_URL}/financial-tools/letter-generator/${slug}`,
+      changeFrequency: "monthly",
+      priority: 0.7,
     });
   }
 

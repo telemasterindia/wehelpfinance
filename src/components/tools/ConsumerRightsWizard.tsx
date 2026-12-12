@@ -16,6 +16,7 @@ import {
   stepAnswered,
   calculateGuidance,
   DOCUMENT_CATALOG,
+  documentHref,
   type WizardAnswers,
   type GuidanceResult,
 } from "@/lib/wizards/consumerRightsWizard";
@@ -267,8 +268,8 @@ export function ConsumerRightsWizard() {
           <div className="rounded-3xl border border-border bg-card p-5">
             <h4 className="font-display text-lg text-foreground">Documents worth preparing</h4>
             <p className="mt-1 text-sm text-muted-foreground">
-              Letter builders for these are coming to WeHelpFinance — for now, know which
-              ones fit your situation and why.
+              Letters that fit your situation, and why. Where a free builder is available,
+              you can create the letter now.
             </p>
             <ul className="mt-4 space-y-3">
               {result.documents.map((d) => (
@@ -276,7 +277,17 @@ export function ConsumerRightsWizard() {
                   <FileText className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                   <span>
                     <span className="font-semibold text-foreground">{d.name}</span>
-                    <span className="ml-1.5 rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Coming soon</span>
+                    {documentHref(d.name) ? (
+                      <Link
+                        href={documentHref(d.name)!}
+                        onClick={() => trackToolEvent("cta_clicked", { tool: "consumer_rights", source: "wizard_documents", target: documentHref(d.name)! })}
+                        className="ml-1.5 font-semibold text-primary underline"
+                      >
+                        Create this letter
+                      </Link>
+                    ) : (
+                      <span className="ml-1.5 rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Coming soon</span>
+                    )}
                     <span className="mt-0.5 block text-muted-foreground">{d.why}</span>
                   </span>
                 </li>
@@ -322,11 +333,25 @@ export function ConsumerRightsWizard() {
           Document Center
         </h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          Guided letter builders coming to WeHelpFinance — each will pair a plain-English
-          explainer with a ready-to-customize educational template.
+          Free letter builders — each pairs a plain-English explainer with an editable
+          educational template you can print or save as a PDF. More are on the way.
         </p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {DOCUMENT_CATALOG.map((d) => (
+          {DOCUMENT_CATALOG.map((d) =>
+            d.href ? (
+              <Link
+                key={d.name}
+                href={d.href}
+                className="group rounded-3xl border border-border bg-card p-5 transition hover:border-primary hover:shadow-sm"
+              >
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary-soft">
+                  <FileText className="h-4.5 w-4.5 text-primary" aria-hidden="true" />
+                </span>
+                <p className="mt-2.5 font-display text-sm font-semibold text-foreground group-hover:text-primary">{d.name}</p>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{d.blurb}</p>
+                <span className="mt-2.5 inline-flex text-xs font-semibold text-primary">Create this letter →</span>
+              </Link>
+            ) : (
             <div key={d.name} className="rounded-3xl border border-dashed border-border bg-card/60 p-5">
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-muted">
                 <FileText className="h-4.5 w-4.5 text-muted-foreground" aria-hidden="true" />
@@ -337,7 +362,8 @@ export function ConsumerRightsWizard() {
                 Coming soon
               </span>
             </div>
-          ))}
+            ),
+          )}
         </div>
       </section>
     </div>
