@@ -96,7 +96,7 @@ export function CityServicePage({
 
               <ul className="mt-7 space-y-3">
                 {[
-                  `Average ${city.city} debt settled for 40–60% of original balance`,
+                  `Settlements often land around 50% of the balance owed, before fees (FinRegLab, 2022)`,
                   `Programs for $10,000+ in credit card, medical, or personal loan debt`,
                   `${city.stateAbbr} consumer protections: ${stateSOL}-year statute of limitations`,
                   "Free consultation — no obligation to enroll",
@@ -160,7 +160,7 @@ export function CityServicePage({
             <li><strong>Program enrollment:</strong> You enroll qualifying unsecured debts — typically credit cards, personal loans, and medical bills. Secured debts like mortgages and car loans are not included.</li>
             <li><strong>Monthly deposits:</strong> Instead of making minimum payments, you deposit money into a dedicated savings account. This builds the settlement fund.</li>
             <li><strong>Negotiation:</strong> As the account grows, your specialist negotiates with each creditor. When agreement is reached, funds are used to pay the settlement.</li>
-            <li><strong>Resolution:</strong> Each settled account is resolved, typically for 40–60% of the original balance. The remaining balance is forgiven.</li>
+            <li><strong>Resolution:</strong> Each settled account is resolved, often for around half of the balance owed at settlement. The remaining balance is forgiven.</li>
           </ol>
           <p>The full program typically runs 24–48 months depending on the total enrolled debt and how quickly the settlement fund builds.</p>
 

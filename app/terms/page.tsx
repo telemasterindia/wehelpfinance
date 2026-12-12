@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Terms of Service | WeHelpFinance",
-  description: "The terms and conditions for using WeHelpFinance.",
+  description: "The terms for using WeHelpFinance.com, including our educational content, free calculators and tools, and requests to connect with specialists.",
   alternates: { canonical: "/terms" },
   openGraph: {
     title: "Terms of Service | WeHelpFinance",
-    description: "The terms and conditions for using WeHelpFinance.",
+    description: "The terms for using WeHelpFinance.com, including our educational content, free calculators and tools, and requests to connect with specialists.",
     url: "/terms",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Terms of Service | WeHelpFinance",
-    description: "The terms and conditions for using WeHelpFinance.",
+    description: "The terms for using WeHelpFinance.com, including our educational content, free calculators and tools, and requests to connect with specialists.",
     images: [DEFAULT_OG_IMAGE.url],
   },
 };

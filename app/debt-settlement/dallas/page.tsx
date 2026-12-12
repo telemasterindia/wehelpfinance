@@ -20,7 +20,7 @@ const TX_HOME =
 export const metadata: Metadata = {
   title: "Debt Settlement in Dallas, TX — Free Consultation | WeHelpFinance",
   description:
-    "Dallas-Fort Worth is one of the fastest-growing metro areas in the US. Explore debt settlement options for DFW residents — Texas's no wage garnishment protection applies. Free consultation.",
+    "Debt settlement in Dallas-Fort Worth: how Texas's ban on wage garnishment for most consumer debt protects you. Free, no-obligation consultation.",
   alternates: {
     canonical: "https://www.wehelpfinance.com/debt-settlement/dallas",
   },

@@ -11,7 +11,7 @@ const CANONICAL_FL = "https://www.wehelpfinance.com/personal-loans/florida";
 export const metadata: Metadata = {
   title: "Personal Loans in Florida — Options for FL Residents | WeHelpFinance",
   description:
-    "Florida's 18% civil usury cap and strong credit union market make it a good state for personal loan borrowers. Learn how to find the right loan — free consultation.",
+    "Personal loans in Florida: how the state's 18% civil usury cap works and how to compare banks, credit unions, and online lenders. Free consultation.",
   alternates: { canonical: CANONICAL_FL },
   openGraph: {
     title: "Personal Loans in Florida | WeHelpFinance",

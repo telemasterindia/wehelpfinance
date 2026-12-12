@@ -22,7 +22,7 @@ import { ArrowRight, Calculator, CheckCircle2, MapPin } from "lucide-react";
 export const metadata: Metadata = {
   title: "Debt Settlement — Resolve Credit Card Debt for Less | WeHelpFinance",
   description:
-    "Debt settlement lets you resolve credit card debt for 40–60% of what you owe. Use our free calculator to estimate your savings, then get a free specialist consultation.",
+    "How debt settlement works, what it costs, and its credit and tax risks. Estimate your numbers with our free calculator, then talk with a specialist.",
   alternates: { canonical: "https://www.wehelpfinance.com/debt-settlement" },
   openGraph: {
     title:
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 const FAQS: FAQItem[] = [
   {
     q: "What is debt settlement?",
-    a: "Debt settlement is a negotiation process where a specialist works with your creditors to accept a lump-sum payment that is less than your full balance, often 40–60% of what you owe. The remaining balance is forgiven.",
+    a: "Debt settlement is a negotiation process where a specialist works with your creditors to accept a lump-sum payment that is less than your full balance, often around half of the balance owed at settlement. The remaining balance is forgiven.",
   },
   {
     q: "Who qualifies for debt settlement?",
@@ -146,7 +146,7 @@ export default function DebtSettlementPage() {
             <h1 className="mt-4">Resolve Your Debt for Less Than You Owe</h1>
             <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
               Debt settlement lets you negotiate with creditors to accept a
-              lump-sum payment, often 40–60% of your balance. Use the free
+              lump-sum payment, often around half of your balance. Use the free
               calculator below to estimate your savings, then speak with a
               specialist about your actual accounts.
             </p>

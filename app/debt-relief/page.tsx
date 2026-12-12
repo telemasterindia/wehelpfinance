@@ -26,7 +26,7 @@ const CANONICAL = "https://www.wehelpfinance.com/debt-relief";
 export const metadata: Metadata = {
   title: "Debt Relief Help - Compare Your Real Options | WeHelpFinance",
   description:
-    "A complete guide to debt relief options in 2026: debt settlement, debt consolidation, and debt management plans compared. Qualification criteria, real timelines, and a free specialist consultation.",
+    "Compare debt relief options for 2026: settlement, consolidation, and debt management plans. Who qualifies, real timelines, and a free consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Relief Help | WeHelpFinance",

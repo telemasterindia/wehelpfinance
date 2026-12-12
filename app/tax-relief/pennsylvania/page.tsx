@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title:
     "Tax Relief in Pennsylvania — IRS & PA DOR Debt Help for PA Residents | WeHelpFinance",
   description:
-    "Pennsylvania residents face IRS federal debt, PA Department of Revenue state tax, and local earned income tax — one of the most complex local tax systems in the US. Explore tax relief options.",
+    "Pennsylvania taxpayers may owe the IRS, the PA Department of Revenue, and local earned income tax. Explore tax relief options that fit.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Tax Relief in Pennsylvania | WeHelpFinance",

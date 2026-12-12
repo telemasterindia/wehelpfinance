@@ -6,7 +6,7 @@ import { faqJsonLd, breadcrumbJsonLd, articleJsonLd } from "@/lib/schema";
 const SLUG = "is-debt-settlement-a-sin";
 const TITLE = "Is Debt Settlement a Sin? What No One Tells You";
 const EXCERPT =
-  "For many Americans — particularly those with religious values — the idea of paying less than what you owe feels morally wrong. This article addresses that concern honestly.";
+  "Does paying less than you owe feel morally wrong? An honest look at debt settlement for Americans with religious values, and the questions to ask.";
 const PUBLISHED = "2026-06-02";
 const AUTHOR = AUTHORS.financial_education;
 

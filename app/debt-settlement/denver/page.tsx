@@ -9,7 +9,7 @@ const CANONICAL = "https://www.wehelpfinance.com/debt-settlement/denver";
 export const metadata: Metadata = {
   title: "Debt Settlement in Denver, CO - Free Consultation | WeHelpFinance",
   description:
-    "Denver's rapid growth has driven housing costs and credit card debt higher. See how Colorado's expanded homestead exemption and wage garnishment cap apply - free, no-obligation consultation.",
+    "Debt settlement in Denver, CO: how Colorado's homestead exemption and wage garnishment cap apply to your debts. Free, no-obligation consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Settlement in Denver | WeHelpFinance",

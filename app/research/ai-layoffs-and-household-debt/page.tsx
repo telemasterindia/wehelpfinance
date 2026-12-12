@@ -12,11 +12,11 @@ const CANONICAL = `https://www.wehelpfinance.com/research/${META.slug}`;
 
 export const metadata: Metadata = {
   title: `${META.title} | WeHelpFinance Research`,
-  description: META.excerpt,
+  description: META.metaDescription ?? META.excerpt,
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: META.title,
-    description: META.excerpt,
+    description: META.metaDescription ?? META.excerpt,
     url: CANONICAL,
     type: "article",
     images: [DEFAULT_OG_IMAGE],
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: META.title,
-    description: META.excerpt,
+    description: META.metaDescription ?? META.excerpt,
     images: [DEFAULT_TWITTER_IMAGE],
   },
 };
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "How many tech jobs have been lost due to AI in 2024–2025?",
-    a: "Technology sector layoffs attributed to AI adoption, productivity restructuring, and post-pandemic workforce normalization eliminated an estimated 280,000+ positions in 2024–2025, based on layoff tracking databases and company disclosures. The actual figure affected by AI specifically is difficult to isolate, as companies often cite multiple factors in layoff announcements, but AI-driven automation and efficiency gains were explicitly cited in a significant portion of major tech layoff announcements.",
+    a: "Technology sector layoffs attributed to AI adoption, productivity restructuring, and post-pandemic workforce normalization eliminated more than 270,000 positions in 2024–2025, according to Layoffs.fyi (152,922 in 2024 and more than 120,000 in 2025). The actual figure affected by AI specifically is difficult to isolate, as companies often cite multiple factors in layoff announcements, but AI-driven automation and efficiency gains were explicitly cited in a significant portion of major tech layoff announcements.",
   },
   {
     q: "How does a tech layoff affect household debt?",
@@ -162,7 +162,7 @@ export default function Page() {
           <>
             <p className="not-prose mb-6 rounded-xl border border-border bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
               <strong className="text-foreground">Updated September 28, 2026.</strong>{" "}
-              The 280,000+ figure below describes the closed 2024–2025 period specifically
+              The 270,000+ figure below describes the closed 2024–2025 period specifically
               and is left unchanged, since that reporting period remains valid. Layoffs
               continued into 2026; independent trackers report meaningfully different 2026
               totals depending on methodology (see note below), so this update does not
@@ -178,8 +178,8 @@ export default function Page() {
             </h2>
             <p>
               Layoff tracking databases and company public disclosures document
-              approximately 280,000+ technology sector position eliminations in
-              2024–2025. This figure encompasses direct layoffs from major
+              more than 270,000 technology sector job cuts in 2024–2025
+              (Layoffs.fyi: 152,922 in 2024 and more than 120,000 in 2025). This figure encompasses direct layoffs from major
               technology companies as well as the ripple effects in smaller
               tech-adjacent companies that depend on large platform companies
               for revenue.

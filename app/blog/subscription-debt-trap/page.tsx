@@ -7,7 +7,7 @@ const SLUG = "subscription-debt-trap";
 const TITLE =
   "The Subscription Debt Trap: How Digital Expenses Are Maxing Out America";
 const EXCERPT =
-  "The average American pays for over a dozen subscription services. Combined with rising costs elsewhere, this hidden drain on income is pushing more households into credit card debt.";
+  "Small subscriptions add up fast. How recurring charges quietly drain income, push households into credit card debt, and how to cut them back.";
 const PUBLISHED = "2026-05-19";
 const AUTHOR = AUTHORS.research;
 

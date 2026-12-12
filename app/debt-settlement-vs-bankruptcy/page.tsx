@@ -274,7 +274,7 @@ function Content() {
         each successful settlement. On $30,000 in settled debt, fees might run
         $4,500–$7,500. The total cost also includes any taxes on forgiven debt
         (see tax section below) and the amount you actually pay in settlements —
-        typically 40–60% of the original balance.
+        often around half of the balance owed at settlement, before fees.
       </p>
       <p>
         The total out-of-pocket cost of debt settlement on $30,000 might be:

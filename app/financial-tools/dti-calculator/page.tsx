@@ -15,7 +15,7 @@ const CANONICAL = "https://www.wehelpfinance.com/financial-tools/dti-calculator"
 export const metadata: Metadata = {
   title: "Debt-to-Income (DTI) Calculator — Mortgage & Loan Check | WeHelpFinance",
   description:
-    "Free DTI calculator. Get your front-end and back-end debt-to-income ratio, see how lenders judge it (FHA, VA, conventional), and exactly how much debt to pay off to qualify. No sign-up.",
+    "Free DTI calculator: get your front-end and back-end debt-to-income ratio and see how lenders judge it for FHA, VA, and conventional loans.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Free Debt-to-Income (DTI) Calculator | WeHelpFinance",

@@ -15,7 +15,7 @@ const CANONICAL = "https://www.wehelpfinance.com/financial-tools";
 export const metadata: Metadata = {
   title: "Free Financial Tools & Calculators | WeHelpFinance",
   description:
-    "Free, no-sign-up financial calculators from WeHelpFinance: debt payoff planner with Snowball vs. Avalanche comparison, debt settlement savings estimator, and more tools on the way.",
+    "Free financial calculators and tools with no sign-up: debt payoff, debt settlement, DTI, personal loans, budget planner, and a debt letter generator.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Free Financial Tools & Calculators | WeHelpFinance",

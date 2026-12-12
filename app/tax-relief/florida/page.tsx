@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title:
     "Tax Relief in Florida — IRS Debt Help for FL Residents | WeHelpFinance",
   description:
-    "Florida has no state income tax, but IRS federal tax debt is common among self-employed workers in construction, real estate, and tourism. Explore tax relief options for Florida residents.",
+    "Florida has no state income tax, but IRS debt is common among the self-employed. Explore federal tax relief options for Florida residents.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Tax Relief in Florida | WeHelpFinance",

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title:
     "Debt Relief in California — Free Consultation for CA Residents | WeHelpFinance",
   description:
-    "California's expanded homestead exemption and Rosenthal Act protections are among the strongest in the US. Explore debt relief options for California residents — free, no-obligation consultation.",
+    "Debt relief options for California residents, plus how the Rosenthal Act and the state homestead exemption protect you. Free, no-obligation consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Relief in California | WeHelpFinance",
@@ -100,7 +100,7 @@ export default function Page() {
             <span className="italic text-primary">California</span>
           </>
         }
-        lede="California has the highest cost of living of any large US state — and an average credit card debt above $7,200 to show for it. The tech sector's mass layoffs of 2022–2025 pushed thousands of formerly high-income Californians into genuine financial hardship. California also has stronger consumer protections than most people realize."
+        lede="California has the highest cost of living of any large US state — and an average credit card balance of about $7,100 (Experian, March 2026) to show for it. The tech sector's mass layoffs of 2022–2025 pushed thousands of formerly high-income Californians into genuine financial hardship. California also has stronger consumer protections than most people realize."
         bullets={[
           "Homestead exemption of $300,000–$600,000 depending on county — expanded in 2021",
           "Rosenthal Act extends debt collection protections beyond the federal FDCPA",
@@ -178,8 +178,8 @@ export default function Page() {
             <p>
               <strong>Debt consolidation</strong> via personal loan is
               appropriate for Californians with fair to good credit. California
-              has a 36% APR cap on loans of $2,500–$10,000 — a meaningful
-              consumer protection. Golden 1 Credit Union, SchoolsFirst Federal
+              caps rates on $2,500–$9,999 loans from licensed finance lenders at
+              36% plus the federal funds rate — a meaningful consumer protection. Golden 1 Credit Union, SchoolsFirst Federal
               Credit Union, and Star One Credit Union are among California's
               largest credit unions with competitive personal loan rates.
             </p>

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: `Debt Settlement in Los Angeles | WeHelpFinance`,
-    description: `Explore debt settlement for LA residents. Settle credit card debt for 40–60% of the balance. Free consultation.`,
+    description: `Explore debt settlement for LA residents. See how debt settlement works and what it really costs. Free consultation.`,
     url: CANONICAL,
     type: "website",
     images: [DEFAULT_OG_IMAGE],

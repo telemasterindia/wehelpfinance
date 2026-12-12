@@ -9,7 +9,7 @@ const CITY = CITY_GUIDES.tampa;
 export const metadata: Metadata = {
   title: "Understanding Debt Settlement in Tampa, FL | WeHelpFinance",
   description:
-    "Rising insurance costs and living expenses in Tampa Bay? Learn how debt settlement actually works, Florida's legal protections, the real risks, and alternatives worth considering first.",
+    "Debt settlement in Tampa Bay: how it actually works, Florida's legal protections, the real risks, and alternatives worth considering first.",
   alternates: { canonical: "https://www.wehelpfinance.com/debt-settlement/tampa" },
   openGraph: {
     title: "Debt Settlement in Tampa, FL | WeHelpFinance",

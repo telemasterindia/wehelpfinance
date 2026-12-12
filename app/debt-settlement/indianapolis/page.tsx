@@ -9,7 +9,7 @@ const CANONICAL = "https://www.wehelpfinance.com/debt-settlement/indianapolis";
 export const metadata: Metadata = {
   title: "Debt Settlement in Indianapolis, IN - Free Consultation | WeHelpFinance",
   description:
-    "Indiana offers weaker structural debtor protections than many states. See what that means for Indianapolis residents considering debt settlement - free, no-obligation consultation.",
+    "Debt settlement in Indianapolis: what Indiana's debtor protections mean for you, plus the risks and alternatives. Free, no-obligation consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Settlement in Indianapolis | WeHelpFinance",

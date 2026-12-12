@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title:
     "Research Center — Consumer Debt & Financial Hardship Reports | WeHelpFinance",
   description:
-    "Original research on consumer debt trends, credit card APRs, household debt, inflation impact, and financial hardship. Data-driven reports for consumers and media.",
+    "Original research on U.S. consumer debt: credit card balances and APRs, household debt, inflation, and financial hardship, built on public data.",
   alternates: { canonical: "https://www.wehelpfinance.com/research" },
   openGraph: {
     title: "Research Center | WeHelpFinance",

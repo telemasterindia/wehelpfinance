@@ -10,7 +10,7 @@ const CANONICAL = "https://www.wehelpfinance.com/debt-settlement/columbus";
 export const metadata: Metadata = {
   title: "Debt Settlement in Columbus, OH — Free Consultation | WeHelpFinance",
   description:
-    "Columbus is Ohio's most stable debt settlement market with consistent year-round volume. Ohio has a 6-year statute of limitations on credit card debt. Free consultation.",
+    "Debt settlement in Columbus, OH: how Ohio's 6-year statute of limitations and wage garnishment rules apply to you. Free, no-obligation consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Settlement in Columbus | WeHelpFinance",

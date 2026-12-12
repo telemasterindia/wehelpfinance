@@ -7,7 +7,7 @@ const SLUG = "debt-validation";
 const TITLE =
   "Debt Validation: Your Legal Right to Verify Any Debt Before You Pay";
 const EXCERPT =
-  "Before you pay a debt collector, you have the legal right to demand proof the debt is real, accurate, and legally collectible. Here's exactly how debt validation works and how to use it.";
+  "Before you pay a debt collector, you can ask them to verify the debt. How debt validation works under federal law and how to use it.";
 const PUBLISHED = "2026-06-24";
 const AUTHOR = AUTHORS.financial_education;
 

@@ -7,7 +7,7 @@ import { CITIES } from "@/lib/cityData";
 export const metadata: Metadata = {
   title: "Debt Settlement in Phoenix, AZ — Free Consultation | WeHelpFinance",
   description:
-    "Phoenix carries some of the highest credit card debt levels in the Southwest. Arizona does not observe daylight saving time. Explore debt settlement options — free consultation.",
+    "Debt settlement in Phoenix, AZ: how Arizona's wage garnishment limits and homestead exemption apply to your debts. Free, no-obligation consultation.",
   alternates: {
     canonical: "https://www.wehelpfinance.com/debt-settlement/phoenix",
   },

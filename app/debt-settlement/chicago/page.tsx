@@ -10,7 +10,7 @@ const CANONICAL = "https://www.wehelpfinance.com/debt-settlement/chicago";
 export const metadata: Metadata = {
   title: "Debt Settlement in Chicago, IL — Free Consultation | WeHelpFinance",
   description:
-    "Chicago residents face some of the highest combined tax burdens in the country. Explore debt settlement options for Chicago and Cook County residents — free, no-obligation consultation.",
+    "Debt settlement in Chicago and Cook County: how Illinois wage garnishment limits and statute of limitations apply. Free, no-obligation consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Settlement in Chicago | WeHelpFinance",
@@ -51,7 +51,7 @@ const FAQS = [
   },
   {
     q: "Can I include medical debt in a Chicago debt settlement program?",
-    a: "Yes. Medical debt is unsecured and is eligible for inclusion in debt settlement programs. Chicago's large healthcare sector means medical debt is a significant component of many residents' total unsecured debt load. Medical accounts often settle at favorable percentages — sometimes 30–50 cents on the dollar — because hospitals and medical providers are often more motivated to resolve accounts than credit card issuers.",
+    a: "Yes. Medical debt is unsecured and is eligible for inclusion in debt settlement programs. Chicago's large healthcare sector means medical debt is a significant component of many residents' total unsecured debt load. Medical bills are often negotiable, and many hospitals must offer financial assistance (charity care) to eligible patients, so ask the provider about a reduction or assistance before treating a medical account like credit card debt.",
   },
 ];
 

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title:
     "Personal Loan Calculator — Payment, APR Range & Eligibility Estimate | WeHelpFinance",
   description:
-    "Free personal loan calculator. Estimate your monthly payment, realistic APR range by credit score, DTI before and after the loan, and whether a loan beats settlement or refinancing. No sign-up.",
+    "Free personal loan calculator: estimate your monthly payment, APR range by credit score, and DTI, and see if a loan beats settlement. No sign-up.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title:

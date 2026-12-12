@@ -128,12 +128,12 @@ export const STATES: Record<string, StateData> = {
       keyChallenge: "California's extraordinarily high housing costs make even six-figure earners financially vulnerable. After housing, taxes, and basic expenses, many California middle-income households have little margin for unexpected expenses — making credit cards the gap-filler that leads to debt accumulation.",
     },
     personalLoans: {
-      usuryCap: "California in 2020 capped interest rates on consumer loans of $2,500–$10,000 at 36% APR — a meaningful protection. For loans above $10,000, rates are generally market-determined. California's consumer protection laws require clear APR disclosure on all consumer loan products.",
+      usuryCap: "Since 2020, California has capped rates on consumer loans of at least $2,500 and under $10,000 from lenders licensed under the California Financing Law at 36% a year plus the federal funds rate — a meaningful protection. Banks and credit unions are regulated separately, and the cap does not apply to loans of $10,000 or more. Federal law requires every lender to disclose the APR.",
       paydayNote: "California limits payday loans to $300 maximum with a 15% fee cap, creating effective APRs around 460% for two-week loans. Despite these caps, payday lending remains expensive. California prohibits rollovers. Traditional personal loans from mainstream lenders are strongly preferable.",
       avgHouseholdIncome: "$84,000",
-      lendingContext: "California has the most competitive personal lending market of any state. Major banks, credit unions (Golden 1, SchoolsFirst, Star One), and a large ecosystem of fintech lenders all compete aggressively. The 36% rate cap on $2,500–$10,000 loans is a meaningful consumer protection, though some lenders structure loans above $10,000 to avoid it.",
+      lendingContext: "California has the most competitive personal lending market of any state. Major banks, credit unions (Golden 1, SchoolsFirst, Star One), and a large ecosystem of fintech lenders all compete aggressively. The state rate cap on $2,500–$9,999 loans from licensed finance lenders is a meaningful consumer protection, though some lenders structure loans at $10,000 or more to avoid it.",
       localEconomy: "California's economy is the largest of any US state and the fifth largest in the world. Technology, entertainment, agriculture, and trade drive the economy. Income inequality is extreme — the state has both the highest concentration of billionaires and a poverty rate above the national average.",
-      keyConsideration: "California's 36% rate cap on loans $2,500–$10,000 protects many borrowers, but loans above $10,000 carry no rate cap. For California residents consolidating larger amounts, comparing credit union rates (often competitive even for larger loans) against online lenders is important.",
+      keyConsideration: "California's rate cap on $2,500–$9,999 loans from licensed finance lenders protects many borrowers, but loans of $10,000 or more are not covered by it. For California residents consolidating larger amounts, comparing credit union rates (often competitive even for larger loans) against online lenders is important.",
     },
     taxRelief: {
       hasStateTax: true,
@@ -152,7 +152,7 @@ export const STATES: Record<string, StateData> = {
     name: "New York", abbreviation: "NY", slug: "new-york", largestCity: "New York City",
     debtRelief: {
       avgCreditCardDebt: "$8,100",
-      delinquencyContext: "New York City residents carry an average credit card balance approaching $9,000 — significantly above the national average. New York City's extraordinary cost of living — where average rent for a one-bedroom apartment in Manhattan exceeds $4,000/month — makes credit card dependency almost structural for middle-income earners, even those with above-average salaries.",
+      delinquencyContext: "New Yorkers carry an average credit card balance of about $6,900, above the $6,659 national average (Experian, March 2026). New York City's extraordinary cost of living — where average rent for a one-bedroom apartment in Manhattan exceeds $4,000/month — makes credit card dependency almost structural for middle-income earners, even those with above-average salaries.",
       statuteOfLimitationsCC: 3,
       wageGarnishmentAllowed: true,
       wageGarnishmentNote: "New York limits wage garnishment to 10% of gross wages or 25% of disposable earnings above 30 times the federal minimum wage, whichever is less. This is more protective than the federal standard. New York also requires courts to consider the debtor's financial situation before issuing garnishment orders.",

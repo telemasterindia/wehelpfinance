@@ -309,7 +309,7 @@ function Content() {
       <p>
         <strong>Debt settlement cost:</strong> Settlement company fees
         (typically 15–25% of enrolled debt). Plus the settlements themselves
-        (typically 40–60% of original balance). Plus potential tax on forgiven
+        (often around half of the balance owed at settlement, before fees). Plus potential tax on forgiven
         debt. On $30,000, total out-of-pocket might be $15,000–$20,000 — less
         than paying the full balance, but more than the face value of the fees
         alone.
@@ -375,7 +375,7 @@ function Content() {
             {[
               [
                 "Reduces total amount owed?",
-                "Yes — typically 40–60%",
+                "Yes — often about half, before fees",
                 "No — pays full balance",
               ],
               [

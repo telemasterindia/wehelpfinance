@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title:
     "Debt Settlement in Philadelphia, PA — Free Consultation | WeHelpFinance",
   description:
-    "Pennsylvania prohibits wage garnishment for consumer debt. Philadelphia has one of the highest rates of debt in collections of any major US city. Free, no-obligation consultation.",
+    "Debt settlement in Philadelphia: Pennsylvania bars wage garnishment for most consumer debt. Learn your options. Free, no-obligation consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Settlement in Philadelphia | WeHelpFinance",

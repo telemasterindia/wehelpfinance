@@ -8,7 +8,7 @@ import { ComparisonTable, KeyTakeaway } from "@/components/ContentAuthorityBlock
 const SLUG = "is-the-american-middle-class-getting-crushed-by-debt";
 const TITLE = "Is the American Middle Class Getting Crushed by Debt?";
 const EXCERPT =
-  "Total household debt is near record levels, and so is income. Which one matters more depends on a distinction most headlines skip: the difference between how much is owed and how hard it is to pay.";
+  "Household debt and income are both near records. Why how hard debt is to pay matters more than how much is owed, explained with Fed data.";
 const PUBLISHED = "2026-09-28";
 const UPDATED = "2026-12-12";
 const AUTHOR = AUTHORS.research;

@@ -42,7 +42,7 @@ const FAQS = [
   },
   {
     q: "What's the difference between debt settlement and a debt management plan?",
-    a: "A DMP repays 100% of what you owe, but at reduced interest (creditors typically cut rates to around 8% inside nonprofit plans) over 3–5 years — gentle on credit, no tax consequences. Settlement pays less than the full balance — often 40–60% — but requires delinquency, damages credit meaningfully, and forgiven amounts of $600+ can be taxable. One restructures; the other reduces.",
+    a: "A DMP repays 100% of what you owe, but at reduced interest (creditors typically cut rates to around 8% inside nonprofit plans) over 3–5 years — gentle on credit, no tax consequences. Settlement pays less than the full balance — often around half of the balance owed — but requires delinquency, damages credit meaningfully, and forgiven amounts of $600+ can be taxable. One restructures; the other reduces.",
   },
   {
     q: "Will a consolidation loan lower my total cost?",
@@ -199,7 +199,7 @@ export default function Page() {
             <strong>A debt management plan</strong> keeps the full balance but cuts interest to
             roughly 8% inside a nonprofit plan over 3–5 years — the gentlest structured option on
             credit, with the least flexibility. <strong>Debt settlement</strong> is the only path
-            that reduces principal — typically to 40–60% of balances — at the price of real credit
+            that reduces principal — often to around half of the balance owed — at the price of real credit
             damage, possible taxes on forgiven amounts, and creditors who may still pursue
             collection mid-program.
           </p>

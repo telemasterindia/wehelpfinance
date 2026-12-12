@@ -267,7 +267,7 @@ function Content() {
         upon, funds are used to pay it. The remaining balance is forgiven.
       </p>
       <p>
-        The typical outcome: accounts settle for 40–60% of the original balance.
+        Industry research puts the typical settlement at about 50% of the balance owed at settlement; after fees, savings are closer to 30% (FinRegLab, 2022).
         On $25,000 in debt, you might pay $12,000–$15,000 in settlements plus
         15–25% in program fees — total out-of-pocket of approximately
         $15,000–$20,000 versus the full $25,000.
@@ -470,7 +470,7 @@ function Content() {
               [
                 "Reduces total owed?",
                 "No — full balance repaid",
-                "Yes — typically 40–60% of balance",
+                "Yes — often about half, before fees",
               ],
               [
                 "Credit score required",

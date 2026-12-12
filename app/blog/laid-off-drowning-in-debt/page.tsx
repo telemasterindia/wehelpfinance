@@ -6,7 +6,7 @@ import { faqJsonLd, breadcrumbJsonLd, articleJsonLd } from "@/lib/schema";
 const SLUG = "laid-off-drowning-in-debt";
 const TITLE = "Laid Off and Drowning in Debt: Your Options in 2026";
 const EXCERPT =
-  "Losing your income while carrying credit card debt is one of the most stressful financial situations Americans face right now. Here's a clear-headed guide to your options.";
+  "Laid off with credit card debt? A clear-headed guide to protecting essentials, talking to creditors, and the relief options open to you.";
 const PUBLISHED = "2026-06-18";
 const AUTHOR = AUTHORS.research;
 

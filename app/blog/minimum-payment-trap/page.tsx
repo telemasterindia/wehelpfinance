@@ -6,7 +6,7 @@ import { faqJsonLd, breadcrumbJsonLd, articleJsonLd } from "@/lib/schema";
 const SLUG = "minimum-payment-trap";
 const TITLE = "The Minimum Payment Trap: Why Your Balance Never Goes Down";
 const EXCERPT =
-  "If you've been making minimum payments for years and your balance barely moves, you're not doing it wrong — the math is just designed to keep you paying interest indefinitely.";
+  "Making minimum payments for years and the balance barely moves? You're not doing it wrong. Here's the math behind it and how to break out.";
 const PUBLISHED = "2026-05-04";
 const AUTHOR = AUTHORS.financial_education;
 

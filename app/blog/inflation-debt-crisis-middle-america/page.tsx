@@ -6,7 +6,7 @@ import { faqJsonLd, breadcrumbJsonLd, articleJsonLd } from "@/lib/schema";
 const SLUG = "inflation-debt-crisis-middle-america";
 const TITLE = "How Inflation Created a Debt Crisis for Middle America";
 const EXCERPT =
-  "Groceries, rent, insurance, and utilities have all risen faster than wages. For millions of middle-income Americans, credit cards became the gap-filler — and the debt accumulated fast.";
+  "Groceries, rent, and insurance rose faster than wages. How credit cards became the gap-filler for middle-income Americans, and what to do now.";
 const PUBLISHED = "2026-06-10";
 const AUTHOR = AUTHORS.research;
 

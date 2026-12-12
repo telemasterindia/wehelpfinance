@@ -9,7 +9,7 @@ const SLUG = "minimum-credit-card-payment-debt";
 const TITLE =
   "Why Making the Minimum Credit-Card Payment Can Keep You in Debt for Years";
 const EXCERPT =
-  "You can pay on time, every month, for years — and still owe almost as much as when you started. Here's what a minimum payment is actually built to do, and what to look at on your own statement.";
+  "Paying on time every month but the balance barely moves? What a minimum payment is built to do, and what to check on your own statement.";
 const PUBLISHED = "2026-09-28";
 const AUTHOR = AUTHORS.financial_education;
 

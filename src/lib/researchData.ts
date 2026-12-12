@@ -16,6 +16,8 @@ export type ResearchReport = {
   slug: string;
   title: string;
   excerpt: string;
+  /** Search-snippet description (≤160 chars). Falls back to excerpt. */
+  metaDescription?: string;
   category: ResearchCategory;
   publishedDate: string;
   updatedDate?: string;
@@ -29,6 +31,7 @@ export type ResearchReport = {
 export const RESEARCH_REPORTS: ResearchReport[] = [
   {
     slug: "credit-card-debt-statistics-2026",
+    metaDescription: "U.S. credit card debt statistics for 2026: national balances, delinquency rates, and who carries the most debt, from New York Fed and Fed data.",
     title: "Credit Card Debt Statistics 2026: A Comprehensive Analysis of American Consumer Debt",
     excerpt: "American credit card debt hit record levels in 2025–2026. This report analyzes national balances, delinquency rates, age and income group disparities, and what the data means for the 130+ million Americans carrying a credit card balance.",
     category: "credit-cards",
@@ -47,6 +50,7 @@ export const RESEARCH_REPORTS: ResearchReport[] = [
   },
   {
     slug: "consumer-debt-trends-2026",
+    metaDescription: "U.S. household debt hit $19.1 trillion in Q3 2026. What's driving it: mortgages, credit cards, auto and student loans, and delinquency trends.",
     title: "Consumer Debt Trends 2026: Household Debt, Personal Loans, and the Debt Settlement Surge",
     excerpt: "Total household debt in the US reached $19.1 trillion in the third quarter of 2026. This report examines the composition of American household debt, the growth of personal lending, rising demand for debt settlement, and the economic pressures shaping consumer borrowing behavior.",
     category: "consumer-debt",
@@ -65,15 +69,16 @@ export const RESEARCH_REPORTS: ResearchReport[] = [
   },
   {
     slug: "ai-layoffs-and-household-debt",
+    metaDescription: "How tech and AI-related layoffs affect household finances: housing costs, credit card debt, and savings for displaced workers, with public data.",
     title: "AI Layoffs and Household Debt: How Technology Sector Job Losses Are Driving a Consumer Debt Crisis",
-    excerpt: "Technology sector layoffs accelerated by AI adoption eliminated over 280,000 positions in 2024–2025. This report examines the financial aftermath — how displaced tech workers are managing housing costs, credit card debt, and diminished savings in a changed labor market.",
+    excerpt: "Tech companies cut more than 270,000 jobs in 2024–2025, according to Layoffs.fyi, with AI increasingly cited as a factor. This report examines the financial aftermath — how displaced tech workers are managing housing costs, credit card debt, and diminished savings in a changed labor market.",
     category: "employment",
     publishedDate: "2026-06-24",
     updatedDate: "2026-09-28",
     wordCount: 3300,
     featured: true,
     keyFindings: [
-      "Technology sector eliminated approximately 280,000+ positions in 2024–2025",
+      "Tech companies cut more than 270,000 jobs in 2024–2025 (Layoffs.fyi: 152,922 in 2024; 120,000+ in 2025)",
       "Displaced tech workers commonly carry above-average consumer debt, but we could not verify a specific average dollar figure for this group and do not state one",
       "Job loss commonly increases reliance on credit cards and draws down savings, a general pattern — precise percentages specific to laid-off tech workers could not be verified and are not stated",
       "Job search duration for tech workers lengthened materially from 2022 to 2025, per recruiter and hiring-platform reporting; a precise median in months could not be verified and is not stated",
@@ -83,6 +88,7 @@ export const RESEARCH_REPORTS: ResearchReport[] = [
   },
   {
     slug: "inflation-and-household-debt",
+    metaDescription: "How inflation since 2021 squeezed household budgets, drove credit card borrowing, and eroded savings for middle-income families, with public data.",
     title: "Inflation and Household Debt: How Rising Prices Created a Consumer Debt Crisis for Middle America",
     excerpt: "Cumulative inflation from 2021 through 2025 increased essential household costs by an estimated 22–28% for middle-income families. This report analyzes how sustained inflation drove credit card dependency, eroded savings, and created a structural debt burden for millions of American households.",
     category: "inflation",
@@ -101,6 +107,7 @@ export const RESEARCH_REPORTS: ResearchReport[] = [
   },
   {
     slug: "credit-card-interest-rate-report",
+    metaDescription: "Credit card APRs hit a record 23.4% in Q3 2024 and were about 22.4% in Q3 2026. Trends, the real cost of a balance, and your options.",
     title: "Credit Card Interest Rate Report 2026: APR Trends, Real Costs, and What Consumers Can Do",
     excerpt: "Average credit card APRs on accounts assessed interest peaked at approximately 23.4% in Q3 2024 — the highest on record — and were still about 22.4% in Q3 2026. This report analyzes APR trends, the real dollar cost of carrying a balance at current rates, historical comparisons, and the options available to consumers trapped in high-interest credit card debt.",
     category: "interest-rates",

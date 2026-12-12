@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title:
     "Tax Relief in California — IRS & FTB Debt Help for CA Residents | WeHelpFinance",
   description:
-    "California taxpayers face both IRS federal debt and California FTB state tax obligations — each requiring separate resolution. Explore tax relief options for California residents.",
+    "California taxpayers can owe both the IRS and the FTB, and each is resolved separately. Explore tax relief options for California residents.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Tax Relief in California | WeHelpFinance",

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title:
     "Personal Loans in Texas — Find the Right Loan for TX Residents | WeHelpFinance",
   description:
-    "Texas has a large and competitive personal loan market — but also some of the most predatory payday lenders in the country. Learn how to access the right loan for your situation. Free consultation.",
+    "Personal loans in Texas: how to compare lenders, avoid high-cost payday and title loans, and find the right fit. Free, no-obligation consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Personal Loans in Texas | WeHelpFinance",
