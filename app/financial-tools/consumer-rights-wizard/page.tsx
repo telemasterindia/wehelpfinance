@@ -16,7 +16,7 @@ const CANONICAL = "https://www.wehelpfinance.com/financial-tools/consumer-rights
 export const metadata: Metadata = {
   title: "Consumer Rights & Debt Options Wizard — Know Your Rights, See Your Options | WeHelpFinance",
   description:
-    "Free interactive wizard: answer a few questions about your debt and get plain-English education on your consumer rights, the debt collection process, debt validation, and every option worth exploring — settlement, consolidation, payoff plans, and more. Not legal advice. No sign-up.",
+    "Answer a few questions about your debt and get plain-English guidance on your rights, debt validation, and options like settlement or consolidation. Free.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Consumer Rights & Debt Options Wizard | WeHelpFinance",
@@ -219,7 +219,7 @@ export default function Page() {
             prices each one. Educational guidance only — never legal advice.
           </p>
 
-          <ul className="mt-6 grid gap-2.5 sm:grid-cols-3">
+          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 sm:mt-6 sm:grid sm:grid-cols-3 sm:gap-2.5">
             {["Know your rights, plainly", "Every option, honestly ranked", "Nothing saved or submitted"].map((b) => (
               <li key={b} className="flex items-center gap-2 text-sm text-foreground/90">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />

@@ -9,7 +9,7 @@ const CANONICAL = "https://www.wehelpfinance.com/debt-settlement/austin";
 export const metadata: Metadata = {
   title: "Debt Settlement in Austin, TX - Free Consultation | WeHelpFinance",
   description:
-    "Austin's rapid cost-of-living growth is driving credit card debt even for employed households. See how Texas's no-wage-garnishment and unlimited homestead protections apply - free, confidential consultation.",
+    "Debt settlement in Austin, TX: how Texas's limits on wage garnishment and its homestead protections apply. Free, confidential consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Settlement in Austin | WeHelpFinance",

@@ -6,7 +6,7 @@ import { faqJsonLd, breadcrumbJsonLd, articleJsonLd } from "@/lib/schema";
 const SLUG = "debt-settlement-vs-debt-consolidation";
 const TITLE = "Debt Settlement vs. Debt Consolidation: How to Choose";
 const EXCERPT =
-  "Debt settlement and debt consolidation are often confused — but they are fundamentally different strategies with different costs, credit impacts, and outcomes. Here is how to know which one fits your situation.";
+  "Debt settlement vs. debt consolidation: how they differ in cost, credit impact, and outcome — and how to tell which one fits your situation.";
 const PUBLISHED = "2026-06-24";
 const AUTHOR = AUTHORS.financial_education;
 

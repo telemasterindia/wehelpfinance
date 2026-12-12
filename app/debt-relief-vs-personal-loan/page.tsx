@@ -6,7 +6,7 @@ import { faqJsonLd, breadcrumbJsonLd, articleJsonLd } from "@/lib/schema";
 const SLUG = "debt-relief-vs-personal-loan";
 const TITLE = "Debt Relief vs. Personal Loan: Which Solves Your Debt Problem?";
 const EXCERPT =
-  "A personal loan can be a powerful tool for paying off credit card debt — but it is not always the right tool. Here is how to tell when a personal loan makes sense and when a debt relief program is the better choice.";
+  "When does a personal loan beat a debt relief program for credit card debt? Compare cost, credit impact, and qualification side by side.";
 const PUBLISHED = "2026-06-24";
 const AUTHOR = AUTHORS.financial_education;
 

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title:
     "Debt Relief in New York — Free Consultation for NY Residents | WeHelpFinance",
   description:
-    "New York City residents carry some of the highest average credit card balances in the US. New York's 3-year statute of limitations is shorter than most states. Explore debt relief options for NY residents.",
+    "Debt relief in New York: how the state's 3-year statute of limitations and wage garnishment limits affect your options. Free consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Relief in New York | WeHelpFinance",

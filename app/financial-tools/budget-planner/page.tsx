@@ -16,7 +16,7 @@ const CANONICAL = "https://www.wehelpfinance.com/financial-tools/budget-planner"
 export const metadata: Metadata = {
   title: "Budget Planner — Free Household Budget Calculator with 50/30/20 & DTI | WeHelpFinance",
   description:
-    "Free interactive budget planner. Map every dollar, see your Budget Health Score, compare against the 50/30/20 guideline, check your DTI, and simulate improvements instantly — with a monthly action plan. No sign-up.",
+    "Free budget planner: map every dollar, get a Budget Health Score, compare to 50/30/20, check your DTI, and test changes instantly.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Free Household Budget Planner | WeHelpFinance",
@@ -159,14 +159,14 @@ export default function Page() {
             Free Tool · No Sign-Up
           </span>
           <h1 className="mt-4">Household Budget Planner</h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+          <p className="mt-3 max-w-2xl text-base text-muted-foreground sm:mt-4 sm:text-lg">
             Not a spreadsheet — a coach. Map every dollar, get a Budget Health Score with
             disclosed factors, see yourself against the 50/30/20 guideline without judgment,
             and simulate any improvement instantly — including how much sooner you could be
             debt-free.
           </p>
 
-          <ul className="mt-6 grid gap-2.5 sm:grid-cols-3">
+          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 sm:mt-6 sm:grid sm:grid-cols-3 sm:gap-2.5">
             {["Budget Health Score + factors", "50/30/20 & DTI, side by side", "Nothing saved or submitted"].map((b) => (
               <li key={b} className="flex items-center gap-2 text-sm text-foreground/90">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />

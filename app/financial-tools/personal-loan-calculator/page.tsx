@@ -210,14 +210,14 @@ export default function Page() {
           <h1 className="mt-4">
             Personal Loan Eligibility &amp; Payment Calculator
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+          <p className="mt-3 max-w-2xl text-base text-muted-foreground sm:mt-4 sm:text-lg">
             A realistic APR range for your credit profile — not a teaser rate —
             plus your payment, total interest, and your DTI before and after the
             loan. Then an honest comparison against the other ways to handle the
             same dollars.
           </p>
 
-          <ul className="mt-6 grid gap-2.5 sm:grid-cols-3">
+          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 sm:mt-6 sm:grid sm:grid-cols-3 sm:gap-2.5">
             {[
               "APR ranges by credit band",
               "DTI before & after the loan",

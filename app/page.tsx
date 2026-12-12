@@ -74,23 +74,30 @@ export default function HomePage() {
         <div className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-primary-soft/50 via-cream to-background" />
         <div className="container-page grid gap-10 pt-10 pb-16 lg:grid-cols-2 lg:items-center lg:gap-14 lg:pt-20 lg:pb-24">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-primary">
+            <span className="hidden items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-primary sm:inline-flex">
               <Sparkles className="h-3.5 w-3.5" /> Trusted financial recovery,
               made human
             </span>
-            <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-              Debt Relief, Tax Relief &amp; Personal Loans — Free Help for
-              Americans
-            </h1>
-            <h2 className="mt-4">
+            {/* Dec 2026 audit: one headline instead of an H1 + equally large
+                H2, and the main button moved directly under it so it shows
+                on the first mobile screen. */}
+            <h1 className="mt-4">
               Making good money but still{" "}
               <span className="italic text-primary">struggling with debt?</span>
-            </h2>
-            <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-              WeHelpFinance helps Americans explore debt relief, tax relief,
-              personal loan, and financial recovery solutions through trusted
-              specialists.
+            </h1>
+            <p className="mt-4 max-w-xl text-lg text-muted-foreground">
+              Free help with debt relief, tax relief, and personal loans for
+              Americans — explore your options with an independent specialist.
             </p>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/get-help" className="btn-cta">
+                Get Free Help Now <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a href="#how-it-works" className="btn-ghost-pill">
+                How it works
+              </a>
+            </div>
 
             <ul className="mt-6 grid gap-2 text-[15px] sm:grid-cols-3">
               {[
@@ -103,15 +110,6 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/get-help" className="btn-cta">
-                Get Free Help Now <ArrowRight className="h-4 w-4" />
-              </Link>
-              <a href="#how-it-works" className="btn-ghost-pill">
-                How it works
-              </a>
-            </div>
           </div>
 
           <div className="relative">

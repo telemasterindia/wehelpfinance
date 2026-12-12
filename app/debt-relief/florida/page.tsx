@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title:
     "Debt Relief in Florida — Free Consultation for FL Residents | WeHelpFinance",
   description:
-    "Florida has some of the highest credit card delinquency rates in the US — and powerful consumer protections including an unlimited homestead exemption. Explore debt relief options for Florida residents.",
+    "Debt relief in Florida: how head-of-household wage protection and the homestead exemption affect your options. Free consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Relief in Florida | WeHelpFinance",

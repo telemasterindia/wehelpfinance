@@ -158,13 +158,13 @@ export default function Page() {
             Free Tool · No Sign-Up
           </span>
           <h1 className="mt-4">Debt-to-Income (DTI) Calculator</h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+          <p className="mt-3 max-w-2xl text-base text-muted-foreground sm:mt-4 sm:text-lg">
             Get your front-end and back-end ratios, see how every major lending program reads
             them, and the exact dollars of monthly debt to eliminate — computed the way lenders
             actually compute it.
           </p>
 
-          <ul className="mt-6 grid gap-2.5 sm:grid-cols-3">
+          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 sm:mt-6 sm:grid sm:grid-cols-3 sm:gap-2.5">
             {[
               "Lender-accurate mortgage mode",
               "Live what-if scenarios",

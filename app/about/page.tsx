@@ -8,7 +8,7 @@ import { ShieldCheck, Users, BookOpen, Phone } from "lucide-react";
 export const metadata: Metadata = {
   title: "About WeHelpFinance — Who We Are & How We Help | WeHelpFinance",
   description:
-    "WeHelpFinance is a consumer financial education and connection platform for U.S. consumers. We help Americans understand their options and connect them with independent specialists for debt relief, tax relief, and personal loans.",
+    "WeHelpFinance is a U.S. financial education site that explains debt, tax, and loan options and connects people with independent specialists.",
   alternates: { canonical: "https://www.wehelpfinance.com/about" },
   openGraph: {
     title: "About WeHelpFinance | WeHelpFinance",

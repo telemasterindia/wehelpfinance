@@ -6,7 +6,7 @@ import { faqJsonLd, breadcrumbJsonLd, articleJsonLd } from "@/lib/schema";
 const SLUG = "debt-consolidation-vs-personal-loan";
 const TITLE = "Debt Consolidation vs. Personal Loan: What's the Difference?";
 const EXCERPT =
-  "A personal loan is one type of debt consolidation — but not the only one. Understanding the full range of consolidation options helps you find the one that fits your credit profile, income, and debt situation.";
+  "A personal loan is one way to consolidate debt, but not the only one. Compare consolidation options by credit profile, cost, and payment.";
 const PUBLISHED = "2026-06-24";
 const AUTHOR = AUTHORS.financial_education;
 

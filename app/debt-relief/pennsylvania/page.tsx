@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title:
     "Debt Relief in Pennsylvania — Free Consultation for PA Residents | WeHelpFinance",
   description:
-    "Pennsylvania prohibits wage garnishment for consumer debt — a powerful protection. Philadelphia has one of the highest rates of debt in collections among US cities. Explore debt relief options for PA residents.",
+    "Debt relief in Pennsylvania: how the state's wage garnishment limits and statute of limitations affect your options. Free consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Relief in Pennsylvania | WeHelpFinance",
