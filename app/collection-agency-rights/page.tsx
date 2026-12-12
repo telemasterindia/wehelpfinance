@@ -357,9 +357,10 @@ function Content() {
       </h2>
       <p>
         Every state has a statute of limitations on debt — the period during
-        which a creditor or collector can successfully sue you to collect a
-        debt. After this period expires, the debt becomes "time-barred" and the
-        collector cannot obtain a court judgment.
+        which a creditor or collector can sue you to collect a debt. After this
+        period expires, the debt becomes "time-barred": you can use the expired
+        deadline as a defense, but only if you respond to the lawsuit — if you
+        don't, the court may still enter a default judgment.
       </p>
       <p>
         Statute of limitations periods vary by state and by the type of debt:

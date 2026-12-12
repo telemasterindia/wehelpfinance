@@ -37,7 +37,7 @@ const FAQS = [
   },
   {
     q: "What is the statute of limitations on credit card debt in Texas?",
-    a: "Texas has a 4-year statute of limitations on credit card debt from the date of last payment or default. After 4 years, creditors cannot obtain a court judgment. Making any payment — even a small one — can restart this clock, so always verify the date before contacting any collector about an old debt.",
+    a: "Texas has a 4-year statute of limitations on credit card debt from the date of last payment or default. After 4 years, the debt is generally time-barred in Texas courts, and you can raise the expired limitations period as a defense if you are sued. Under Texas Finance Code § 392.307, a debt buyer cannot sue on a time-barred consumer debt, and a payment or acknowledgment does not revive it. Verify the last payment date before contacting any collector about an old debt.",
   },
   {
     q: "Is debt settlement a good option for Houston residents?",

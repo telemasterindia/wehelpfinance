@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is the statute of limitations on credit card debt in Illinois?",
-    a: "Illinois has a 5-year statute of limitations on credit card debt from the date of last payment or default. After 5 years, creditors cannot obtain a court judgment. Making any payment or acknowledgment on an old account can restart this clock, so verify the date before contacting any collector.",
+    a: "Illinois has a 5-year statute of limitations on credit card debt from the date of last payment or default. After 5 years, the debt is generally time-barred in Illinois courts — a lawsuit may still be filed, but you can raise the expired limitations period as a defense if you respond to it. Making any payment or acknowledgment on an old account can restart this clock, so verify the date before contacting any collector.",
   },
   {
     q: "Can creditors garnish my wages in Chicago?",
