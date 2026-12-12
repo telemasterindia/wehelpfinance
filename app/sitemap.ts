@@ -64,6 +64,8 @@ const STATIC_ROUTES: Array<{ path: string; priority: number; changeFrequency: Me
   { path: "/financial-tools", priority: 0.8, changeFrequency: "monthly" },
   { path: "/financial-tools/senior-debt-help", priority: 0.8, changeFrequency: "monthly" },
   { path: "/financial-tools/am-i-protected", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/financial-tools/collector-tracker", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/financial-tools/multi-letter-builder", priority: 0.8, changeFrequency: "monthly" },
   { path: "/financial-tools/debt-payoff-calculator", priority: 0.8, changeFrequency: "monthly" },
   { path: "/financial-tools/personal-loan-calculator", priority: 0.8, changeFrequency: "monthly" },
   { path: "/financial-tools/dti-calculator", priority: 0.8, changeFrequency: "monthly" },
