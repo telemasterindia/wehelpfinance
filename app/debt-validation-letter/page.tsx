@@ -185,18 +185,20 @@ function Content() {
       </h2>
       <p>
         A debt validation letter is a written request you send to a debt
-        collector demanding that they verify the details of a debt they claim
-        you owe. When sent within 30 days of receiving the collector's initial
-        contact, it legally requires the collector to:
+        collector asking them to verify the details of a debt they claim you
+        owe. Under the federal Fair Debt Collection Practices Act, if you
+        dispute the debt in writing within the validation period (generally 30
+        days after receiving the collector&apos;s validation notice), the
+        collector must:
       </p>
       <ul>
         <li>
-          Stop all collection activity — calls, letters, credit bureau updates —
-          until they respond
+          Pause collection of the disputed debt until they send you
+          verification
         </li>
         <li>
-          Provide documentation proving the debt is valid, the amount is
-          correct, and they have the authority to collect it
+          Provide verification of the debt — generally confirming the amount
+          and the creditor — before resuming collection
         </li>
       </ul>
       <p>
@@ -230,10 +232,11 @@ function Content() {
         </li>
       </ul>
       <p>
-        In most cases, the answer is yes — send the validation request. The cost
-        is minimal (certified mail), and the potential benefit — stopping
-        collection activity while the collector proves their case — is
-        significant.
+        Many people choose to send a validation request when they don&apos;t
+        recognize a debt, the amount looks wrong, or they want the details in
+        writing before deciding how to respond. The cost is usually just
+        postage, and collection of the disputed debt pauses until the collector
+        sends verification.
       </p>
 
       <h2 id="template">The Debt Validation Letter Template</h2>
@@ -342,8 +345,10 @@ Tracking Number: [USPS Tracking Number]`}
 
       <h2 id="how-to-send-it">How to Send It Correctly</h2>
       <p>
-        Send your validation letter by USPS Certified Mail with Return Receipt
-        Requested. This is non-negotiable for practical purposes.
+        Consider sending your validation letter by USPS Certified Mail with
+        Return Receipt Requested. The law does not require certified mail, but
+        it is a strong best practice because it gives you proof of when the
+        collector received your dispute.
       </p>
       <p>Certified mail with return receipt gives you:</p>
       <ul>
@@ -390,9 +395,10 @@ Tracking Number: [USPS Tracking Number]`}
 
       <h2 id="if-they-cannot-validate">If They Cannot Validate the Debt</h2>
       <p>
-        If the collector cannot or does not provide adequate validation, they
-        are required to cease collection activity on that account permanently —
-        until and unless they obtain the necessary documentation.
+        If the collector does not provide verification, they may not resume
+        collecting the disputed debt. The debt itself is not erased — a
+        collector could resume later if it obtains and sends verification, and
+        the original creditor or a new owner may still pursue it.
       </p>
       <p>
         In practice, many collection accounts — particularly old debts that have
@@ -426,9 +432,13 @@ Tracking Number: [USPS Tracking Number]`}
       <p>
         <strong>The statute of limitations:</strong> Even if the debt is real,
         check your state's statute of limitations for debt collection. If it has
-        passed, the collector cannot successfully sue you — giving you
-        significant leverage in any negotiation and potentially the option to
-        simply decline to pay.
+        passed, federal rules bar debt collectors from suing or threatening to
+        sue on the debt, which may affect how you approach any negotiation. In
+        some states a payment can restart the clock, and if you are ever served
+        with a lawsuit you generally must respond and raise the expired
+        limitations period as a defense. For time-sensitive or legal questions,
+        consider a licensed attorney in your state or a legal aid
+        organization.
       </p>
       <p>
         <strong>Your overall financial situation:</strong> A validated

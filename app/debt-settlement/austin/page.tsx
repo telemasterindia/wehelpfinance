@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "What is the statute of limitations on credit card debt in Austin?",
-    a: "Texas has a 4-year statute of limitations on written contracts, which covers most credit card debt. After 4 years from the date of last payment or default, a creditor generally cannot successfully sue to collect in Texas court. Making any payment on an old debt can restart this clock, so Austin residents with older accounts should verify the last payment date before contacting a collector.",
+    a: "Texas has a 4-year statute of limitations on written contracts, which covers most credit card debt. After 4 years from the date of last payment or default, the debt is generally time-barred in Texas courts — a lawsuit may still be filed, but you can raise the expired limitations period as a defense if you respond to it. Under Texas Finance Code § 392.307, a debt buyer cannot sue on a time-barred consumer debt, and a payment or acknowledgment does not revive it. Even so, Austin residents with older accounts should verify the last payment date before contacting a collector.",
   },
   {
     q: "Is debt settlement realistic for Austin's tech layoff cycles?",

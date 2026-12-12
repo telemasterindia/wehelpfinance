@@ -271,7 +271,7 @@ export function InlineConsultationCard({
 
           <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
             Submit your information and a specialist can contact you to discuss your
-            situation — free, confidential, no obligation. We never sell your information.
+            situation — free, confidential, no obligation. We never sell your information to unrelated third parties; we share it only with providers matched to your request.
           </p>
         </>
       ) : (

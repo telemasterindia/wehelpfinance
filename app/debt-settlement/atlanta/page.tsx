@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is the statute of limitations on credit card debt in Georgia?",
-    a: "Georgia has a 6-year statute of limitations on written contracts, which courts have generally applied to credit card agreements. After 6 years from the date of last payment or default, creditors cannot successfully sue you. Georgia's longer statute gives creditors more time to collect — making early resolution more important than in states with shorter windows.",
+    a: "Georgia has a 6-year statute of limitations on written contracts, which courts have generally applied to credit card agreements. After 6 years from the date of last payment or default, the debt is generally time-barred — a lawsuit may still be filed, but you can raise the expired limitations period as a defense if you respond to it. Georgia's longer statute gives creditors more time to collect — making early resolution more important than in states with shorter windows.",
   },
   {
     q: "Can creditors garnish my wages in Atlanta?",

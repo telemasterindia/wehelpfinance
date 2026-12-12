@@ -416,7 +416,8 @@ function Content() {
         </strong>{" "}
         You have several options. You can pay the full amount if you have the
         means. You can negotiate a settlement — collectors who have purchased
-        old debt at a discount often settle for 25–50 cents on the dollar. You
+        old debt at a discount may accept less than the full balance, though
+        outcomes vary widely. You
         can work with a debt relief specialist to evaluate whether the debt
         should be included in a broader debt relief program.
       </p>
@@ -424,10 +425,14 @@ function Content() {
         <strong>
           If the debt is verified but past the statute of limitations:
         </strong>{" "}
-        The collector cannot successfully sue you, but the debt may still be on
-        your credit report. You may choose to ignore it, negotiate a reduced
-        settlement (knowing they have less leverage), or simply let it age off
-        your credit report if that timeline is workable.
+        Federal rules bar debt collectors from suing or threatening to sue on
+        time-barred debt, but the debt itself may still exist and may still
+        appear on your credit report. In some states a payment or written
+        acknowledgment can restart the clock, so check your state&apos;s rules
+        before paying anything. If you are ever served with a lawsuit, respond
+        by the deadline — an expired limitations period is a defense you
+        generally have to raise. A consumer attorney or legal aid office can
+        help.
       </p>
       <p>
         <strong>

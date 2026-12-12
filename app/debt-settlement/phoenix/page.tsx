@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const PHOENIX_FAQS = [
   {
     q: "What is the statute of limitations on credit card debt in Arizona?",
-    a: "Arizona has a 6-year statute of limitations on written contracts, including credit cards. After 6 years from the date of last payment or default, creditors cannot successfully sue. Arizona's longer window gives creditors more time, making early resolution advantageous.",
+    a: "Arizona has a 6-year statute of limitations on written contracts, including credit cards. After 6 years from the date of last payment or default, the debt is generally time-barred — a lawsuit may still be filed, but you can raise the expired limitations period as a defense if you respond to it. Arizona's longer window gives creditors more time, making early resolution advantageous.",
   },
   {
     q: "Does Arizona protect my home from creditors?",

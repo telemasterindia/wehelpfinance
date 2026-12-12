@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "What is the statute of limitations on credit card debt in Denver?",
-    a: "Colorado has a 6-year statute of limitations on debts related to credit cards, medical bills, auto loans, and most other written contracts. After 6 years from the date of default, a creditor generally cannot successfully sue to collect in Colorado court, though in some circumstances a 3-year period may apply. A judgment itself can be renewed for an additional 6 or 20 years.",
+    a: "Colorado has a 6-year statute of limitations on debts related to credit cards, medical bills, auto loans, and most other written contracts. After 6 years from the date of default, the debt is generally time-barred in Colorado courts — a lawsuit may still be filed, but you can raise the expired limitations period as a defense if you respond to it, though in some circumstances a 3-year period may apply. A judgment itself can be renewed for an additional 6 or 20 years.",
   },
   {
     q: "Does Denver's outdoor recreation and hospitality economy affect debt settlement eligibility?",

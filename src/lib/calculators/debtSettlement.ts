@@ -234,7 +234,7 @@ export function calculateSettlement(i: SettlementInputs): SettlementOutput {
   } else {
     creditImpact = "already-impacted";
     creditImpactNote =
-      "With accounts 60+ days behind, most of the score damage has already happened. Resolving the debt — even as “settled” — starts the clock on recovery, and many people see scores begin improving within 12–24 months of completing settlements.";
+      "With accounts 60+ days behind, your score has likely already taken a significant hit, though charge-offs, collection accounts, or lawsuits can add further damage. Resolving the debt — even as “settled” — starts the clock on recovery, and many people see scores begin improving within 12–24 months of completing settlements.";
   }
 
   // Tax — educational only.

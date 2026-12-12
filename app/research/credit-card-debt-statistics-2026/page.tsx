@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "How much credit card debt do Americans have in 2026?",
-    a: "Federal Reserve G.19 consumer credit data through July 2026 (the most recent release, published September 8, 2026) shows total revolving credit — primarily credit card balances — at approximately $1.32 trillion, up from roughly $1.1 trillion at the end of 2019. Using a different methodology (a sample of individual consumer credit files rather than lender balance-sheet aggregates), the Federal Reserve Bank of New York's Household Debt and Credit Report put credit card balances at $1.26 trillion in Q2 2026. Both measures point to the same conclusion: credit card debt remains at or near its highest level ever recorded, reflecting persistent borrowing driven by high costs of living, elevated interest rates, and reduced household savings buffers.",
+    a: "Federal Reserve G.19 consumer credit data through October 2026 (published December 7, 2026) shows total revolving credit — primarily credit card balances — at approximately $1.36 trillion, up from roughly $1.1 trillion at the end of 2019. Using a different methodology (a sample of individual consumer credit files rather than lender balance-sheet aggregates), the Federal Reserve Bank of New York's Household Debt and Credit Report put credit card balances at $1.285 trillion in Q3 2026. Both measures point to the same conclusion: credit card debt remains at or near its highest level ever recorded, reflecting persistent borrowing driven by high costs of living, elevated interest rates, and reduced household savings buffers.",
   },
   {
     q: "What is the average credit card balance per household?",
@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "What percentage of Americans are delinquent on credit card payments?",
-    a: "The 90-day-plus serious delinquency rate for credit cards reached approximately 3.2% during 2025 and into early 2026, the highest level since 2012, according to Federal Reserve Bank of New York Household Debt and Credit Report data. The New York Fed's Q2 2026 report confirms delinquency transition rates remain elevated compared to pre-2022 levels, though the exact updated percentage for the most recent quarter was not independently re-verified for this update — treat the 3.2% figure as reflecting the 2025–early 2026 period specifically, not necessarily the latest available quarter.",
+    a: "The 90-day-plus serious delinquency rate for credit cards reached approximately 3.2% during 2025 and into early 2026, the highest level since 2012, according to Federal Reserve Bank of New York Household Debt and Credit Report data. The New York Fed's Q3 2026 report shows credit card balances flowing into serious delinquency at an annualized 6.87%, well above pre-2022 levels, though the exact updated percentage for the most recent quarter was not independently re-verified for this update — treat the 3.2% figure as reflecting the 2025–early 2026 period specifically, not necessarily the latest available quarter.",
   },
   {
     q: "Which age group has the most credit card debt?",
@@ -59,11 +59,11 @@ const FAQS = [
 
 const SOURCES = [
   {
-    name: "Federal Reserve G.19 Consumer Credit Report, Q1 2026",
+    name: "Federal Reserve G.19 Consumer Credit Report, December 7, 2026 release (data through October 2026)",
     url: "https://www.federalreserve.gov/releases/g19/",
   },
   {
-    name: "Federal Reserve Bank of New York Center for Microeconomic Data, Household Debt and Credit Report Q1 2026",
+    name: "Federal Reserve Bank of New York Center for Microeconomic Data, Household Debt and Credit Report Q3 2026",
     url: "https://www.newyorkfed.org/microeconomics/hhdc",
   },
   {
@@ -146,8 +146,8 @@ export default function Page() {
         executiveSummary={
           <p>
             American credit card debt reached record levels in 2025–2026, with
-            total revolving credit outstanding at approximately $1.32 trillion as
-            of July 2026 — a figure that would have seemed extraordinary just
+            total revolving credit outstanding at approximately $1.36 trillion as
+            of October 2026 — a figure that would have seemed extraordinary just
             five years ago. This report synthesizes available Federal Reserve
             data, credit bureau research, and consumer finance surveys to
             provide a comprehensive picture of who is carrying credit card debt
@@ -159,22 +159,22 @@ export default function Page() {
         content={
           <>
             <p className="not-prose mb-6 rounded-xl border border-border bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
-              <strong className="text-foreground">Updated September 28, 2026.</strong>{" "}
+              <strong className="text-foreground">Updated December 12, 2026.</strong>{" "}
               Latest Federal Reserve data referenced: G.19 Consumer Credit release through
-              July 2026 (published September 8, 2026); Federal Reserve Bank of New York
-              Household Debt and Credit Report, Q2 2026. Figures below are dated inline — a
+              October 2026 (published December 7, 2026); Federal Reserve Bank of New York
+              Household Debt and Credit Report, Q3 2026 (released November 10, 2026). Figures below are dated inline — a
               reporting period that hasn't changed since original publication is left as
               originally stated rather than re-labeled with a newer date.
             </p>
 
             <h2 id="national-overview">
-              National Credit Card Debt: Approximately $1.32 Trillion
+              National Credit Card Debt: Approximately $1.36 Trillion
             </h2>
             <p>
-              Federal Reserve G.19 consumer credit data through July 2026 — the
-              most recent release available, published September 8, 2026 — shows
+              Federal Reserve G.19 consumer credit data through October 2026 — the
+              most recent release available, published December 7, 2026 — shows
               revolving credit, primarily credit card balances, at approximately
-              $1.32 trillion outstanding, up $7.1 billion from June 2026. This
+              $1.36 trillion outstanding. This
               figure represents a dramatic acceleration from pre-pandemic levels:
               in Q4 2019, total revolving credit was approximately $1.1 trillion.
               A temporary paydown occurred during 2020–2021 as pandemic stimulus
@@ -189,7 +189,7 @@ export default function Page() {
               A separate, sample-based measure — the Federal Reserve Bank of New
               York's Household Debt and Credit Report, built from a panel of
               individual Equifax credit files rather than lender balance-sheet
-              totals — put credit card balances at $1.26 trillion for Q2 2026.
+              totals — put credit card balances at $1.285 trillion for Q3 2026.
               The two figures differ because they measure the same underlying
               trend with different methodologies; both are official Federal
               Reserve sources and both show credit card debt at or near its
@@ -197,24 +197,24 @@ export default function Page() {
               its own source rather than treating them as interchangeable.
             </p>
             <ResearchBarChart
-              title="Revolving Credit Outstanding: Q4 2019 vs. Mid-2026"
+              title="Revolving Credit Outstanding: Q4 2019 vs. October 2026"
               data={[
                 { label: "Q4 2019", value: 1.1 },
-                { label: "July 2026", value: 1.32 },
+                { label: "Oct 2026", value: 1.36 },
               ]}
               valueLabel="Trillion $"
               unit="trillion-usd"
               source="Federal Reserve G.19 Consumer Credit"
               sourceUrl="https://www.federalreserve.gov/releases/g19/"
-              period="Q4 2019 and July 2026 releases"
+              period="Q4 2019 and October 2026 (released December 7, 2026)"
               note="Direct source figures, not a WeHelpFinance calculation. Intermediate years are not shown because a smooth trend line between these two points would imply a steadiness the underlying data does not establish — the intervening period included a 2020–2021 paydown followed by renewed growth from 2022 onward, described in the text above."
             />
             <p>
               The Federal Reserve Bank of New York's Center for Microeconomic
               Data tracks credit card balances alongside other household debt
               and provides regional and demographic granularity not available in
-              the aggregate G.19 data. Their Q1 2026 report shows credit card
-              balances as the fastest-growing component of non-mortgage
+              the aggregate G.19 data. Their Q3 2026 report shows credit card
+              balances rising $22 billion in the quarter, among the faster-growing components of non-mortgage
               household debt, with originations remaining elevated despite
               higher interest rates — indicating that consumer demand for credit
               access has not been materially dampened by the cost of borrowing.
@@ -261,9 +261,9 @@ export default function Page() {
               Reserve Bank of New York Household Debt and Credit Report data.
               This is the highest reading since 2012, when the post-financial-
               crisis recovery was still working through the debt overhang of the
-              2008–2009 recession. The New York Fed's Q2 2026 release confirms
-              credit card delinquency transition rates remain elevated relative
-              to pre-2022 levels; this report has not independently re-verified
+              2008–2009 recession. The New York Fed's Q3 2026 release shows
+              an annualized 6.87% of credit card balances transitioning into
+              serious delinquency, still elevated relative to pre-2022 levels; this report has not independently re-verified
               a precise updated percentage for the latest quarter, so the 3.2%
               figure should be read as describing the 2025–early 2026 period.
             </p>
@@ -352,15 +352,15 @@ export default function Page() {
               Impact and What It Means for Consumers
             </h2>
             <p>
-              The approximately $1.32 trillion in outstanding revolving credit
-              (Fed G.19, July 2026) is not merely a macroeconomic statistic. At
+              The approximately $1.36 trillion in outstanding revolving credit
+              (Fed G.19, October 2026) is not merely a macroeconomic statistic. At
               the average APR on accounts assessed interest of approximately
-              22.15% (see our{" "}
+              22.36% in Q3 2026 (see our{" "}
               <Link href="/research/credit-card-interest-rate-report">
                 Credit Card Interest Rate Report
               </Link>{" "}
               for the full analysis), applying that rate to the outstanding
-              balance implies an illustrative $1.32T × 22.15% ≈ $292 billion in
+              balance implies an illustrative $1.36T × 22.36% ≈ $304 billion in
               annualized interest — a simple WeHelpFinance calculation, not a
               figure the Federal Reserve publishes directly and not a measure of
               interest actually collected. Real-world interest collected would

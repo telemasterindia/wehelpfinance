@@ -39,7 +39,7 @@ const FAQS = [
   },
   {
     q: "How long do creditors have to sue me in Florida?",
-    a: "Florida has a 5-year statute of limitations on credit card debt and written contracts. After 5 years from your last payment or default date, creditors cannot successfully sue you to collect the debt.",
+    a: "Florida has a 5-year statute of limitations on credit card debt and written contracts. After 5 years from your last payment or default date, the debt is generally time-barred — a lawsuit may still be filed, but you can raise the expired limitations period as a defense if you respond to it.",
   },
   {
     q: "Does Florida protect my home from creditors?",

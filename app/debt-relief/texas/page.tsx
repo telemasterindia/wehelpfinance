@@ -38,7 +38,7 @@ const FAQS = [
   },
   {
     q: "How long do creditors have to sue me for credit card debt in Texas?",
-    a: "Texas has a 4-year statute of limitations on credit card debt from the date of last payment or default. After 4 years, a creditor cannot obtain a judgment. Making any payment or written acknowledgment on an old debt can restart this clock.",
+    a: "Texas has a 4-year statute of limitations on credit card debt from the date of last payment or default. After 4 years, the debt is generally time-barred, and you can raise that as a defense if you are sued. Under Texas Finance Code § 392.307, a debt buyer cannot sue on a time-barred consumer debt, and a payment or acknowledgment does not revive it.",
   },
   {
     q: "Does Texas protect my home from creditors?",
@@ -165,9 +165,11 @@ export default function Page() {
               {S.debtRelief.statuteOfLimitationsCC}-year statute of limitations
               running from your last payment or default date. For Texans dealing
               with older collection accounts, this is an important consideration
-              before making any contact or payment. Making any payment — even a
-              token amount — or acknowledging the debt in writing can restart
-              this clock under Texas law.
+              before making any contact or payment. Since 2019, Texas Finance Code
+              § 392.307 has barred debt buyers from suing once this period
+              expires, and a payment or acknowledgment does not revive the debt.
+              If the original creditor still holds the account, check with a
+              legal aid office before paying on an old debt.
             </p>
 
             <h2>Debt Relief Options for Texas Residents</h2>

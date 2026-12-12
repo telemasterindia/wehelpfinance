@@ -145,7 +145,7 @@ export function CityServicePage({
 
           <h2>{city.stateAbbr} Consumer Protections You Should Know</h2>
           <h3>Statute of Limitations</h3>
-          <p>{city.state} has a {stateSOL}-year statute of limitations on credit card debt. After {stateSOL} years from the date of last payment or default, creditors cannot successfully sue you to collect the debt. For {city.city} residents dealing with older collection accounts, verifying the date of last activity before making any payment or acknowledgment is critical — a payment can restart this clock.</p>
+          <p>{city.state} has a {stateSOL}-year statute of limitations on credit card debt. After {stateSOL} years from the date of last payment or default, the debt is generally time-barred — a lawsuit may still be filed, but you can raise the expired limitations period as a defense if you respond to it. For {city.city} residents dealing with older collection accounts, verifying the date of last activity before making any payment or acknowledgment is critical — {city.stateAbbr === "NY" ? "under New York's Consumer Credit Fairness Act, a payment made after the period has expired does not revive it, but a payment made before it expires can matter." : city.stateAbbr === "TX" ? "under Texas Finance Code § 392.307, a debt buyer cannot sue on a time-barred consumer debt, and a payment or acknowledgment does not revive it." : "in many states, a payment or written acknowledgment can restart this clock."}</p>
 
           <h3>Wage Garnishment</h3>
           <p>{stateWageNote}</p>

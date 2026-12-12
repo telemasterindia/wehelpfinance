@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "What is the statute of limitations on credit card debt in Florida?",
-    a: "Florida has a 5-year statute of limitations on written contracts, which covers most credit card agreements. After 5 years from the date of default, a creditor generally cannot successfully sue to collect in Florida court, though a debt buyer that cannot produce a signed cardholder agreement may be limited to the shorter 4-year open-account rule. A payment or written acknowledgment can restart this clock.",
+    a: "Florida has a 5-year statute of limitations on written contracts, which covers most credit card agreements. After 5 years from the date of default, the debt is generally time-barred in Florida courts — a lawsuit may still be filed, but you can raise the expired limitations period as a defense if you respond to it, though a debt buyer that cannot produce a signed cardholder agreement may be limited to the shorter 4-year open-account rule. A payment or written acknowledgment can restart this clock.",
   },
   {
     q: "Is Jacksonville's homestead protection different from South Florida cities?",

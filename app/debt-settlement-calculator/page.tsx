@@ -51,7 +51,7 @@ const FAQS = [
   },
   {
     q: "Will debt settlement hurt my credit score?",
-    a: "Yes, especially if your accounts are still current — settlement typically requires falling behind before creditors negotiate, and settled accounts are reported as “settled for less than full balance” for up to 7 years. If you're already 60+ days delinquent, most of the damage has happened; resolving the debt starts the recovery clock, and many people see scores improving within 12–24 months of completing settlements.",
+    a: "Yes, especially if your accounts are still current — settlement typically requires falling behind before creditors negotiate, and settled accounts are reported as “settled for less than full balance” for up to 7 years. If you're already 60+ days delinquent, your score has likely taken a significant hit, but further damage can still come from charge-offs, collection accounts, or lawsuits. Resolving the debt starts the recovery clock, and many people see scores begin improving within 12–24 months of completing settlements.",
   },
   {
     q: "Do I owe taxes on settled debt?",
@@ -222,7 +222,7 @@ export default function Page() {
             "Typically resolves debt for significantly less than the full balance",
             "One affordable monthly deposit instead of juggling multiple creditors",
             "Usually finishes in 24–48 months — far faster than minimum payments",
-            "Avoids bankruptcy and its 7–10 year public record",
+            "Avoids a bankruptcy filing, which is a public court record and can stay on credit reports for 7–10 years depending on the chapter",
             "Under the FTC rule, legitimate companies charge fees only AFTER settling each debt",
           ]}
           cons={[
@@ -237,8 +237,8 @@ export default function Page() {
         <KeyTakeaway>
           <strong>The honest trade:</strong> settlement exchanges credit damage and some tax
           exposure for a large reduction in what you repay. If your accounts are already 60+
-          days behind, most of the credit damage has happened — which is exactly when the math
-          tilts toward settling. If your accounts are current and your income is stable, run a
+          days behind, your credit has likely already taken a significant hit (though charge-offs
+          and collections can add more) — which is often when the math tilts toward settling. If your accounts are current and your income is stable, run a
           consolidation loan comparison first.
         </KeyTakeaway>
 

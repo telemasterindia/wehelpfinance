@@ -38,7 +38,7 @@ const FAQS = [
   },
   {
     q: "What is California's statute of limitations on credit card debt?",
-    a: "California has a 4-year statute of limitations on credit card debt, running from the date of last payment or default. After 4 years, creditors cannot obtain a court judgment. Making any payment or acknowledgment in writing can restart this clock.",
+    a: "California has a 4-year statute of limitations on credit card debt, running from the date of last payment or default. After 4 years, California law bars a lawsuit to collect the debt (Code of Civil Procedure § 337), but if you are sued anyway you still need to respond and raise the time limit as a defense. A signed written acknowledgment can extend this period (Code of Civil Procedure § 360).",
   },
   {
     q: "What is the California Rosenthal Act?",

@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is the statute of limitations on credit card debt in Ohio?",
-    a: "Ohio has a 6-year statute of limitations on written contracts, which includes credit card agreements. After 6 years from the date of last payment or default, creditors cannot successfully sue. Ohio's longer statute gives creditors more time, making proactive resolution advantageous for Columbus residents with older delinquent accounts.",
+    a: "Ohio has a 6-year statute of limitations on written contracts, which includes credit card agreements. After 6 years from the date of last payment or default, the debt is generally time-barred — a lawsuit may still be filed, but you can raise the expired limitations period as a defense if you respond to it. Ohio's longer statute gives creditors more time, making proactive resolution advantageous for Columbus residents with older delinquent accounts.",
   },
   {
     q: "Can creditors garnish my wages in Columbus, Ohio?",

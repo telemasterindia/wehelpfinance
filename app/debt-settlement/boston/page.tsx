@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "What is the statute of limitations on credit card debt in Boston?",
-    a: "Massachusetts has a 6-year statute of limitations on consumer debt, covering both written and oral contracts including credit cards. After 6 years from the date of last payment or default, a creditor generally cannot successfully sue to collect in Massachusetts court. If a creditor does obtain a judgment, however, that judgment remains enforceable for 20 years.",
+    a: "Massachusetts has a 6-year statute of limitations on consumer debt, covering both written and oral contracts including credit cards. After 6 years from the date of last payment or default, the debt is generally time-barred in Massachusetts courts — a lawsuit may still be filed, but you can raise the expired limitations period as a defense if you respond to it. If a creditor does obtain a judgment, however, that judgment remains enforceable for 20 years.",
   },
   {
     q: "How much unsecured debt qualifies for a settlement program in Boston?",

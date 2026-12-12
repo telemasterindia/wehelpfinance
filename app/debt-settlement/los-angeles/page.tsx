@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is the statute of limitations on credit card debt in California?",
-    a: "California has a 4-year statute of limitations on credit card debt. After 4 years from the date of last payment or default, creditors cannot successfully sue you to collect the debt. Never make a payment on an old account without first verifying where you stand on the statute of limitations — a payment can restart the clock.",
+    a: "California has a 4-year statute of limitations on credit card debt. After 4 years from the date of last payment or default, the debt is generally time-barred — a lawsuit may still be filed, but you can raise the expired limitations period as a defense if you respond to it. Never make a payment on an old account without first verifying where you stand on the statute of limitations — a payment can restart the clock.",
   },
   {
     q: "Do debt collectors in Los Angeles have to follow special rules?",

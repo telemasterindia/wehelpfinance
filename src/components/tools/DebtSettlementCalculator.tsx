@@ -267,8 +267,11 @@ export function DebtSettlementCalculator() {
                 placeholder="22"
               />
               <p className="mt-1.5 text-xs text-muted-foreground">
-                Industry range 15–25% of enrolled debt — charged only after each
-                debt settles (FTC rule).
+                Typical industry range 15–25% of enrolled debt (a market estimate,
+                not a legal limit). Under the FTC&apos;s Telemarketing Sales Rule,
+                covered companies can charge a fee for a debt only after it is settled
+                under an agreement you accept and you have made at least one payment
+                under that agreement.
               </p>
             </div>
           </div>

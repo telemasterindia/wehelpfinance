@@ -35,7 +35,7 @@ const FAQS = [
   },
   {
     q: "What is the statute of limitations on credit card debt in North Carolina?",
-    a: "North Carolina has a 3-year statute of limitations on credit card debt — one of the shortest in the country, alongside New York. After 3 years from the date of last payment or default, creditors cannot successfully sue. Charlotte residents with older collection accounts should verify dates carefully before making any payment or acknowledgment.",
+    a: "North Carolina has a 3-year statute of limitations on credit card debt — one of the shortest in the country, alongside New York. After 3 years from the date of last payment or default, the debt is generally time-barred — a lawsuit may still be filed, but you can raise the expired limitations period as a defense if you respond to it. Charlotte residents with older collection accounts should verify dates carefully before making any payment or acknowledgment.",
   },
   {
     q: "Why is Charlotte such a significant debt settlement market?",

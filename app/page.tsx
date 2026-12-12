@@ -226,7 +226,7 @@ export default function HomePage() {
                 {
                   Icon: Lock,
                   t: "Secure & confidential",
-                  d: "Your information is never sold.",
+                  d: "Your information is never sold to unrelated third parties.",
                 },
                 {
                   Icon: HeartHandshake,
