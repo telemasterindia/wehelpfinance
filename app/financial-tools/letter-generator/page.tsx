@@ -102,8 +102,12 @@ export default function Page() {
           <p>
             <strong>Educational templates, not legal advice.</strong> WeHelpFinance is not a law firm.
             Laws vary by state. If you have been sued, face wage garnishment, or a debt may be past
-            the statute of limitations, consider a licensed attorney or a legal aid office. Want to
-            understand your rights first? Try the{" "}
+            the statute of limitations, consider a licensed attorney or a legal aid office. Writing to
+            several collectors? Use the{" "}
+            <Link href="/financial-tools/multi-letter-builder" className="font-semibold underline">
+              Multi-Creditor Letter Builder
+            </Link>
+            . Want to understand your rights first? Try the{" "}
             <Link href="/financial-tools/consumer-rights-wizard" className="font-semibold underline">
               Consumer Rights Wizard
             </Link>{" "}

@@ -254,6 +254,10 @@ export function buildFinderPlan(a: FinderAnswers): FinderPlan {
         "Collectors generally cannot call you more than 7 times in 7 days about one debt. Write down every call.",
       ],
       letters: ["debt-validation", "stop-contact"],
+      links: [
+        { href: "/financial-tools/collector-tracker", label: "Log calls in the Collector Tracker" },
+        { href: "/financial-tools/multi-letter-builder", label: "Write to several collectors at once" },
+      ],
     });
   }
 

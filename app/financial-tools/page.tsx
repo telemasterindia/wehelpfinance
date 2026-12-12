@@ -7,7 +7,7 @@ import type { ResourceGroup } from "@/components/RelatedResources";
 import { faqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
 import {
   Calculator, PiggyBank, Scale, Wallet, ArrowRight, ShieldCheck,
-  BookOpen, LockKeyhole, Home, Gauge, Map, FileText, HeartHandshake,
+  BookOpen, LockKeyhole, Home, Gauge, Map, FileText, HeartHandshake, Phone, Files,
 } from "lucide-react";
 
 const CANONICAL = "https://www.wehelpfinance.com/financial-tools";
@@ -76,6 +76,24 @@ const LIVE_TOOLS = [
     description:
       "For older adults living on Social Security or a pension: answer 8 simple questions and get a plain-language plan to stop collector calls, protect your income, and respond if you're sued.",
     icon: HeartHandshake,
+    badge: "New",
+    featured: false,
+  },
+  {
+    href: "/financial-tools/collector-tracker",
+    name: "Collector Tracker",
+    description:
+      "Call log, collector contacts and certified mail tracker in one place. Flags calls that may break federal rules, like 7 calls in 7 days, and counts down your 30-day validation window. Saved only on your device.",
+    icon: Phone,
+    badge: "New",
+    featured: false,
+  },
+  {
+    href: "/financial-tools/multi-letter-builder",
+    name: "Multi-Creditor Letter Builder",
+    description:
+      "Enter your details once, add every collector, and print a separate validation, stop-contact, judgment-proof, dispute or hardship letter for each one.",
+    icon: Files,
     badge: "New",
     featured: false,
   },
