@@ -72,6 +72,7 @@ const STATIC_ROUTES: Array<{ path: string; priority: number; changeFrequency: Me
   { path: "/financial-tools/mortgage-refinance-calculator", priority: 0.8, changeFrequency: "monthly" },
   { path: "/financial-tools/consumer-rights-wizard", priority: 0.7, changeFrequency: "monthly" },
   { path: "/financial-tools/letter-generator", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/financial-tools/insolvency-calculator", priority: 0.8, changeFrequency: "monthly" },
 
   // Comparisons / education
   { path: "/debt-settlement-vs-bankruptcy", priority: 0.6, changeFrequency: "monthly" },

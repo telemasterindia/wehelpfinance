@@ -128,6 +128,15 @@ export const LEAD_SOURCE_CONTEXT: Record<string, LeadSourceContext> = {
     inlineDescription: "Share a few details if you'd like to discuss your situation with a specialist.",
     inlineCta: "Discuss My Options",
   },
+  insolvency_calculator: {
+    label: "Canceled Debt Insolvency Calculator",
+    // No forced category — a 1099-C question can come from someone who
+    // already settled (a tax question) or someone still deciding (a
+    // debt-relief question). Neither guess is safe to assume.
+    inlineHeading: "Questions About Debt and Taxes?",
+    inlineDescription: "Share a few details if you'd like to discuss your situation and possible next steps with a specialist. For filing advice on your return, talk to a tax professional.",
+    inlineCta: "Discuss My Options",
+  },
   letter_generator: {
     label: "Debt Letter Generator",
     category: "debt-relief",

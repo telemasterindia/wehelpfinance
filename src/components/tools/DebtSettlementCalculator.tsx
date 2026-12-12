@@ -10,6 +10,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { AlertTriangle, Sparkles, Info } from "lucide-react";
 import {
   calculateSettlement,
@@ -408,6 +409,17 @@ export function DebtSettlementCalculator() {
               <p className="text-muted-foreground">
                 <strong className="text-foreground">Taxes:</strong>{" "}
                 {result.taxNote}
+                {result.forgivenAmount > 0 && (
+                  <>
+                    {" "}
+                    <Link
+                      href="/financial-tools/insolvency-calculator"
+                      className="font-semibold text-primary underline-offset-2 hover:underline"
+                    >
+                      Check if you'd qualify as insolvent →
+                    </Link>
+                  </>
+                )}
               </p>
             </div>
 
