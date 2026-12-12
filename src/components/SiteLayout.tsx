@@ -47,6 +47,7 @@ const RESOURCES: NavItem[] = [
   { to: "/debt-validation", label: "Debt Validation" },
   { to: "/debt-validation-letter", label: "Debt Validation Letter" },
   { to: "/financial-tools/letter-generator", label: "Debt Letter Generator" },
+  { to: "/financial-tools/senior-debt-help", label: "Debt Help for Seniors" },
   { to: "/fdcpa-rights", label: "FDCPA Rights" },
   { to: "/collection-agency-rights", label: "Collection Rights" },
   { to: "/editorial-policy", label: "Editorial Policy" },

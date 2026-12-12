@@ -7,7 +7,7 @@ import type { ResourceGroup } from "@/components/RelatedResources";
 import { faqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
 import {
   Calculator, PiggyBank, Scale, Wallet, ArrowRight, ShieldCheck,
-  BookOpen, LockKeyhole, Home, Gauge, Map, FileText,
+  BookOpen, LockKeyhole, Home, Gauge, Map, FileText, HeartHandshake,
 } from "lucide-react";
 
 const CANONICAL = "https://www.wehelpfinance.com/financial-tools";
@@ -71,6 +71,24 @@ const RELATED: ResourceGroup[] = [
 
 const LIVE_TOOLS = [
   {
+    href: "/financial-tools/senior-debt-help",
+    name: "Debt Help Finder for Seniors",
+    description:
+      "For older adults living on Social Security or a pension: answer 8 simple questions and get a plain-language plan to stop collector calls, protect your income, and respond if you're sued.",
+    icon: HeartHandshake,
+    badge: "New",
+    featured: false,
+  },
+  {
+    href: "/financial-tools/am-i-protected",
+    name: "Am I Protected? Checker",
+    description:
+      "See which income and assets are usually safe from debt collectors — Social Security, VA benefits, 401(k), IRA, your home and car — with clear green, yellow and red results.",
+    icon: ShieldCheck,
+    badge: "New",
+    featured: false,
+  },
+  {
     href: "/financial-tools/financial-health-score",
     name: "Financial Health Score",
     description:
@@ -92,7 +110,7 @@ const LIVE_TOOLS = [
     href: "/financial-tools/letter-generator",
     name: "Debt Letter Generator",
     description:
-      "Build a debt validation, collection dispute, hardship, settlement offer, settlement confirmation, or paid-in-full letter — edit it, then print or save as PDF. Nothing is stored.",
+      "Build a debt validation, collection dispute, stop-contact, judgment-proof, stop-robocalls, hardship, settlement, or paid-in-full letter — edit it, then print or save as PDF. Nothing is stored.",
     icon: FileText,
     badge: "New",
     featured: false,

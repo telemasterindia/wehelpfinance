@@ -9,7 +9,7 @@ import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/seo";
 const CANONICAL = "https://www.wehelpfinance.com/financial-tools/letter-generator";
 const TITLE = "Free Debt Letter Generator | WeHelpFinance";
 const DESCRIPTION =
-  "Create free debt letters in minutes: debt validation, collection dispute, hardship, settlement offer, settlement confirmation, and paid-in-full.";
+  "Create free debt letters in minutes: debt validation, collection dispute, stop-contact, judgment-proof, stop-robocalls, hardship, settlement offer, settlement confirmation, and paid-in-full.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -26,7 +26,7 @@ const FAQS = [
   },
   {
     q: "Which letter should I use?",
-    a: "Use the debt validation letter when a collector contacts you and you want the debt verified. Use the dispute letter when you believe the debt is wrong. Use the hardship letter to ask your original creditor for help, and the settlement letters to offer, confirm, and close out a settlement.",
+    a: "Use the debt validation letter when a collector contacts you and you want the debt verified. Use the dispute letter when you believe the debt is wrong. Use the stop-contact letter to make a collector stop calling, the judgment-proof letter if your only income is protected (like Social Security), and the stop-robocalls letter for automated calls from your bank or card company. Use the hardship letter to ask your original creditor for help, and the settlement letters to offer, confirm, and close out a settlement.",
   },
   {
     q: "Are these legal documents?",
