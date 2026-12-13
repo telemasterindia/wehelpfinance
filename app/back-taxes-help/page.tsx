@@ -308,34 +308,34 @@ export default function Page() {
           <h2>Sources &amp; Further Reading</h2>
           <ul>
             <li>
-              <a href={IRS_SOURCES.offerInCompromise.url} target="_blank" rel="noopener noreferrer">
+              <span>
                 {IRS_SOURCES.offerInCompromise.name}
-              </a>
+              </span>
             </li>
             <li>
-              <a href={IRS_SOURCES.installmentAgreements.url} target="_blank" rel="noopener noreferrer">
+              <span>
                 {IRS_SOURCES.installmentAgreements.name}
-              </a>
+              </span>
             </li>
             <li>
-              <a href={IRS_SOURCES.failureToFile.url} target="_blank" rel="noopener noreferrer">
+              <span>
                 {IRS_SOURCES.failureToFile.name}
-              </a>
+              </span>
             </li>
             <li>
-              <a href={IRS_SOURCES.failureToPay.url} target="_blank" rel="noopener noreferrer">
+              <span>
                 {IRS_SOURCES.failureToPay.name}
-              </a>
+              </span>
             </li>
             <li>
-              <a href={IRS_SOURCES.penaltyRelief.url} target="_blank" rel="noopener noreferrer">
+              <span>
                 {IRS_SOURCES.penaltyRelief.name}
-              </a>
+              </span>
             </li>
             <li>
-              <a href={IRS_SOURCES.taxpayerAdvocate.url} target="_blank" rel="noopener noreferrer">
+              <span>
                 {IRS_SOURCES.taxpayerAdvocate.name}
-              </a>{" "}
+              </span>{" "}
               — an independent organization within the IRS that helps taxpayers resolve problems, free of charge.
             </li>
           </ul>

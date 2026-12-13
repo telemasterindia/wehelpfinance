@@ -310,7 +310,7 @@ export function LetterGenerator({ slug }: { slug: string }) {
 }
 
 /** Highlights [bracketed] placeholders so it's obvious what is still missing. */
-function renderWithBlanks(text: string) {
+export function renderWithBlanks(text: string) {
   const parts = text.split(/(\[[^\]\n]+\])/g);
   return parts.map((p, i) =>
     /^\[[^\]\n]+\]$/.test(p) ? (
@@ -348,7 +348,7 @@ function FieldGroup({
   );
 }
 
-function Field({
+export function Field({
   f,
   values,
   set,

@@ -69,11 +69,6 @@ export const CITY_GUIDES: Record<string, CityGuideData> = {
       "It's the State of Florida, not any local Miami-Dade County ordinance, that sets the rules below — county and city government don't have their own separate debt-settlement regulations layered on top of state law.",
     localResources: [
       {
-        name: "Legal Services of Greater Miami",
-        url: "https://www.legalservicesmiami.org/",
-        note: "Nonprofit provider of free civil legal services for income-eligible residents of Miami-Dade and Monroe Counties.",
-      },
-      {
         name: FLORIDA_DEBT_LAW.attorneyGeneralName,
         url: FLORIDA_DEBT_LAW.attorneyGeneralUrl,
         note: "State authority for filing a complaint about a deceptive or unfair business practice, including by a debt-related company.",
@@ -102,8 +97,8 @@ export const CITY_GUIDES: Record<string, CityGuideData> = {
         a: "Insurance cost increases don't change the legal rules around debt settlement, but they're worth mentioning to whoever you talk to about your options, because a housing-cost-driven budget squeeze is a different underlying problem than, say, overspending, and the right next step (renegotiating insurance, looking at assistance programs, or addressing unsecured debt through settlement or consolidation) can differ accordingly.",
       },
       {
-        q: "Where can I get free legal help in Miami-Dade County if I'm dealing with a debt lawsuit?",
-        a: "Legal Services of Greater Miami provides free civil legal assistance to income-eligible residents of Miami-Dade and Monroe Counties, including in some debt-related matters. WeHelpFinance does not provide legal representation and is not affiliated with Legal Services of Greater Miami; we're listing it because it's a real, verified local resource, not because we endorse or control it.",
+        q: "Where can I get free help in Miami-Dade County if I'm dealing with a debt lawsuit?",
+        a: "WeHelpFinance is not a law firm and does not provide legal representation. If you have been sued, respond by the court's deadline and consider a licensed consumer attorney for the lawsuit itself. Our debt specialists can review the rest of your debts and your options with you for free.",
       },
       {
         q: "Is debt settlement a good fit for a multigenerational Miami household managing debt across more than one person's credit?",
@@ -130,11 +125,6 @@ export const CITY_GUIDES: Record<string, CityGuideData> = {
     legalFramingIntro:
       "A common misconception is that a large city like Tampa might have its own consumer-protection rules for debt settlement — it doesn't. Hillsborough County and the City of Tampa both fall under the same statewide Florida framework described below.",
     localResources: [
-      {
-        name: "Bay Area Legal Services",
-        url: "https://bals.org/",
-        note: "Nonprofit legal aid organization serving low-income residents across Hillsborough, Pinellas, Pasco, Manatee, and Sarasota Counties.",
-      },
       {
         name: FLORIDA_DEBT_LAW.attorneyGeneralName,
         url: FLORIDA_DEBT_LAW.attorneyGeneralUrl,
@@ -164,8 +154,8 @@ export const CITY_GUIDES: Record<string, CityGuideData> = {
         a: "Florida applies a 5-year statute of limitations to actions on a written contract (Fla. Stat. § 95.11(2)(b)), which typically covers credit card agreements, running generally from the date of default. This is general information — the exact status of a specific account depends on facts like the last payment date and any acknowledgment of the debt, so a consumer facing an old debt in Tampa should get state-specific advice rather than assume the debt is uncollectible.",
       },
       {
-        q: "Where can I find free legal help in Hillsborough County for a debt-related lawsuit?",
-        a: "Bay Area Legal Services provides free civil legal aid to income-eligible residents across the Tampa Bay area, including Hillsborough County. WeHelpFinance is not affiliated with Bay Area Legal Services; it's listed here as a verified, real local resource, not an endorsement or referral relationship.",
+        q: "Where can I find free help in Hillsborough County for a debt-related lawsuit?",
+        a: "WeHelpFinance is not a law firm and does not provide legal representation. If you have been sued, respond by the court's deadline and consider a licensed consumer attorney for the lawsuit itself. Our debt specialists can review the rest of your debts and your options with you for free.",
       },
       {
         q: "Does Florida's head-of-household wage garnishment protection apply to Tampa residents the same as anywhere else in the state?",
@@ -192,11 +182,6 @@ export const CITY_GUIDES: Record<string, CityGuideData> = {
     legalFramingIntro:
       "Orange County government sets plenty of local rules, but debt settlement regulation isn't one of them — that authority sits entirely with the State of Florida, covered below.",
     localResources: [
-      {
-        name: "Community Legal Services of Mid-Florida",
-        url: "https://www.legalaccessforall.org/",
-        note: "Nonprofit civil legal aid organization serving Orange County and eleven other Central Florida counties; also listed as a resource by the City of Orlando.",
-      },
       {
         name: FLORIDA_DEBT_LAW.attorneyGeneralName,
         url: FLORIDA_DEBT_LAW.attorneyGeneralUrl,
@@ -226,8 +211,8 @@ export const CITY_GUIDES: Record<string, CityGuideData> = {
         a: "Florida's statute of limitations for a written contract is 5 years (Fla. Stat. § 95.11(2)(b)), and credit card agreements are typically treated as written contracts. The clock generally runs from the date of default and can be restarted by a payment or written acknowledgment of the debt. This is general information, not a determination about any specific account, and someone with an old debt should get state-specific legal advice before assuming it can't be collected.",
       },
       {
-        q: "Where can I find free legal help in Orange County for a debt collection lawsuit?",
-        a: "Community Legal Services of Mid-Florida provides free civil legal aid across a 12-county Central Florida service area that includes Orange County. WeHelpFinance is not affiliated with this organization; it is listed as a verified, real local resource, not an endorsement.",
+        q: "Where can I find free help in Orange County for a debt collection lawsuit?",
+        a: "WeHelpFinance is not a law firm and does not provide legal representation. If you have been sued, respond by the court's deadline and consider a licensed consumer attorney for the lawsuit itself. Our debt specialists can review the rest of your debts and your options with you for free.",
       },
       {
         q: "Is bankruptcy more common than debt settlement for Orlando's hospitality workforce?",
@@ -254,11 +239,6 @@ export const CITY_GUIDES: Record<string, CityGuideData> = {
     legalFramingIntro:
       "The Metro Nashville government runs plenty locally, but debt settlement isn't among it — including the new registration law described below, which comes entirely from the State of Tennessee.",
     localResources: [
-      {
-        name: "Legal Aid Society of Middle Tennessee and the Cumberlands",
-        url: "https://las.org/",
-        note: "Nonprofit legal aid organization with a Nashville office, serving Davidson County and 47 other counties across Middle Tennessee and the Cumberland Plateau.",
-      },
       {
         name: TENNESSEE_DEBT_LAW.attorneyGeneralName,
         url: TENNESSEE_DEBT_LAW.attorneyGeneralUrl,
@@ -288,8 +268,8 @@ export const CITY_GUIDES: Record<string, CityGuideData> = {
         a: "We can't quantify how common any single cause is without reliable local data, but rising housing costs outpacing wage growth is a well-documented regional trend, and using credit cards to bridge a monthly shortfall between income and rent is a widely recognized pattern in fast-growing metro areas generally, not specific to any one person's situation.",
       },
       {
-        q: "Where can I get free legal help in Davidson County for a debt lawsuit?",
-        a: "The Legal Aid Society of Middle Tennessee and the Cumberlands operates a Nashville office and serves Davidson County among many others in the region. WeHelpFinance is not affiliated with this organization; it is listed as a verified, real local resource, not a referral relationship.",
+        q: "Where can I get free help in Davidson County for a debt lawsuit?",
+        a: "WeHelpFinance is not a law firm and does not provide legal representation. If you have been sued, respond by the court's deadline and consider a licensed consumer attorney for the lawsuit itself. Our debt specialists can review the rest of your debts and your options with you for free.",
       },
       {
         q: "Does Tennessee's wage garnishment law protect Nashville workers the same as the rest of the state?",
@@ -316,11 +296,6 @@ export const CITY_GUIDES: Record<string, CityGuideData> = {
     legalFramingIntro:
       "Shelby County and the City of Memphis don't have their own debt-settlement rules — the entire legal and regulatory framework below, including the state's new registration law, is set at the state level in Tennessee, not by local ordinance.",
     localResources: [
-      {
-        name: "Memphis Area Legal Services",
-        url: "https://malsi.org/",
-        note: "Nonprofit provider of free civil legal representation for income-eligible residents of Shelby, Fayette, Tipton, and Lauderdale Counties.",
-      },
       {
         name: TENNESSEE_DEBT_LAW.attorneyGeneralName,
         url: TENNESSEE_DEBT_LAW.attorneyGeneralUrl,
@@ -350,8 +325,8 @@ export const CITY_GUIDES: Record<string, CityGuideData> = {
         a: "There's no formal eligibility rule tied to occupation or shift structure. What matters more is the total unsecured debt amount and whether income, however it's structured, can support a program's payment schedule — which is a numbers conversation best had directly with a specialist or nonprofit credit counselor rather than answered generally here.",
       },
       {
-        q: "Where can I get free legal help in Shelby County for a debt collection lawsuit?",
-        a: "Memphis Area Legal Services provides free civil legal representation to income-eligible residents of Shelby County and several surrounding counties. WeHelpFinance is not affiliated with Memphis Area Legal Services; it's listed as a verified, real local resource, not a referral relationship.",
+        q: "Where can I get free help in Shelby County for a debt collection lawsuit?",
+        a: "WeHelpFinance is not a law firm and does not provide legal representation. If you have been sued, respond by the court's deadline and consider a licensed consumer attorney for the lawsuit itself. Our debt specialists can review the rest of your debts and your options with you for free.",
       },
       {
         q: "Does Memphis have higher debt-collection activity than other Tennessee cities?",

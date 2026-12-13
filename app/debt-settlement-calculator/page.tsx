@@ -257,30 +257,18 @@ export default function Page() {
           <h2>Know the rules before you enroll</h2>
           <p>
             Three government resources are worth ten minutes of your time. The{" "}
-            <a
-              href="https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               FTC's Telemarketing Sales Rule
-            </a>{" "}
+            </span>{" "}
             makes it illegal for debt relief companies to charge fees before they actually settle
             a debt — any company demanding money upfront is your signal to walk away. The{" "}
-            <a
-              href="https://www.consumerfinance.gov/consumer-tools/debt-collection/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               CFPB's debt collection resources
-            </a>{" "}
+            </span>{" "}
             explain what collectors can and cannot do while you're in a program. And{" "}
-            <a
-              href="https://www.irs.gov/taxtopics/tc431"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               IRS Topic 431 — Canceled Debt
-            </a>{" "}
+            </span>{" "}
             covers when forgiven debt counts as income and how the insolvency exception works.
           </p>
         </div>

@@ -61,9 +61,9 @@ function ChartCaption({
       <p className="mt-1">
         Source:{" "}
         {sourceUrl ? (
-          <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">
+          <span>
             {source}
-          </a>
+          </span>
         ) : (
           source
         )}

@@ -48,7 +48,7 @@ const FAQS = [
   },
   {
     q: "Can a debt collector sue me — and what happens if I ignore a lawsuit?",
-    a: "Yes, creditors and collectors can sue over unpaid debts within your state's time limits, and ignoring the papers is the one response that reliably makes things worse: missing the court deadline typically produces a default judgment, which can unlock stronger collection tools like wage garnishment or bank levies depending on your state. If you're served, read everything, note the response deadline, and get case-specific help — a consumer attorney or your state's legal-aid program. Many consumer attorneys offer free consultations, and showing up (even just to respond) preserves defenses that silence forfeits.",
+    a: "Yes, creditors and collectors can sue over unpaid debts within your state's time limits, and ignoring the papers is the one response that reliably makes things worse: missing the court deadline typically produces a default judgment, which can unlock stronger collection tools like wage garnishment or bank levies depending on your state. If you're served, read everything, note the response deadline, and get case-specific help from a consumer attorney, or talk to our debt specialists for free about your options, and showing up (even just to respond) preserves defenses that silence forfeits.",
   },
   {
     q: "How long can a debt be collected? What is the statute of limitations on debt?",
@@ -320,8 +320,8 @@ export default function Page() {
           <p>
             None of what follows is legal advice — it&rsquo;s the general federal landscape,
             and state laws frequently add more. For anything case-specific, especially a
-            lawsuit, a licensed consumer attorney or your state&rsquo;s legal-aid program is
-            the right resource. With that said, the baseline every consumer should know:
+            lawsuit, a licensed consumer attorney is the right resource, and our debt
+            specialists can review your options for free. With that said, the baseline every consumer should know:
           </p>
 
           <h3>The FDCPA: rules for third-party collectors</h3>
@@ -546,7 +546,7 @@ export default function Page() {
             <li><strong>Move contested debts to paper.</strong> Validation requests for any collector, disputes for any inaccuracy — written, copied, dated.</li>
             <li><strong>Learn your two numbers.</strong> Your exact <Link href="/financial-tools/dti-calculator">DTI</Link> and your real monthly margin from the <Link href="/financial-tools/budget-planner">Budget Planner</Link> — every option is priced in those two currencies.</li>
             <li><strong>Compare before committing.</strong> Run the <Link href="/financial-tools/debt-freedom-planner">Debt Freedom Planner</Link> and the <Link href="/financial-tools/debt-solutions-comparison">Debt Solutions Comparison</Link>; take the printable summaries into any consultation.</li>
-            <li><strong>Escalate the legal pieces to licensed help.</strong> Lawsuits, judgments, garnishment questions, and anything statute-of-limitations-shaped go to a consumer attorney or your state legal-aid program — early, not eventually.</li>
+            <li><strong>Escalate the legal pieces to licensed help.</strong> Lawsuits, judgments, garnishment questions, and anything statute-of-limitations-shaped go to a consumer attorney early, not eventually. Our debt specialists can review the rest of your debts for free.</li>
           </ol>
 
           <p>
@@ -599,26 +599,26 @@ export default function Page() {
           <h2>Authoritative references</h2>
           <p>
             The CFPB&rsquo;s{" "}
-            <a href="https://www.consumerfinance.gov/consumer-tools/debt-collection/" target="_blank" rel="noopener noreferrer">
+            <span>
               debt collection resource center
-            </a>{" "}
+            </span>{" "}
             covers your federal rights, validation, and sample letters. The FTC&rsquo;s{" "}
-            <a href="https://consumer.ftc.gov/articles/debt-collection-faqs" target="_blank" rel="noopener noreferrer">
+            <span>
               Debt Collection FAQs
-            </a>{" "}
+            </span>{" "}
             explain the FDCPA in consumer language, and its{" "}
-            <a href="https://consumer.ftc.gov/articles/how-get-out-debt" target="_blank" rel="noopener noreferrer">
+            <span>
               How to Get Out of Debt
-            </a>{" "}
+            </span>{" "}
             guide covers settlement protections including the advance-fee rules. Your free
             official credit reports live at{" "}
-            <a href="https://www.annualcreditreport.com" target="_blank" rel="noopener noreferrer">
+            <span>
               AnnualCreditReport.com
-            </a>
+            </span>
             , and the CFPB&rsquo;s{" "}
-            <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/" target="_blank" rel="noopener noreferrer">
+            <span>
               debt-to-income explainer
-            </a>{" "}
+            </span>{" "}
             covers the ratio this wizard estimates.
           </p>
         </div>

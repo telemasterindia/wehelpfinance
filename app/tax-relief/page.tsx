@@ -344,22 +344,14 @@ export default function TaxReliefPage() {
           <h2>Your Rights as a Taxpayer</h2>
           <p>
             The IRS{" "}
-            <a
-              href="https://www.irs.gov/taxpayer-bill-of-rights"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               Taxpayer Bill of Rights
-            </a>{" "}
+            </span>{" "}
             protects taxpayers throughout the process. You can also review
             official details on{" "}
-            <a
-              href="https://www.irs.gov/payments/offer-in-compromise"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               Offers in Compromise at IRS.gov
-            </a>
+            </span>
             .
           </p>
         </Content>

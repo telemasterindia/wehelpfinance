@@ -19,6 +19,56 @@ export type BlogArticle = {
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
+    slug: "debt-help-for-seniors",
+    title: "Debt Help for Seniors: Protect Your Social Security and Get Out of Debt",
+    excerpt:
+      "A plain-language guide for seniors with debt: what collectors can and can't take, how to stop the calls, and safer ways to get out of debt in retirement.",
+    category: "Debt Relief",
+    date: "2026-12-13",
+    readingTime: 16,
+    featured: true,
+  },
+  {
+    slug: "taxes-on-settled-debt-1099-c",
+    title: "Do You Pay Taxes on Settled Debt? Form 1099-C and the Insolvency Exclusion",
+    excerpt:
+      "Settled a debt for less than you owed? The IRS usually counts the forgiven part as income. Here's how Form 1099-C and the insolvency exclusion work.",
+    category: "Debt Relief",
+    date: "2026-12-12",
+    readingTime: 9,
+    featured: true,
+  },
+  {
+    slug: "debt-settlement-credit-score",
+    title: "How Debt Settlement Affects Your Credit Score (and for How Long)",
+    excerpt:
+      "Debt settlement lowers your credit score, mostly through the missed payments before it. Here's how settled accounts are reported and how long they stay.",
+    category: "Debt Relief",
+    date: "2026-12-12",
+    readingTime: 8,
+    featured: true,
+  },
+  {
+    slug: "debt-management-plan-vs-debt-settlement",
+    title: "Debt Management Plan vs. Debt Settlement: Which One Fits Your Situation?",
+    excerpt:
+      "A debt management plan repays everything you owe at better terms; debt settlement tries to pay less. How they compare on cost, credit, taxes and time.",
+    category: "Debt Relief",
+    date: "2026-12-12",
+    readingTime: 9,
+    featured: true,
+  },
+  {
+    slug: "credit-card-hardship-program",
+    title: "Credit Card Hardship Programs: What They Are and How to Ask for One",
+    excerpt:
+      "Many card issuers can lower your rate, payment or fees during a hardship, but few advertise it. What these plans include and what to say when you call.",
+    category: "Debt Relief",
+    date: "2026-12-12",
+    readingTime: 8,
+    featured: true,
+  },
+  {
     slug: "minimum-credit-card-payment-debt",
     title: "Why Making the Minimum Credit-Card Payment Can Keep You in Debt for Years",
     excerpt:

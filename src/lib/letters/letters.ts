@@ -2,7 +2,7 @@
 //
 // Letter Generator — templates and builders (Dec 2026).
 //
-// Six consumer letters, written in plain English and modeled on the
+// Nine consumer letters, written in plain English and modeled on the
 // structure of the CFPB's public sample letters for debt collection. Each
 // definition is pure data plus a `build()` function that turns the
 // visitor's answers into letter text. Nothing here stores or transmits
@@ -177,7 +177,7 @@ const debtValidation: LetterDef = {
     },
     {
       q: "Is this legal advice?",
-      a: "No. This is an educational template based on the structure of CFPB sample letters. WeHelpFinance is not a law firm. For a lawsuit, wage garnishment, or a debt that may be past the statute of limitations, consider a licensed attorney in your state or a legal aid office.",
+      a: "No. This is an educational template based on the structure of CFPB sample letters. WeHelpFinance is not a law firm. For a lawsuit, wage garnishment, or a debt that may be past the statute of limitations, consider a licensed attorney in your state, or get a free debt review from our team.",
     },
   ],
   build: (v) => {
@@ -399,7 +399,7 @@ const settlementOffer: LetterDef = {
     "You want the terms on paper before any money changes hands.",
   ],
   beforeYouSend: [
-    "If the debt may be past your state's statute of limitations, talk to a legal aid office or attorney first. In some states, a payment or a written acknowledgment can restart the clock.",
+    "If the debt may be past your state's statute of limitations, talk to an attorney or our debt specialists first. In some states, a payment or a written acknowledgment can restart the clock.",
     "Never pay until you have a signed, written agreement that states the amount and that it resolves the account.",
     "Forgiven debt of $600 or more may be reported to the IRS on Form 1099-C and may be taxable, depending on your situation.",
     "Pay in a traceable way, like a cashier's check or a one-time payment you control — avoid giving ongoing access to your bank account.",
@@ -597,6 +597,250 @@ const paidInFull: LetterDef = {
   },
 };
 
+// ─── Letter 7: Stop contact (cease communication) ───────────────────────────
+
+const stopContact: LetterDef = {
+  slug: "stop-contact",
+  name: "Stop-Contact Letter",
+  recipientLabel: "Debt collector",
+  metaTitle: "Free Cease Communication (Stop-Contact) Letter to a Debt Collector | WeHelpFinance",
+  metaDescription:
+    "Tell a debt collector in writing to stop contacting you, or to contact you only by mail. Free cease communication letter generator — nothing is stored.",
+  summary: "Tell a debt collector to stop contacting you, or to use mail only.",
+  intro:
+    "Under the federal Fair Debt Collection Practices Act, you can tell a third-party debt collector in writing to stop contacting you. After the collector receives your letter, it generally may contact you only to say it is stopping, or to tell you about a specific action it may take, such as filing a lawsuit. You can also choose a softer option: ask the collector to stop calling and contact you only by mail. Stopping contact does not erase a debt you owe.",
+  whenToUse: [
+    "A collection agency or debt buyer keeps calling you.",
+    "Calls are causing stress, or you can't talk during the day.",
+    "You'd rather handle everything on paper.",
+  ],
+  beforeYouSend: [
+    "This letter is for third-party debt collectors. Your original bank or card company is not covered by the same rule; to stop its automated calls and texts, use the Stop-Robocalls letter and the opt-out method it gives you.",
+    "Keep reading your mail. If you are sued, court papers can still arrive, and you must respond by the deadline.",
+    "If you want the debt verified, send a debt validation letter too, ideally within 30 days of the collector's first notice.",
+    "Keep a copy and proof of mailing. Write down any call you get after they receive it.",
+  ],
+  fields: [
+    {
+      key: "scope",
+      label: "What do you want?",
+      type: "select",
+      required: true,
+      defaultValue: "all",
+      options: [
+        { value: "all", label: "Stop all contact about this debt" },
+        { value: "mail", label: "Stop calling — contact me only by mail" },
+      ],
+    },
+    { key: "amountClaimed", label: "Amount they say you owe (optional)", type: "money", placeholder: "e.g. 1,900" },
+    {
+      key: "options",
+      label: "Also include",
+      type: "checks",
+      defaultValue: ["third-parties"],
+      options: [
+        { value: "third-parties", label: "Ask them not to contact my family, neighbors, or employer about this debt" },
+        { value: "disputed", label: "Say that I dispute this debt" },
+      ],
+    },
+  ],
+  faqs: [
+    {
+      q: "Does a stop-contact letter make the debt go away?",
+      a: "No. It stops most contact from a third-party debt collector, but the debt still exists. The collector, or the creditor, may still decide to file a lawsuit. If you are sued, respond to the court papers by the deadline.",
+    },
+    {
+      q: "Can I ask them to only stop calling?",
+      a: "Yes. Choose \"contact me only by mail.\" Under the federal debt collection rules, you can tell a collector not to use a particular way of contacting you, such as phone calls.",
+    },
+    {
+      q: "What if they keep calling after they get my letter?",
+      a: "Write down each call: date, time, and who called. You can file a complaint with the CFPB and your state attorney general, and a consumer attorney can tell you whether you have a claim under the FDCPA.",
+    },
+    {
+      q: "Does this work with my credit card company?",
+      a: "The federal stop-contact right applies to third-party debt collectors, not the original creditor. Some states extend similar rules to creditors. For automated calls and texts from your bank, use the Stop-Robocalls letter.",
+    },
+  ],
+  build: (v) => {
+    const mailOnly = str(v, "scope") === "mail";
+    const amount = formatMoney(str(v, "amountClaimed"));
+    const opts = list(v, "options");
+    return paragraphs(
+      header(v, today()),
+      "To whom it may concern:",
+      `I am writing about the debt you are trying to collect on the account referenced above${amount ? `, in the amount of ${amount}` : ""}.`,
+      mailOnly
+        ? "Please stop calling me about this debt. Do not contact me by telephone, text message, or email. If you need to communicate with me about this debt, please do so only by mail at the address above."
+        : "Under the Fair Debt Collection Practices Act (15 U.S.C. § 1692c(c)), I am asking you to stop all communication with me about this debt. Please do not contact me by telephone, text message, email, mail, or in person, except as the law allows to tell me that you are stopping collection efforts or that you or the creditor may take a specific action.",
+      opts.includes("third-parties") &&
+        "Please do not contact my family members, neighbors, or employer about this debt.",
+      opts.includes("disputed") &&
+        "I also dispute this debt. If you report it to any credit reporting agency, please report it as disputed by me.",
+      "This letter is not an acknowledgment that I owe this debt.",
+    ) + "\n" + signOff(v);
+  },
+};
+
+// ─── Letter 8: Judgment-proof (protected income) notice ─────────────────────
+
+const PROTECTED_INCOME = [
+  { value: "ss", label: "Social Security" },
+  { value: "ssi", label: "Supplemental Security Income (SSI)" },
+  { value: "va", label: "Veterans (VA) benefits" },
+  { value: "fed-pension", label: "Federal or railroad retirement benefits" },
+  { value: "pension", label: "A retirement pension" },
+  { value: "disability", label: "Disability benefits" },
+];
+
+const judgmentProof: LetterDef = {
+  slug: "judgment-proof",
+  name: "Judgment-Proof Letter",
+  recipientLabel: "Creditor or collector",
+  metaTitle: "Free Judgment-Proof Letter (Protected Income Notice) | WeHelpFinance",
+  metaDescription:
+    "Tell a collector your only income is protected, like Social Security or VA benefits, and ask them to stop. Free judgment-proof letter generator.",
+  summary: "Tell a collector your income is protected, like Social Security, and ask them to stop.",
+  intro:
+    "Federal law protects Social Security, SSI, VA benefits, and certain other federal benefits from ordinary debt collectors. If those benefits are your only income and you have no property a collector could take, you may be \"judgment-proof\": even if a collector sued and won, it usually could not collect. This letter explains your situation and asks the collector to stop. It does not erase the debt.",
+  whenToUse: [
+    "Your only income is Social Security, SSI, VA benefits, or a pension.",
+    "You don't have savings or property beyond the basics your state protects.",
+    "Collectors keep contacting you about debts you cannot pay.",
+  ],
+  beforeYouSend: [
+    "Only send this if it is true. Check the Am I Protected? tool first, and talk to our debt specialists for free if you are not sure.",
+    "Keep your benefits in a bank account by direct deposit, and don't mix other money into it. That makes the protection easier to apply.",
+    "Don't include your bank name, account numbers, or Social Security number.",
+    "If you are sued anyway, still respond to the court papers by the deadline, and tell the court your income is protected.",
+  ],
+  fields: [
+    { key: "income", label: "Your income comes only from", type: "checks", required: true, options: PROTECTED_INCOME },
+    {
+      key: "options",
+      label: "Also include",
+      type: "checks",
+      defaultValue: ["no-assets", "stop"],
+      options: [
+        { value: "no-assets", label: "I don't own property or savings that a creditor could take" },
+        { value: "stop", label: "Ask them to stop contacting me (debt collectors must honor this)" },
+        { value: "close", label: "Ask them to close the account and stop collection" },
+      ],
+    },
+    { key: "details", label: "Anything else to explain (optional)", type: "textarea", placeholder: "e.g. I am 78 and live on a fixed income." },
+  ],
+  faqs: [
+    {
+      q: "What does \"judgment-proof\" mean?",
+      a: "It means that even if a creditor sued you and won, it would have little or nothing it could legally collect, because your income and property are protected. Many older adults whose only income is Social Security or VA benefits are in this position.",
+    },
+    {
+      q: "Can a debt collector take my Social Security?",
+      a: "Ordinary debt collectors cannot take Social Security, SSI, or VA benefits. If a collector gets a court order against your bank account, the bank must automatically protect up to two months of federal benefits that were direct deposited. Different rules apply to federal debts like taxes and federal student loans, and to child support.",
+    },
+    {
+      q: "Will this letter stop all collection?",
+      a: "Not always. Some collectors stop when they see there is nothing to collect. A third-party debt collector must stop contacting you if you ask in writing, but the creditor could still decide to sue. If you are sued, respond on time.",
+    },
+    {
+      q: "Is this legal advice?",
+      a: "No. This is an educational template. WeHelpFinance is not a law firm. What is protected depends on federal law and your state's law, so talk to our debt specialists for free if you are unsure.",
+    },
+  ],
+  build: (v) => {
+    const inc = list(v, "income")
+      .map((r) => PROTECTED_INCOME.find((x) => x.value === r)?.label)
+      .filter(Boolean) as string[];
+    const incText =
+      inc.length === 0
+        ? blank("Your protected income")
+        : inc.length === 1
+          ? inc[0]
+          : `${inc.slice(0, -1).join(", ")} and ${inc[inc.length - 1]}`;
+    const opts = list(v, "options");
+    const details = str(v, "details");
+    return paragraphs(
+      header(v, today()),
+      "To whom it may concern:",
+      "I am writing about the account referenced above. I want to let you know about my financial situation.",
+      `My only source of income is ${incText}. Federal law, including 42 U.S.C. § 407 and 38 U.S.C. § 5301, protects these benefits from collection by ordinary creditors and debt collectors.`,
+      opts.includes("no-assets") &&
+        "I do not own property, savings, or other assets that are not protected from collection under federal and state law.",
+      details,
+      "Because of this, I am not able to pay this debt, and any attempt to collect from my protected income would not be permitted.",
+      opts.includes("close") &&
+        "I ask that you close this account and stop all collection activity.",
+      opts.includes("stop") &&
+        "Under the Fair Debt Collection Practices Act (15 U.S.C. § 1692c(c)), I also ask that you stop all communication with me about this debt, except as the law allows.",
+      "This letter is not an acknowledgment that I owe this debt.",
+    ) + "\n" + signOff(v);
+  },
+};
+
+// ─── Letter 9: Stop robocalls (revoke consent) ──────────────────────────────
+
+const stopRobocalls: LetterDef = {
+  slug: "stop-robocalls",
+  name: "Stop-Robocalls Letter",
+  recipientLabel: "Creditor",
+  metaTitle: "Free Letter to Stop Robocalls and Texts From a Creditor (Revoke Consent) | WeHelpFinance",
+  metaDescription:
+    "Withdraw your consent to autodialed or prerecorded calls and texts from a bank, card company, or lender. Free revoke-consent letter generator.",
+  summary: "Withdraw consent to autodialed or prerecorded calls and texts from your bank or lender.",
+  intro:
+    "Banks, card companies, and lenders often use automated dialers and prerecorded messages. Under the Telephone Consumer Protection Act, you can withdraw the consent that lets them use those systems to call or text your cell phone. Since November 2026, FCC rules let a company name specific ways to opt out, such as replying STOP or using a key-press option on the call. Use their method too, and send this letter as your written record.",
+  whenToUse: [
+    "Your bank, card company, or lender keeps calling or texting your cell phone.",
+    "The calls are automated, prerecorded, or come from an autodialer.",
+    "The debt is still with the original company, not a collection agency.",
+  ],
+  beforeYouSend: [
+    "Also use the opt-out method the company gives you: reply STOP to a text, or use the key-press opt-out on a call. If the company named an exclusive opt-out method, a letter alone may not be enough.",
+    "This letter covers automated and prerecorded calls and texts. A person calling by hand is treated differently.",
+    "For a collection agency, use the Stop-Contact letter instead.",
+    "Keep a copy, and write down any automated calls you get afterward.",
+  ],
+  fields: [
+    { key: "phones", label: "Phone number(s) they call", type: "text", required: true, placeholder: "e.g. (555) 123-4567" },
+    {
+      key: "options",
+      label: "Also include",
+      type: "checks",
+      defaultValue: ["mail"],
+      options: [
+        { value: "mail", label: "Ask them to contact me by mail instead" },
+        { value: "remove", label: "Ask them to remove my phone number from their records" },
+      ],
+    },
+  ],
+  faqs: [
+    {
+      q: "Is a letter enough to stop robocalls?",
+      a: "Use both. Under the FCC's updated rules (effective November 2026), a company may designate specific opt-out methods, such as replying STOP or a key-press option on the call. If it does, use that method. The letter gives you a written record of the date you withdrew consent.",
+    },
+    {
+      q: "Does the Do Not Call Registry stop debt calls?",
+      a: "No. The National Do Not Call Registry is for sales calls. It does not stop calls about a debt you have with a company. Withdrawing consent to automated calls, as this letter does, is a different tool.",
+    },
+    {
+      q: "Will they still contact me?",
+      a: "They may still write to you, and a person may still call by hand. Withdrawing consent covers autodialed and prerecorded calls and texts to your phone.",
+    },
+  ],
+  build: (v) => {
+    const opts = list(v, "options");
+    return paragraphs(
+      header(v, today()),
+      "To whom it may concern:",
+      `I withdraw any consent I may have given you, or anyone acting for you, to call or text me using an automatic telephone dialing system, an artificial or prerecorded voice, or automated text messages. This applies to the following phone number(s): ${str(v, "phones") || blank("Phone numbers")}.`,
+      "This withdrawal of consent applies to calls and texts about the account referenced above and any other account I have with you. It takes effect as soon as you receive this letter.",
+      opts.includes("mail") && "If you need to contact me, please do so by mail at the address above.",
+      opts.includes("remove") && "Please remove these phone numbers from your records and from any automated calling or texting lists.",
+      "I am keeping a record of any calls or texts I receive after the date of this letter.",
+    ) + "\n" + signOff(v);
+  },
+};
+
 export const LETTERS: LetterDef[] = [
   debtValidation,
   collectionDispute,
@@ -604,6 +848,9 @@ export const LETTERS: LetterDef[] = [
   settlementOffer,
   settlementConfirmation,
   paidInFull,
+  stopContact,
+  judgmentProof,
+  stopRobocalls,
 ];
 
 export const LETTER_SLUGS = LETTERS.map((l) => l.slug);

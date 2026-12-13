@@ -278,19 +278,19 @@ export default function Page() {
           <h2>Authoritative references</h2>
           <p>
             The CFPB&rsquo;s{" "}
-            <a href="https://www.consumerfinance.gov/ask-cfpb/what-are-some-tips-for-paying-down-debt-en-1913/" target="_blank" rel="noopener noreferrer">
+            <span>
               guidance on paying down debt
-            </a>{" "}
+            </span>{" "}
             covers the snowball and avalanche approaches this planner prices. The FTC&rsquo;s{" "}
-            <a href="https://consumer.ftc.gov/articles/how-get-out-debt" target="_blank" rel="noopener noreferrer">
+            <span>
               How to Get Out of Debt
-            </a>{" "}
+            </span>{" "}
             explains the consumer protections around settlement — including the advance-fee
             rule our settlement math assumes. And for the ratio half the goals here optimize,
             the CFPB&rsquo;s{" "}
-            <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/" target="_blank" rel="noopener noreferrer">
+            <span>
               debt-to-income explainer
-            </a>{" "}
+            </span>{" "}
             covers the DTI every strategy row reports.
           </p>
         </div>
