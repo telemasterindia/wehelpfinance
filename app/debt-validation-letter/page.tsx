@@ -454,8 +454,8 @@ Tracking Number: [USPS Tracking Number]`}
         some states a payment can restart the clock, and if you are ever served
         with a lawsuit you generally must respond and raise the expired
         limitations period as a defense. For time-sensitive or legal questions,
-        consider a licensed attorney in your state or a legal aid
-        organization.
+        consider a licensed attorney in your state, or get a free debt
+        review from our team.
       </p>
       <p>
         <strong>Your overall financial situation:</strong> A validated

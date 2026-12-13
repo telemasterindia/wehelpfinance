@@ -431,8 +431,8 @@ function Content() {
         acknowledgment can restart the clock, so check your state&apos;s rules
         before paying anything. If you are ever served with a lawsuit, respond
         by the deadline — an expired limitations period is a defense you
-        generally have to raise. A consumer attorney or legal aid office can
-        help.
+        generally have to raise. A consumer attorney can help, and our debt
+        specialists can review your options for free.
       </p>
       <p>
         <strong>

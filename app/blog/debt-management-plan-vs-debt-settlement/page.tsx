@@ -393,40 +393,24 @@ function Content() {
       <h2 id="sources">Sources</h2>
       <ul>
         <li>
-          <a
-            href="https://consumer.ftc.gov/articles/how-get-out-debt"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <span>
             FTC, How To Get Out of Debt
-          </a>
+          </span>
         </li>
         <li>
-          <a
-            href="https://ftc.gov/business-guidance/resources/debt-relief-services-telemarketing-sales-rule-guide-business"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <span>
             FTC, Debt Relief Services &amp; the Telemarketing Sales Rule
-          </a>
+          </span>
         </li>
         <li>
-          <a
-            href="https://www.consumerfinance.gov/ask-cfpb/how-does-a-debt-management-plan-work-en-1449/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <span>
             CFPB, How does a debt management plan work?
-          </a>
+          </span>
         </li>
         <li>
-          <a
-            href="https://www.consumerfinance.gov/ask-cfpb/what-is-debt-settlement-en-1449/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <span>
             CFPB, What is debt settlement / relief?
-          </a>
+          </span>
         </li>
       </ul>
     </>

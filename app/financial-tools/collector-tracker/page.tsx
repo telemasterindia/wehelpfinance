@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "Why should I keep a log of debt collector calls?",
-    a: "A written record of dates, times, and what was said is the best evidence if a collector breaks the rules. Attorneys, legal aid offices, and the CFPB all ask for it. Without a log, it is your word against theirs.",
+    a: "A written record of dates, times, and what was said is the best evidence if a collector breaks the rules. Attorneys, regulators and our own debt specialists all ask for it. Without a log, it is your word against theirs.",
   },
   {
     q: "What does the tracker flag?",
@@ -98,7 +98,7 @@ export default function Page() {
           </nav>
           <h1>Keep every debt collector, call and letter in one place</h1>
           <p className="mt-4 max-w-3xl text-xl leading-relaxed text-muted-foreground">
-            Log each call as it happens, keep each collector's details, and record the letters you mail with tracking and delivery dates. The tracker flags calls that may break federal collection rules, so you have a clear record for legal aid or a complaint.
+            Log each call as it happens, keep each collector's details, and record the letters you mail with tracking and delivery dates. The tracker flags calls that may break federal collection rules, so you have a clear record to share with our debt specialists or include in a complaint.
           </p>
           <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
             {["Free, no sign-up", "Saved only on this device", "Download or print your record"].map((b) => (
@@ -121,8 +121,8 @@ export default function Page() {
             <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
             <p>
               <strong>Educational tool, not legal advice.</strong> WeHelpFinance is not a law firm. Automatic flags follow federal rules; state laws may add more. If you have
-              been sued or a collector may have broken the law, talk to a consumer attorney or a free legal aid office (
-              <a href="https://www.lawhelp.org" target="_blank" rel="noopener noreferrer" className="font-semibold underline">LawHelp.org</a>).
+              been sued or a collector may have broken the law,{" "}
+              <Link href="/get-help" className="font-semibold underline">talk to our team</Link>.
             </p>
           </div>
         </section>

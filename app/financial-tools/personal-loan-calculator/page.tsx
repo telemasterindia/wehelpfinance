@@ -351,32 +351,20 @@ export default function Page() {
           <h2>Authoritative references</h2>
           <p>
             The CFPB&rsquo;s plain-English explainer,{" "}
-            <a
-              href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-personal-installment-loan-en-2114/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               &ldquo;What is a personal installment loan?&rdquo;
-            </a>
+            </span>
             , covers how these loans are structured and what to check before
             signing. For market-level rates, the Federal Reserve&rsquo;s{" "}
-            <a
-              href="https://www.federalreserve.gov/releases/g19/current/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               G.19 Consumer Credit release
-            </a>{" "}
+            </span>{" "}
             publishes the average rate on 24-month personal loans each quarter —
             a useful sanity check against any quote. And because this page
             compares loans with settlement, the FTC&rsquo;s{" "}
-            <a
-              href="https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               Telemarketing Sales Rule guidance
-            </a>{" "}
+            </span>{" "}
             documents the advance-fee ban our settlement math assumes:
             settlement fees are collectible only after a debt actually settles.
           </p>

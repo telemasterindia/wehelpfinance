@@ -8,7 +8,7 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
-import { FileText, Printer, ShieldAlert } from "lucide-react";
+import { FileText, Printer } from "lucide-react";
 import { US_STATES } from "@/lib/calculators/usStates";
 import {
   INCOME_OPTIONS,
@@ -282,24 +282,12 @@ export function AssetProtectionChecker() {
             </section>
           )}
 
-          <section className="mt-6 flex gap-3 rounded-3xl border-2 border-destructive/40 bg-destructive/5 p-6">
-            <ShieldAlert className="mt-1 h-7 w-7 shrink-0 text-destructive" aria-hidden="true" />
-            <div>
-              <h3 className="font-display text-2xl text-foreground">Don&rsquo;t move your things to protect them</h3>
-              <p className="mt-2 text-lg leading-relaxed text-foreground/90">
-                Moving money or property to family, a trust or an LLC after you have debt can be reversed by a court,
-                can remove protection you already have (like your home&rsquo;s), and can hurt Medicaid eligibility. Your
-                best protection is usually what the law already gives you.
-              </p>
-            </div>
-          </section>
-
           {(result.counts.risk > 0 || result.counts.check > 0) && (
             <p className="mt-6 text-lg text-foreground">
-              Want a clear answer for {stateName || "your state"}? Free legal aid can check your exact protections:{" "}
-              <a href="https://www.lawhelp.org" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline">
-                LawHelp.org
-              </a>
+              Want a clear answer for {stateName || "your state"}? Our team can go over your situation with you:{" "}
+              <Link href="/get-help" className="font-semibold text-primary underline">
+                talk to us
+              </Link>
               .
             </p>
           )}

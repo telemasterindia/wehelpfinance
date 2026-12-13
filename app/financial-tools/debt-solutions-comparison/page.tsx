@@ -249,16 +249,13 @@ export default function Page() {
           <h2>Know the rules that protect you</h2>
           <p>
             Three references are worth ten minutes before choosing anything. The{" "}
-            <a href="https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule"
-              target="_blank" rel="noopener noreferrer">FTC's Telemarketing Sales Rule</a>{" "}
+            <span>FTC's Telemarketing Sales Rule</span>{" "}
             makes advance fees for debt settlement illegal — any company charging before it settles
             is your signal to leave. The{" "}
-            <a href="https://www.consumerfinance.gov/consumer-tools/debt-collection/"
-              target="_blank" rel="noopener noreferrer">CFPB's debt collection resources</a>{" "}
+            <span>CFPB's debt collection resources</span>{" "}
             explain what collectors can and can't do while you're deciding. And the federal courts'
             own{" "}
-            <a href="https://www.uscourts.gov/services-forms/bankruptcy/bankruptcy-basics"
-              target="_blank" rel="noopener noreferrer">Bankruptcy Basics</a>{" "}
+            <span>Bankruptcy Basics</span>{" "}
             is the calm, sales-free explanation of Chapters 7 and 13 that this page's education is
             aligned with.
           </p>

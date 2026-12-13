@@ -54,7 +54,7 @@ const FAQS = [
   },
   {
     q: "Does New York have any special debt collection protections?",
-    a: "Yes. New York supplements the federal FDCPA with state-level debt collection protections. New York's shorter 3-year statute of limitations is itself a significant protection. New York also has strong legal aid and consumer protection infrastructure in New York City for residents who need legal assistance with debt collection issues.",
+    a: "Yes. New York supplements the federal FDCPA with state-level debt collection protections. New York's shorter 3-year statute of limitations is itself a significant protection. Our debt specialists can go over your options with you for free.",
   },
 ];
 

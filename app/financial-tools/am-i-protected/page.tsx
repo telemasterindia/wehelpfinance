@@ -32,7 +32,7 @@ const FAQS = [
   },
   {
     q: "Can a creditor take my house?",
-    a: "Every state protects some equity in your main home through a \"homestead exemption,\" but the amount varies widely. A few states, including Florida and Texas, protect the home's full value within acreage limits. Others protect a set dollar amount. Mortgage lenders and tax authorities follow different rules. Free legal aid can tell you your state's amount.",
+    a: "Every state protects some equity in your main home through a \"homestead exemption,\" but the amount varies widely. A few states, including Florida and Texas, protect the home's full value within acreage limits. Others protect a set dollar amount. Mortgage lenders and tax authorities follow different rules. Our debt specialists can go over your state's rules with you for free.",
   },
   {
     q: "Should I move my assets into a trust or LLC?",
@@ -40,7 +40,7 @@ const FAQS = [
   },
   {
     q: "Are these results guaranteed?",
-    a: "No. This checker gives general information based on federal rules and broad state patterns. Exact protections depend on your state's law and your situation. Talk to a free legal aid office for a clear answer.",
+    a: "No. This checker gives general information based on federal rules and broad state patterns. Exact protections depend on your state's law and your situation. Talk to our debt specialists for free about your situation.",
   },
 ];
 

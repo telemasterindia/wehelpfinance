@@ -143,7 +143,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <strong>Educational template, not legal advice.</strong> WeHelpFinance is not a law firm.
             Check that every statement in the letter is true for your situation before you send it.
             If you have been sued, face wage garnishment, or the debt may be past your state&apos;s
-            statute of limitations, consider talking to a licensed attorney or a legal aid office.
+            statute of limitations, consider a licensed attorney, or get a free debt review from our team.
           </p>
         </div>
         <LetterGenerator slug={def.slug} />
@@ -174,13 +174,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <p className="mt-6 max-w-3xl text-sm text-muted-foreground">
           The debt collection letters here follow the structure of the Consumer Financial Protection
           Bureau&apos;s{" "}
-          <a
-            href="https://www.consumerfinance.gov/about-us/blog/debtcollection/"
-            className="text-primary underline"
-            rel="noopener"
-          >
+          <span className="text-primary">
             sample letters for responding to debt collectors
-          </a>
+          </span>
           , written in our own words. Last reviewed December 12, 2026.
         </p>
       </section>

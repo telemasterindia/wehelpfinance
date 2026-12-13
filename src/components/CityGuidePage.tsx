@@ -166,9 +166,9 @@ export function CityGuidePage({ city, faqs }: { city: CityGuideData; faqs: FAQIt
           a telemarketed program until it has settled or changed the terms of at least one enrolled debt, there is
           an agreement the consumer has accepted, and the consumer has made at least one payment under that
           agreement. ({" "}
-          <a href={FEDERAL_SOURCES.ftcAdvanceFeeRule.url} target="_blank" rel="noopener noreferrer">
+          <span>
             {FEDERAL_SOURCES.ftcAdvanceFeeRule.name}
-          </a>
+          </span>
           )
         </p>
 
@@ -184,16 +184,16 @@ export function CityGuidePage({ city, faqs }: { city: CityGuideData; faqs: FAQIt
           <li><strong>Credit-report impact.</strong> Missing payments (often a precondition for settlement) and settling for less than the full balance both typically affect credit reports and scores, generally for a period of years.</li>
           <li><strong>Possible lawsuits.</strong> A creditor can choose to sue over an unpaid balance rather than negotiate, which carries its own legal process and consequences.</li>
           <li><strong>Tax consequences of forgiven debt.</strong> Canceled debt of $600 or more is often reported to the IRS on Form 1099-C and is generally treated as taxable income unless an exception applies, such as insolvency. ({" "}
-            <a href={FEDERAL_SOURCES.irsPub4681.url} target="_blank" rel="noopener noreferrer">{FEDERAL_SOURCES.irsPub4681.name}</a>
+            <span>{FEDERAL_SOURCES.irsPub4681.name}</span>
             {" "}/{" "}
-            <a href={FEDERAL_SOURCES.irsTopic431.url} target="_blank" rel="noopener noreferrer">{FEDERAL_SOURCES.irsTopic431.name}</a>
+            <span>{FEDERAL_SOURCES.irsTopic431.name}</span>
             )</li>
         </ul>
         <p>
           The {" "}
-          <a href={FEDERAL_SOURCES.cfpbDebtSettlement.url} target="_blank" rel="noopener noreferrer">
+          <span>
             Consumer Financial Protection Bureau
-          </a>{" "}
+          </span>{" "}
           has noted that working with a debt settlement company can, in some cases, result in higher balances before
           resolution and can affect a consumer's ability to get credit afterward — and generally recommends
           contacting your own bank or creditor first to ask about hardship programs, since some lenders offer
@@ -221,7 +221,7 @@ export function CityGuidePage({ city, faqs }: { city: CityGuideData; faqs: FAQIt
           Whether any specific old debt is actually time-barred depends on facts (origination date, last payment,
           any transfers between collectors) that this page cannot evaluate — a consumer with an old debt should get
           state-specific legal advice rather than assume it can't be collected. (<em>{law.solStatuteCite}</em>,{" "}
-          <a href={law.solSourceUrl} target="_blank" rel="noopener noreferrer">official statute text</a>)
+          <span>official statute text</span>)
         </p>
 
         <h3>Wage Garnishment</h3>
@@ -265,7 +265,7 @@ export function CityGuidePage({ city, faqs }: { city: CityGuideData; faqs: FAQIt
         <ul>
           {city.localResources.map((r) => (
             <li key={r.url}>
-              <a href={r.url} target="_blank" rel="noopener noreferrer"><strong>{r.name}</strong></a> — {r.note}
+              <span><strong>{r.name}</strong></span> — {r.note}
             </li>
           ))}
         </ul>
@@ -281,14 +281,14 @@ export function CityGuidePage({ city, faqs }: { city: CityGuideData; faqs: FAQIt
           Sources &amp; Further Reading
         </h3>
         <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-          <li><a href={FEDERAL_SOURCES.ftcAdvanceFeeRule.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary">{FEDERAL_SOURCES.ftcAdvanceFeeRule.name}</a></li>
-          <li><a href={FEDERAL_SOURCES.cfpbDebtSettlement.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary">{FEDERAL_SOURCES.cfpbDebtSettlement.name}</a></li>
-          <li><a href={FEDERAL_SOURCES.irsPub4681.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary">{FEDERAL_SOURCES.irsPub4681.name}</a></li>
-          <li><a href={law.solSourceUrl} target="_blank" rel="noopener noreferrer" className="hover:text-primary">{law.state} official statute — statute of limitations ({law.solStatuteCite})</a></li>
-          <li><a href={law.registrationSourceUrl} target="_blank" rel="noopener noreferrer" className="hover:text-primary">{law.state} official source — debt settlement/management regulation ({law.registrationStatuteCite})</a></li>
-          <li><a href={law.wageGarnishmentSourceUrl} target="_blank" rel="noopener noreferrer" className="hover:text-primary">{law.state} official statute — wage garnishment ({law.wageGarnishmentStatuteCite})</a></li>
-          <li><a href={law.attorneyGeneralUrl} target="_blank" rel="noopener noreferrer" className="hover:text-primary">{law.attorneyGeneralName}</a></li>
-          <li><a href={law.regulatorUrl} target="_blank" rel="noopener noreferrer" className="hover:text-primary">{law.regulatorName}</a></li>
+          <li><span>{FEDERAL_SOURCES.ftcAdvanceFeeRule.name}</span></li>
+          <li><span>{FEDERAL_SOURCES.cfpbDebtSettlement.name}</span></li>
+          <li><span>{FEDERAL_SOURCES.irsPub4681.name}</span></li>
+          <li><span>{law.state} official statute — statute of limitations ({law.solStatuteCite})</span></li>
+          <li><span>{law.state} official source — debt settlement/management regulation ({law.registrationStatuteCite})</span></li>
+          <li><span>{law.state} official statute — wage garnishment ({law.wageGarnishmentStatuteCite})</span></li>
+          <li><span>{law.attorneyGeneralName}</span></li>
+          <li><span>{law.regulatorName}</span></li>
         </ul>
         <p className="mt-4 text-xs text-muted-foreground">
           Last reviewed: {RESEARCH_DATE}. This page is educational information prepared with reference to the

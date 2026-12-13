@@ -192,12 +192,12 @@ export function buildFinderPlan(a: FinderAnswers): FinderPlan {
       title: "A nonprofit debt management plan",
       body: "You have some money left each month. A nonprofit credit counseling agency can often get your interest rates lowered and combine your payments into one monthly payment, usually paid off in three to five years.",
       bullets: [
-        "Choose an agency that is a member of the National Foundation for Credit Counseling (NFCC).",
+        "Our team can explain how a plan like this compares with your other options, for free.",
         "Ask about every fee before you sign. Fees should be small.",
         "Never pay a large upfront fee to anyone who promises to settle your debt.",
       ],
       letters: [],
-      links: [{ href: "https://www.nfcc.org", label: "Find an NFCC agency" }],
+      links: [{ href: "/get-help", label: "Talk to our team" }],
     });
   } else if (a.lump === "yes") {
     primary = "settle";
@@ -219,15 +219,14 @@ export function buildFinderPlan(a: FinderAnswers): FinderPlan {
     cards.push({
       key: "legal",
       tag: "Best fit for you",
-      title: "Talk to free legal aid before you decide",
-      body: "You have savings or property beyond the basics but little money left each month. A lawyer can tell you which of your things are protected in your state and which options make sense. Many legal aid offices help older adults for free.",
+      title: "Talk to our team before you decide",
+      body: "You have savings or property beyond the basics but little money left each month. Our team can go over your debts and what you own, and explain which options make sense for you.",
       bullets: [
-        "Find free legal aid near you at LawHelp.org.",
-        "Do not move money or property to family, a trust or a company. Courts can undo this, and it can hurt Medicaid eligibility later.",
+        "Have a list of your debts and your monthly income ready when you talk to us.",
       ],
       letters: ["debt-validation"],
       links: [
-        { href: "https://www.lawhelp.org", label: "Find legal aid" },
+        { href: "/get-help", label: "Talk to our team" },
         { href: "/financial-tools/am-i-protected", label: "Check what is protected" },
       ],
     });
@@ -281,7 +280,7 @@ export function buildFinderPlan(a: FinderAnswers): FinderPlan {
       body: "Every state limits how long a creditor can sue over a debt, often three to six years. Collectors are not allowed to sue, or threaten to sue, on debts past that limit.",
       bullets: [
         "Do not pay even a small amount, or agree in writing that you owe it, until you check. In some states this can restart the clock.",
-        "Ask free legal aid for your state's time limit.",
+        "Ask our team about your state's time limit. It's free.",
       ],
       letters: [],
     });
@@ -331,9 +330,8 @@ export function buildFinderPlan(a: FinderAnswers): FinderPlan {
     key: "benefits",
     title: "Bring in more money each month",
     body: "Many older adults qualify for help they never claimed, such as food benefits (SNAP), help with Medicare premiums and prescription costs, and help with heating bills.",
-    bullets: ["Do a free benefits screening from the National Council on Aging."],
+    bullets: ["Ask your state benefits office or local agency on aging for a free benefits screening."],
     letters: [],
-    links: [{ href: "https://www.benefitscheckup.org", label: "BenefitsCheckUp.org" }],
   });
 
   const urgent: FinderPlan["urgent"] = a.papers === "yes" ? "sued" : a.papers === "unsure" ? "check" : null;
@@ -464,11 +462,11 @@ export function checkProtection(i: ProtectionInputs): ProtectionResult {
         (small
           ? "With this little equity, your home is likely protected in most states. "
           : "Partly protected. Every state protects some home equity, but the amount differs a lot. ") +
-          `Check the exact amount for ${where} with free legal aid. Putting your home in an LLC or trust can lose this protection.`,
+          `Check the exact amount for ${where} with our team, for free.`,
       );
     }
     if (i.tenancyByEntirety) {
-      add("check", "Home owned with your spouse", `In some states, a home owned by a married couple together cannot be taken for a debt that only one spouse owes. Ask legal aid whether ${where} allows this.`);
+      add("check", "Home owned with your spouse", `In some states, a home owned by a married couple together cannot be taken for a debt that only one spouse owes. Ask our team whether ${where} allows this.`);
     }
   }
 
@@ -488,7 +486,7 @@ export function checkProtection(i: ProtectionInputs): ProtectionResult {
   }
 
   if (i.otherProperty) {
-    add("risk", "Other property or investments", "Usually not protected after a judgment. Talk to free legal aid before deciding anything.");
+    add("risk", "Other property or investments", "Usually not protected after a judgment. Talk to our team for free before deciding anything.");
   }
 
   const counts: Record<Status, number> = { protected: 0, check: 0, risk: 0 };

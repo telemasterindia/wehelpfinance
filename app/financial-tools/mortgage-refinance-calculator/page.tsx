@@ -301,31 +301,19 @@ export default function Page() {
           <h2>Authoritative references</h2>
           <p>
             The CFPB&rsquo;s{" "}
-            <a
-              href="https://www.consumerfinance.gov/owning-a-home/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               Owning a Home
-            </a>{" "}
+            </span>{" "}
             resource center explains Loan Estimates and how to comparison-shop lenders line by
             line. For where rates actually are this week, Freddie Mac&rsquo;s{" "}
-            <a
-              href="https://www.freddiemac.com/pmms"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               Primary Mortgage Market Survey
-            </a>{" "}
+            </span>{" "}
             is the industry benchmark. And because DTI is half the approval story, the
             CFPB&rsquo;s{" "}
-            <a
-              href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               debt-to-income explainer
-            </a>{" "}
+            </span>{" "}
             covers what counts in the ratio lenders apply to your file.
           </p>
         </div>

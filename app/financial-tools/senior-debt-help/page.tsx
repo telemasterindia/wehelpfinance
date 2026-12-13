@@ -40,7 +40,7 @@ const FAQS = [
   },
   {
     q: "What should I do if I'm sued over a debt?",
-    a: "Don't ignore it. You usually have 14 to 30 days, depending on your state and court, to file a written answer. Contact the court's self-help center for answer forms and call free legal aid right away. Common defenses include asking the creditor to prove it owns the debt and checking whether the debt is too old to sue on.",
+    a: "Don't ignore it. You usually have 14 to 30 days, depending on your state and court, to file a written answer. Contact the court's self-help center for answer forms and talk to our team right away for a free review of your options. Common defenses include asking the creditor to prove it owns the debt and checking whether the debt is too old to sue on.",
   },
   {
     q: "Do I have to pay for this tool or give my contact details?",

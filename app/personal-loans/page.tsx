@@ -352,31 +352,19 @@ export default function PersonalLoansPage() {
           <p>
             Lenders are required under the Truth in Lending Act to disclose APR,
             finance charges, and repayment schedule. The{" "}
-            <a
-              href="https://www.consumerfinance.gov/consumer-tools/personal-loans/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               CFPB personal loans guide
-            </a>{" "}
+            </span>{" "}
             can help you compare offers, and the CFPB's own explanation of{" "}
-            <a
-              href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               debt-to-income ratio
-            </a>{" "}
+            </span>{" "}
             covers how lenders generally think about that qualification
             criterion. For where personal-loan credit-score expectations
             typically fall by tier, see{" "}
-            <a
-              href="https://www.experian.com/blogs/ask-experian/what-credit-score-is-needed-for-a-personal-loan/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               Experian's personal loan credit score guide
-            </a>{" "}
+            </span>{" "}
             — these are general industry reference points from a major credit
             bureau, not a WeHelpFinance or government guarantee of approval at
             any specific score.

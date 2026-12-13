@@ -460,13 +460,9 @@ function Content() {
         </li>
         <li>
           File a complaint with the{" "}
-          <a
-            href="https://www.consumerfinance.gov/complaint/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <span>
             CFPB
-          </a>{" "}
+          </span>{" "}
           or your state attorney general if you believe your rights were
           violated
         </li>

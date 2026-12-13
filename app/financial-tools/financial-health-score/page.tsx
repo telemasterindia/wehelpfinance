@@ -304,31 +304,19 @@ export default function Page() {
           <h2>Authoritative references</h2>
           <p>
             The CFPB&rsquo;s{" "}
-            <a
-              href="https://www.consumerfinance.gov/data-research/research-reports/financial-well-being-scale/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               Financial Well-Being Scale
-            </a>{" "}
+            </span>{" "}
             is the research foundation for measuring financial health as more than a credit
             number. The Federal Reserve&rsquo;s annual{" "}
-            <a
-              href="https://www.federalreserve.gov/consumerscommunities/shed.htm"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               Survey of Household Economics and Decisionmaking (SHED)
-            </a>{" "}
+            </span>{" "}
             documents the emergency-liquidity dividing line this score&rsquo;s savings
             category is built on. And for the debt side, the CFPB&rsquo;s{" "}
-            <a
-              href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               debt-to-income explainer
-            </a>{" "}
+            </span>{" "}
             covers the same DTI ratio this tool computes with the same bands lenders apply.
           </p>
         </div>

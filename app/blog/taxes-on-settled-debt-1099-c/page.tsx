@@ -387,32 +387,20 @@ function Content() {
       <h2 id="sources">Sources</h2>
       <ul>
         <li>
-          <a
-            href="https://www.irs.gov/publications/p4681"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <span>
             IRS Publication 4681, Canceled Debts, Foreclosures, Repossessions,
             and Abandonments
-          </a>
+          </span>
         </li>
         <li>
-          <a
-            href="https://www.irs.gov/instructions/i1099ac"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <span>
             IRS Instructions for Forms 1099-A and 1099-C
-          </a>
+          </span>
         </li>
         <li>
-          <a
-            href="https://www.irs.gov/instructions/i982"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <span>
             IRS Instructions for Form 982
-          </a>
+          </span>
         </li>
       </ul>
     </>

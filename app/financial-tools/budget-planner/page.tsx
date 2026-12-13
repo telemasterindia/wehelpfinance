@@ -275,19 +275,19 @@ export default function Page() {
           <h2>Authoritative references</h2>
           <p>
             The CFPB&rsquo;s{" "}
-            <a href="https://www.consumerfinance.gov/consumer-tools/budgeting/" target="_blank" rel="noopener noreferrer">
+            <span>
               budgeting resource center
-            </a>{" "}
+            </span>{" "}
             offers worksheets and guidance that pair well with this planner&rsquo;s live
             math. The Federal Reserve&rsquo;s{" "}
-            <a href="https://www.federalreserve.gov/consumerscommunities/shed.htm" target="_blank" rel="noopener noreferrer">
+            <span>
               Survey of Household Economics and Decisionmaking (SHED)
-            </a>{" "}
+            </span>{" "}
             documents why the emergency-cushion milestone matters so much to household
             resilience. And for the debt side of the score, the CFPB&rsquo;s{" "}
-            <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/" target="_blank" rel="noopener noreferrer">
+            <span>
               debt-to-income explainer
-            </a>{" "}
+            </span>{" "}
             covers the same DTI ratio this planner computes with the same bands lenders
             apply.
           </p>

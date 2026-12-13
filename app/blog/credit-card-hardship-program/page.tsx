@@ -341,32 +341,20 @@ function Content() {
       <h2 id="sources">Sources</h2>
       <ul>
         <li>
-          <a
-            href="https://www.consumerfinance.gov/about-us/blog/need-help-your-credit-card-debt-start-your-credit-card-company"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <span>
             CFPB, Need help with your credit card debt? Start with your credit
             card company
-          </a>
+          </span>
         </li>
         <li>
-          <a
-            href="https://consumer.ftc.gov/articles/how-get-out-debt"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <span>
             FTC, How To Get Out of Debt
-          </a>
+          </span>
         </li>
         <li>
-          <a
-            href="https://www.experian.com/blogs/ask-experian/what-is-credit-card-hardship-program/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <span>
             Experian, What Is a Credit Card Hardship Program?
-          </a>
+          </span>
         </li>
       </ul>
     </>

@@ -170,9 +170,9 @@ export function ResearchReport({
                     <li key={i} className="text-xs text-muted-foreground flex items-start gap-2">
                       <span className="mt-0.5 shrink-0 font-semibold text-foreground">[{i + 1}]</span>
                       {s.url ? (
-                        <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary underline">
+                        <span>
                           {s.name}
-                        </a>
+                        </span>
                       ) : (
                         <span>{s.name}</span>
                       )}
