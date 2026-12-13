@@ -19,6 +19,16 @@ export type BlogArticle = {
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
+    slug: "debt-help-for-seniors",
+    title: "Debt Help for Seniors: Protect Your Social Security and Get Out of Debt",
+    excerpt:
+      "A plain-language guide for seniors with debt: what collectors can and can't take, how to stop the calls, and safer ways to get out of debt in retirement.",
+    category: "Debt Relief",
+    date: "2026-12-13",
+    readingTime: 16,
+    featured: true,
+  },
+  {
     slug: "taxes-on-settled-debt-1099-c",
     title: "Do You Pay Taxes on Settled Debt? Form 1099-C and the Insolvency Exclusion",
     excerpt:
