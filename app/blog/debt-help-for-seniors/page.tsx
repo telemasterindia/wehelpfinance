@@ -111,6 +111,9 @@ const RELATED_ARTICLES = [
 const RELATED_SERVICES = [
   { href: "/financial-tools/senior-debt-help", label: "Debt Help Finder for Seniors" },
   { href: "/financial-tools/am-i-protected", label: "Am I Protected? Checker" },
+  { href: "/financial-tools/social-security-garnishment-calculator", label: "Social Security Garnishment Calculator" },
+  { href: "/financial-tools/retirement-income-debt-calculator", label: "Fixed Income Debt Calculator" },
+  { href: "/financial-tools/401k-withdrawal-to-pay-debt-calculator", label: "401(k) and IRA Withdrawal Cost Calculator" },
   { href: "/financial-tools/collector-tracker", label: "Collector Tracker" },
   { href: "/get-help", label: "Get a Free Debt Review" },
 ];
@@ -232,7 +235,12 @@ function Content() {
         <Link href="/financial-tools/senior-debt-help">
           Debt Help Finder for Seniors
         </Link>{" "}
-        walk you through it in a few minutes.
+        walk you through it in a few minutes, and the{" "}
+        <Link href="/financial-tools/retirement-income-debt-calculator">
+          fixed income debt calculator
+        </Link>{" "}
+        shows what is left each month after bills and how long your debts
+        would take to pay off.
       </p>
 
       <h2 id="what-collectors-cannot-take">What Collectors Usually Can&apos;t Take</h2>
@@ -371,6 +379,13 @@ function Content() {
         orders from the United States or a state child support agency.
       </p>
       <p>
+        Our{" "}
+        <Link href="/financial-tools/social-security-garnishment-calculator">
+          Social Security garnishment calculator
+        </Link>{" "}
+        estimates how much of your bank balance this rule protects.
+      </p>
+      <p>
         Two habits make this protection work best:
       </p>
       <ol>
@@ -489,8 +504,12 @@ function Content() {
       </ol>
       <p>
         If your income is already protected, using protected savings to pay
-        unsecured debt can leave you worse off than doing nothing. Talk the
-        numbers through before you withdraw anything.
+        unsecured debt can leave you worse off than doing nothing. Our{" "}
+        <Link href="/financial-tools/401k-withdrawal-to-pay-debt-calculator">
+          401(k) and IRA withdrawal cost calculator
+        </Link>{" "}
+        estimates what a withdrawal would really cost you, and our team can
+        talk the numbers through with you before you withdraw anything.
       </p>
 
       <h2 id="options">Your Main Options Compared</h2>
