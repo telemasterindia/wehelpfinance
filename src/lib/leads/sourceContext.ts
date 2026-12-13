@@ -128,6 +128,27 @@ export const LEAD_SOURCE_CONTEXT: Record<string, LeadSourceContext> = {
     inlineDescription: "Share a few details if you'd like to discuss your situation with a specialist.",
     inlineCta: "Discuss My Options",
   },
+  protected_benefits_calculator: {
+    label: "Social Security Garnishment Calculator",
+    category: "debt-relief",
+    inlineHeading: "Worried About a Collector and Your Benefits?",
+    inlineDescription: "Share a few details and one of our debt specialists can review your debts and your options with you for free.",
+    inlineCta: "Get My Free Debt Review",
+  },
+  fixed_income_debt_calculator: {
+    label: "Retirement Income Debt Calculator",
+    category: "debt-relief",
+    inlineHeading: "Debt Payments Too Big for Your Fixed Income?",
+    inlineDescription: "Share a few details and one of our debt specialists can talk through ways to lower what you pay each month, for free.",
+    inlineCta: "Get My Free Debt Review",
+  },
+  retirement_withdrawal_calculator: {
+    label: "401(k) & IRA Withdrawal Cost Calculator",
+    category: "debt-relief",
+    inlineHeading: "Before You Touch Your Retirement Savings",
+    inlineDescription: "Share a few details and one of our debt specialists can go over other ways to handle the debt with you, for free. For tax advice on a withdrawal, talk to a tax professional.",
+    inlineCta: "Explore Other Options",
+  },
   letter_generator: {
     label: "Debt Letter Generator",
     category: "debt-relief",
