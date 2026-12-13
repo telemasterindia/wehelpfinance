@@ -89,6 +89,15 @@ const LIVE_TOOLS = [
     featured: false,
   },
   {
+    href: "/financial-tools/insolvency-calculator",
+    name: "Canceled Debt Insolvency Calculator",
+    description:
+      "Got a 1099-C? Check whether you were insolvent, how much of the canceled debt may be excluded with Form 982, and how much may still be taxable.",
+    icon: FileText,
+    badge: "New",
+    featured: false,
+  },
+  {
     href: "/financial-tools/debt-payoff-calculator",
     name: "Debt Payoff Calculator",
     description:
