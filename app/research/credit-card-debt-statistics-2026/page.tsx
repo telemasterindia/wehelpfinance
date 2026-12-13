@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "What percentage of Americans are delinquent on credit card payments?",
-    a: "The 90-day-plus serious delinquency rate for credit cards reached approximately 3.2% during 2025 and into early 2026, the highest level since 2012, according to Federal Reserve Bank of New York Household Debt and Credit Report data. The New York Fed's Q3 2026 report shows credit card balances flowing into serious delinquency at an annualized 6.87%, well above pre-2022 levels, though the exact updated percentage for the most recent quarter was not independently re-verified for this update — treat the 3.2% figure as reflecting the 2025–early 2026 period specifically, not necessarily the latest available quarter.",
+    a: "Two public measures answer this differently. The Federal Reserve Board's delinquency rate on credit card loans at commercial banks (balances 30 or more days past due) was 2.83% in Q3 2026, down from 2.98% in Q3 2025. The New York Fed's Household Debt and Credit Report tracks how fast balances move into serious delinquency (90+ days): an annualized 6.87% of card balances in Q3 2026, down from 7.05% a year earlier but still well above pre-2022 levels. Both measure balances, not the share of people.",
   },
   {
     q: "Which age group has the most credit card debt?",
@@ -65,6 +65,10 @@ const SOURCES = [
   {
     name: "Federal Reserve Bank of New York Center for Microeconomic Data, Household Debt and Credit Report Q3 2026",
     url: "https://www.newyorkfed.org/microeconomics/hhdc",
+  },
+  {
+    name: "Federal Reserve Board, Charge-Off and Delinquency Rates on Loans and Leases at Commercial Banks (credit card delinquency rate, Q3 2026)",
+    url: "https://www.federalreserve.gov/releases/chargeoff/",
   },
   {
     name: "Consumer Financial Protection Bureau Consumer Credit Trends",
@@ -255,20 +259,19 @@ export default function Page() {
               Delinquency Trends: A Rising Tide of Missed Payments
             </h2>
             <p>
-              The 90-day-plus serious delinquency rate — the metric most closely
-              watched as a leading indicator of financial distress — reached
-              approximately 3.2% during 2025 and into early 2026, per Federal
-              Reserve Bank of New York Household Debt and Credit Report data.
-              This is the highest reading since 2012, when the post-financial-
-              crisis recovery was still working through the debt overhang of the
-              2008–2009 recession. The New York Fed's Q3 2026 release shows
-              an annualized 6.87% of credit card balances transitioning into
-              serious delinquency, still elevated relative to pre-2022 levels; this report has not independently re-verified
-              a precise updated percentage for the latest quarter, so the 3.2%
-              figure should be read as describing the 2025–early 2026 period.
+              Two public measures track card delinquency. The New York
+              Fed&apos;s Household Debt and Credit Report shows how fast
+              balances move into serious delinquency (90+ days past due): an
+              annualized 6.87% of credit card balances in Q3 2026, down
+              slightly from 7.05% in Q3 2025 but still well above pre-2022
+              levels. The Federal Reserve Board&apos;s delinquency rate on
+              credit card loans at commercial banks, which counts balances 30
+              or more days past due, was 2.83% in Q3 2026, down from 2.98% a
+              year earlier. Delinquency has eased a little over the past year,
+              but from an elevated level.
             </p>
             <p>
-              What makes the current delinquency increase notable is its
+              What makes the current level of delinquency notable is its
               context: it is occurring against a background of still-low
               official unemployment (4.1% as of August 2026, per Bureau of Labor
               Statistics data), not the severe labor market disruption of

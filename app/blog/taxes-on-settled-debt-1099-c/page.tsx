@@ -277,7 +277,13 @@ function Content() {
       <p>
         The IRS publishes an insolvency worksheet inside Publication 4681 that
         walks through each category of asset and liability. Keep the completed
-        worksheet and the statements behind it with your tax records.
+        worksheet and the statements behind it with your tax records. To
+        run the numbers first, our free{" "}
+        <Link href="/financial-tools/insolvency-calculator">
+          1099-C insolvency calculator
+        </Link>{" "}
+        follows the same steps and shows how much of the canceled debt may
+        be excludable.
       </p>
       <p>
         Excluding canceled debt is not entirely free. When you use the

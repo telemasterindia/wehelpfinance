@@ -291,9 +291,9 @@ function Content() {
       </p>
       <p>
         This is also where personal savings enter the picture. The personal
-        savings rate had fallen to approximately 3.6% by 2025, well below the
-        roughly 8% pre-pandemic average, according to Bureau of Economic
-        Analysis data referenced in the site's inflation research. A thinner
+        saving rate was 4.1% in October 2026 and 3.6% in September 2026,
+        below its pre-pandemic level, according to Bureau of Economic
+        Analysis data. A thinner
         savings cushion means the next unplanned expense is more likely to
         become new debt rather than being absorbed by cash on hand — reducing
         financial flexibility even for households whose debt level hasn't

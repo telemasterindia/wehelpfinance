@@ -161,7 +161,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const report of RESEARCH_REPORTS) {
     entries.push({
       url: `${BASE_URL}/research/${report.slug}`,
-      lastModified: report.publishedDate,
+      // Dec 2026 audit: use the visible "Updated" date when a report has
+      // one, so lastmod matches the page instead of the June publish date.
+      lastModified: report.updatedDate ?? report.publishedDate,
       changeFrequency: "yearly",
       priority: 0.6,
     });

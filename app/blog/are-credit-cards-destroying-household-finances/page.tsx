@@ -260,13 +260,12 @@ function Content() {
         ]}
       />
       <p>
-        Delinquency data adds another layer. The 90-day-plus serious
-        delinquency rate for credit cards reached approximately 3.2% during
-        2025 and into early 2026 — the highest level since 2012 — according to
-        New York Fed data, though the exact figure for the most recent quarter
-        has not been independently re-verified for every update and should be
-        read as describing that specific period rather than necessarily the
-        latest reading available. For the full breakdown, including age and
+        Delinquency data adds another layer. The New York Fed reports that
+        credit card balances were moving into serious delinquency (90+ days
+        past due) at an annualized 6.87% in Q3 2026, down slightly from a year
+        earlier but well above pre-2022 levels. The Federal Reserve
+        Board&apos;s delinquency rate on card loans at commercial banks (30+
+        days past due) was 2.83% in Q3 2026. For the full breakdown, including age and
         income analysis, see{" "}
         <Link href="/research/credit-card-debt-statistics-2026">
           Credit Card Debt Statistics 2026

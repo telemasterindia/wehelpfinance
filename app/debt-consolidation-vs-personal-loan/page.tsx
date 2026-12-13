@@ -402,7 +402,8 @@ function Content() {
       <p>
         The loan requires a higher monthly payment than the minimums — which
         means it requires real income capacity — but saves tens of thousands of
-        dollars and guarantees resolution within 4 years.
+        dollars and pays the balance off in 4 years, as long as every
+        payment is made on time.
       </p>
       <p>
         If the personal loan rate is 20% (close to the card rate), the savings

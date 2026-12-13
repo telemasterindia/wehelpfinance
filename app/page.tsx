@@ -75,8 +75,7 @@ export default function HomePage() {
         <div className="container-page grid gap-10 pt-10 pb-16 lg:grid-cols-2 lg:items-center lg:gap-14 lg:pt-20 lg:pb-24">
           <div>
             <span className="hidden items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-primary sm:inline-flex">
-              <Sparkles className="h-3.5 w-3.5" /> Trusted financial recovery,
-              made human
+              <Sparkles className="h-3.5 w-3.5" /> Financial recovery, made human
             </span>
             {/* Dec 2026 audit: one headline instead of an H1 + equally large
                 H2, and the main button moved directly under it so it shows

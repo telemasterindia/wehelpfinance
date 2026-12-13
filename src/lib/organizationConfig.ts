@@ -10,12 +10,11 @@ export const ORGANIZATION = {
   logo: `${SITE_URL}/og-default.png`,
   description:
     "Free service that connects consumers with independent debt relief, tax relief, and personal loan specialists.",
-  // Sprint E: consolidated from a second, duplicate Organization JSON-LD
-  // block that previously lived only on /about (see app/about/page.tsx).
-  // "2005" is the founding year stated in that page's own visible text
-  // ("founded in 2005 with over 21 years of experience"); kept here so
-  // the one canonical schema block still carries it.
-  foundingDate: "2005",
+  // Dec 2026 SEO/GEO audit: foundingDate ("2005") removed. It was kept
+  // here on the basis of About-page text ("founded in 2005 with over 21
+  // years of experience") that no longer exists anywhere on the site, so
+  // the schema made a claim no visible page supports. Add it back only
+  // with a date the business confirms AND visible text that states it.
   address: {
     "@type": "PostalAddress",
     streetAddress: "539 W. Commerce St #4251",
@@ -67,7 +66,6 @@ export function organizationJsonLd() {
     url: ORGANIZATION.url,
     logo: ORGANIZATION.logo,
     description: ORGANIZATION.description,
-    foundingDate: ORGANIZATION.foundingDate,
     address: ORGANIZATION.address,
     contactPoint: ORGANIZATION.contactPoint,
     knowsAbout: ORGANIZATION.knowsAbout,
@@ -87,13 +85,8 @@ export function websiteJsonLd() {
       name: ORGANIZATION.name,
       logo: ORGANIZATION.logo,
     },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${ORGANIZATION.url}/search?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
+    // Dec 2026 SEO/GEO audit: SearchAction removed. It pointed at
+    // /search?q=..., a route that does not exist (returns 404 in
+    // production), and Google retired the sitelinks search box in 2024.
   };
 }

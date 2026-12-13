@@ -32,8 +32,8 @@ export default function Page() {
     <>
       {/* Sprint E: this page previously carried its own second, duplicate
           Organization JSON-LD block — the canonical one (with the same
-          address/contactPoint/logo, plus the foundingDate this page's own
-          visible text supports) already renders site-wide from
+          address/contactPoint/logo; foundingDate was dropped in the Dec 2026 audit
+          because no visible text supports it) already renders site-wide from
           app/layout.tsx via organizationJsonLd(). It also included a
           `founder` name that appeared in no visible page content anywhere
           on the site; removed rather than carried forward — see Sprint E

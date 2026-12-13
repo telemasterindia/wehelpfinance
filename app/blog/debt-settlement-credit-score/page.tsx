@@ -85,7 +85,7 @@ const RELATED_ARTICLES = [
 
 const RELATED_SERVICES = [
   { href: "/debt-settlement", label: "Debt Settlement" },
-  { href: "/credit-repair", label: "Credit Repair" },
+  { href: "/debt-settlement-calculator", label: "Debt Settlement Calculator" },
   { href: "/debt-settlement-vs-debt-consolidation", label: "Settlement vs. Consolidation" },
   { href: "/debt-relief-guide", label: "Debt Relief Guide" },
 ];
