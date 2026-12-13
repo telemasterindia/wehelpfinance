@@ -36,12 +36,12 @@ const FAQS = [
     a: "Total US household debt reached approximately $19.1 trillion in the third quarter of 2026, according to the Federal Reserve Bank of New York's Household Debt and Credit Report — up $334 billion (1.8%) from Q2 2026 and $520 billion from a year earlier. This includes mortgage debt (the largest component), auto loans, student loans, credit card debt, and other consumer loans. Non-housing debt — everything except mortgages and home equity lines of credit, the category most relevant to debt relief — accounts for approximately $5.25 trillion of the total, based on the New York Fed's Q3 2026 category figures (student, auto, credit card, and other balances).",
   },
   {
-    q: "Which type of debt is growing fastest in 2026?",
-    a: "Personal loan balances showed the fastest year-over-year growth rate in 2025–2026, increasing approximately 18% compared to the prior year. This growth reflects both demand for debt consolidation and the expansion of fintech lending platforms that have made personal loans more accessible to a broader range of credit profiles.",
+    q: "Which types of consumer debt are growing in 2026?",
+    a: "Unsecured personal loans are one of the faster-growing categories. TransUnion's Q3 2026 Credit Industry Insights Report put unsecured personal loan balances at $293.4 billion, up 9% from a year earlier. Credit card balances also kept rising, reaching $1.285 trillion in Q3 2026 according to the New York Fed. Growth in personal loans reflects demand for debt consolidation and wider access through online lenders.",
   },
   {
     q: "Is demand for debt settlement increasing?",
-    a: "Yes. Consumer inquiries for debt settlement services increased approximately 31% from 2024 to 2025, based on industry data from settlement company trade associations. This aligns with the increase in credit card delinquencies and reflects growing awareness that minimum payments are insufficient for many households to make meaningful progress on their debt.",
+    a: "No public dataset tracks debt settlement inquiries nationally, so we don't state a growth figure. What public data does show is the pressure behind demand: the New York Fed reports that credit card balances were flowing into serious delinquency (90+ days) at an annualized 6.87% in Q3 2026, well above pre-2022 levels, and card balances reached a record $1.285 trillion. Settlement is generally considered by people who are already behind or close to it.",
   },
   {
     q: "What is causing household debt to rise in 2026?",
@@ -70,8 +70,8 @@ const SOURCES = [
     name: "CFPB Consumer Reporting Complaint Database 2025",
     url: "https://www.consumerfinance.gov/data-research/consumer-complaints/",
   },
-  { name: "American Fair Credit Council Industry Data 2025" },
-  { name: "TransUnion Industry Insights Report Q4 2025" },
+  { name: "TransUnion Credit Industry Insights Report Q3 2026" },
+  { name: "Bureau of Economic Analysis, Personal Income and Outlays, October 2026" },
   {
     name: "Federal Reserve Survey of Consumer Finances 2025 Preliminary Data",
     url: "https://www.federalreserve.gov/econres/scfindex.htm",
@@ -209,17 +209,17 @@ export default function Page() {
               personal loans — that has seen the sharpest increase in
               delinquency and the most acute financial stress for households.
               While mortgage delinquency remains low by historical standards,
-              credit card delinquency is at its highest level since 2012.
+              credit card delinquency remains well above pre-2022 levels.
             </p>
 
             <h2 id="personal-loan-growth">
-              Personal Loan Growth: The Fastest Expanding Debt Category
+              Personal Loan Growth
             </h2>
             <p>
-              Personal loan balances grew approximately 18% year-over-year in
-              2025 — the fastest growth rate of any major consumer debt
-              category. This growth reflects two distinct forces operating
-              simultaneously.
+              Unsecured personal loan balances reached $293.4 billion in Q3
+              2026, up 9% from a year earlier, according to TransUnion&apos;s
+              Q3 2026 Credit Industry Insights Report. This growth reflects two
+              distinct forces operating simultaneously.
             </p>
             <p>
               The first is consolidation demand. As credit card rates reached
@@ -241,28 +241,21 @@ export default function Page() {
               by alternative underwriting models, introducing potential systemic
               risk as economic conditions stress.
             </p>
-            <p>
-              Fintech-originated personal loan delinquency rates have risen
-              faster than bank-originated rates, suggesting that the expansion
-              of credit access to lower-credit-quality borrowers has introduced
-              quality risk that will become more visible as economic conditions
-              tighten.
-            </p>
 
             <h2 id="debt-settlement-trends">
               Debt Settlement Trends: Rising Demand as Delinquency Increases
             </h2>
             <p>
-              Consumer inquiries for debt settlement services — tracked through
-              American Fair Credit Council member data and independent market
-              research — increased approximately 31% from 2024 to 2025. This is
-              the largest single-year increase since 2009–2010, when
-              post-financial-crisis unemployment drove similar demand.
+              No public dataset measures debt settlement inquiries nationally,
+              so this report does not state a growth figure for them. The
+              public data that does exist points to the pressure behind
+              settlement demand: card balances flowing into serious
+              delinquency ran at an annualized 6.87% in Q3 2026 (New York
+              Fed), well above pre-2022 levels.
             </p>
             <p>
-              The current increase differs from the 2009–2010 surge in a key
-              respect: today's demand is not primarily driven by mass
-              unemployment. Unemployment in 2025–2026 remained in the 4–4.5%
+              Unlike the 2009–2010 period, today&apos;s pressure is not
+              primarily driven by mass unemployment. Unemployment in 2025–2026 remained in the 4–4.5%
               range — elevated from the post-pandemic lows but not crisis-level.
               Instead, the driver of settlement demand is the combination of
               very high carrying costs (22%+ APR on accumulated balances) and
@@ -272,8 +265,8 @@ export default function Page() {
             <p>
               Settlement enrollment typically requires accounts to be delinquent
               or approaching delinquency — which is consistent with the
-              simultaneous rise in credit card delinquency rates to 3.2%+
-              serious delinquency. As accounts charge off and move to
+              elevated rate at which card balances are moving into serious
+              delinquency. As accounts charge off and move to
               collections, the population eligible and motivated to pursue
               settlement grows proportionally.
             </p>
@@ -304,9 +297,10 @@ export default function Page() {
               squeeze from inflation.
             </p>
             <p>
-              <strong>Savings buffer depletion:</strong> The personal savings
-              rate in the US dropped to approximately 3.6% by 2025, well below
-              the pre-pandemic average of around 8%. The savings accumulated
+              <strong>Savings buffer depletion:</strong> The personal saving
+              rate was 4.1% in October 2026 and 3.6% in September 2026,
+              according to the Bureau of Economic Analysis, below its
+              pre-pandemic level. The savings accumulated
               during 2020–2021 — when reduced consumption and stimulus payments
               allowed many households to build financial buffers — were drawn
               down over 2022–2024 to cover the gap between income and inflated
@@ -324,17 +318,13 @@ export default function Page() {
               their situation.
             </p>
             <p>
-              Among households that increased credit card balances in 2024–2025,
-              surveys consistently identify three primary reasons: (1) paying
-              for essential expenses including food, utilities, and housing
-              (cited by approximately 58% of balance-increasing households); (2)
-              unexpected medical expenses or car repairs (approximately 31%);
-              and (3) replacing income lost during a job transition
-              (approximately 22%). Discretionary spending — vacations,
-              entertainment, luxury goods — accounts for a relatively small
-              share of new balance accumulation, contradicting a persistent
-              narrative about overspending as the primary driver of consumer
-              debt.
+              Among households that increased credit card balances in recent
+              years, consumer surveys commonly point to three reasons: paying
+              for essential expenses such as food, utilities, and housing;
+              unexpected medical expenses or car repairs; and replacing income
+              lost during a job transition. We have not found a single
+              national survey that measures the share for each reason
+              reliably, so we don&apos;t state percentages here.
             </p>
             <p>
               This behavioral data has implications for debt relief suitability.
@@ -348,15 +338,14 @@ export default function Page() {
             </p>
 
             <h2 id="middle-income-squeeze">
-              The Middle-Income Household: Most Affected, Least Assisted
+              The Middle-Income Household: Squeezed From Several Sides
             </h2>
             <p>
-              The most consequential trend in the consumer debt data is the
-              deterioration in debt-to-income ratios for middle-income
-              households — those earning approximately $50,000–$100,000
-              annually. This income band has seen the sharpest ratio
-              deterioration because it sits at the intersection of several
-              unfavorable dynamics.
+              Middle-income households — roughly $50,000–$100,000 a year — sit
+              at the intersection of several unfavorable dynamics. We have not
+              found a public dataset that ranks income groups by change in
+              debt-to-income ratio, so we describe the pressures rather than
+              claim this group fared worst.
             </p>
             <p>
               These households earn too much to qualify for most public

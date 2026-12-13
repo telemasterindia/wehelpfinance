@@ -89,6 +89,20 @@ const sitemapUrls = [...sitemapRes.body.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m
 const sitemapWrongHost = sitemapUrls.filter((u) => !u.startsWith(CANONICAL_HOST));
 const sitemapPaths = sitemapUrls.map((u) => u.replace(CANONICAL_HOST, "") || "/");
 const sitemapDuplicates = sitemapPaths.filter((p, i) => sitemapPaths.indexOf(p) !== i);
+
+// Dec 2026 audit: dynamic segments like /financial-tools/letter-generator/[slug]
+// are not real URLs. Replace each with the concrete sitemap URLs that match
+// its pattern (those pages come from generateStaticParams), so the crawl
+// checks the real pages instead of reporting "[slug]" as a 404/orphan and
+// the real letter pages as phantom sitemap URLs.
+for (const route of [...ACTUAL_ROUTES]) {
+  if (!route.includes("[")) continue;
+  ACTUAL_ROUTES.delete(route);
+  const pattern = new RegExp(
+    "^" + route.replace(/\[[^\]]+\]/g, "[^/]+") + "$",
+  );
+  for (const p of sitemapPaths) if (pattern.test(p)) ACTUAL_ROUTES.add(p);
+}
 const sitemapPhantom = sitemapPaths.filter((p) => !ACTUAL_ROUTES.has(p));
 
 // ─── 3+4. Crawl every real route (fetched once, body reused) ───────────

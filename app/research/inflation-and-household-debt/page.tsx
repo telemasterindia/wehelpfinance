@@ -49,7 +49,7 @@ const FAQS = [
   },
   {
     q: "What happened to household savings rates during the inflation period?",
-    a: "The personal savings rate declined significantly from its 2020–2021 peak (driven by reduced spending opportunities and stimulus payments) to approximately 3.6% by 2025 — well below the pre-pandemic average of approximately 8%. This decline reflects both the return of normal consumption patterns and the draw-down of pandemic-era savings buffers to cover the gap between inflated essential costs and wages that grew more slowly.",
+    a: "The personal savings rate declined significantly from its 2020–2021 peak (driven by reduced spending opportunities and stimulus payments) to 4.1% in October 2026 (3.6% in September 2026), according to the Bureau of Economic Analysis, below its pre-pandemic level. This decline reflects both the return of normal consumption patterns and the draw-down of pandemic-era savings buffers to cover the gap between inflated essential costs and wages that grew more slowly.",
   },
   {
     q: "Is inflation still driving debt accumulation in 2026?",
@@ -287,15 +287,12 @@ export default function Page() {
               proportional terms.
             </p>
             <p>
-              Federal Reserve Bank of New York consumer survey data confirms the
-              behavioral mechanism. In surveys asking why credit card balances
-              increased, the most common responses in 2022–2025 were: paying for
-              everyday expenses like groceries and utilities (cited by
-              approximately 58% of balance-increasing households), unexpected
-              expenses (31%), and covering income gaps (22%). Discretionary
-              spending — the category most associated with "overspending"
-              narratives — was cited by fewer than 20% of households as a
-              primary reason for balance growth.
+              Consumer surveys point to the same mechanism: when people
+              explain why their card balances grew, everyday expenses like
+              groceries and utilities, unexpected bills, and gaps in income
+              come up far more often than discretionary spending. We have not
+              found one national survey that measures each reason reliably,
+              so we don&apos;t state percentages here.
             </p>
 
             <h2 id="savings-depletion">
@@ -318,9 +315,9 @@ export default function Page() {
             <p>
               These savings were drawn down to cover the gap between rising
               costs and wages from 2022 through 2025. Bureau of Economic
-              Analysis personal savings rate data shows the rate declining from
-              approximately 7.5% in 2021 to approximately 3.6% by 2025 — well
-              below the pre-pandemic average of approximately 8%. Independent
+              Analysis data shows the personal saving rate at 4.1% in October
+              2026 and 3.6% in September 2026, below its pre-pandemic level
+              and far below its 2020–2021 peak. Independent
               estimates suggest that the accumulated excess savings were
               substantially or fully depleted by mid-2024 for most income
               groups, with higher-income households retaining more savings and

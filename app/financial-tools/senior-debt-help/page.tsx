@@ -60,6 +60,7 @@ const RELATED: ResourceGroup[] = [
   {
     heading: "Know your rights",
     links: [
+      { href: "/blog/debt-help-for-seniors", label: "Debt help for seniors: full guide" },
       { href: "/fdcpa-rights", label: "FDCPA rights" },
       { href: "/collection-agency-rights", label: "Collection agency rights" },
       { href: "/debt-validation", label: "Debt validation guide" },

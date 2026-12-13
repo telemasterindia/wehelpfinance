@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
 
-Disallow: /thank-you
-Disallow: /credit-repair
-
 Sitemap: https://www.wehelpfinance.com/sitemap.xml
