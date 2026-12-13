@@ -292,25 +292,21 @@ export default function Page() {
           <h2>Authoritative references</h2>
           <p>
             The rules and the worksheet this tool follows are in IRS{" "}
-            <a href="https://www.irs.gov/publications/p4681" target="_blank" rel="noopener noreferrer">
+            <span>
               Publication 4681, Canceled Debts, Foreclosures, Repossessions, and Abandonments
-            </a>
+            </span>
             . How to claim the exclusion is in the{" "}
-            <a href="https://www.irs.gov/instructions/i982" target="_blank" rel="noopener noreferrer">
+            <span>
               Instructions for Form 982
-            </a>
+            </span>
             . When creditors must file a 1099-C is on the IRS page{" "}
-            <a href="https://www.irs.gov/forms-pubs/about-form-1099-c" target="_blank" rel="noopener noreferrer">
+            <span>
               About Form 1099-C
-            </a>
+            </span>
             , and the Taxpayer Advocate Service has a plain-English overview of{" "}
-            <a
-              href="https://www.taxpayeradvocate.irs.gov/get-help/general/cancellation-of-debt/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               cancellation of debt
-            </a>
+            </span>
             .
           </p>
           <p className="text-sm text-muted-foreground">
