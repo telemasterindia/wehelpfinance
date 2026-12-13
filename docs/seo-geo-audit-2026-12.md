@@ -113,7 +113,13 @@ No URL added, removed or renamed. No outbound links added.
 - **Address/phone/sameAs entity cleanup**: needs business confirmation of which profiles exist.
 - **Title/description length trims (P2)**: low impact; Google rewrites long titles.
 - **lastmod for the other 98 URLs**: no trustworthy per-page date source; adding build dates would make lastmod wrong.
-- **External citations as links**: conflicts with the business rule of no outbound links. Sources stay as plain text. This is a real GEO trade-off: plain-text sources still help, but linked primary sources are a stronger trust signal. Flagged for the owner, not changed.
+- **External citations as links**: not added in this PR. The site's outbound-link policy is:
+
+  No lead-diverting outbound links.
+
+  Authoritative citations to government agencies, regulators, official public sources, and original research providers are permitted when they directly support a factual, legal, regulatory, statistical, or YMYL claim.
+
+  Commercial providers, competing services, lead-generation sites, affiliate sites, free-assistance providers, and other destinations that may divert consumers away from WeHelpFinance must remain unlinked.
 - **Core Web Vitals work**: no field data available; nothing measured that justifies a change.
 
 ## NEW CONTENT NEEDED (only these)
