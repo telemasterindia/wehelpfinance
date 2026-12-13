@@ -35,10 +35,6 @@ const FAQS = [
     a: "Every state protects some equity in your main home through a \"homestead exemption,\" but the amount varies widely. A few states, including Florida and Texas, protect the home's full value within acreage limits. Others protect a set dollar amount. Mortgage lenders and tax authorities follow different rules. Our debt specialists can go over your state's rules with you for free.",
   },
   {
-    q: "Should I move my assets into a trust or LLC?",
-    a: "Not if you already owe money. A transfer made to avoid creditors can be reversed by a court, and bankruptcy courts can look back two years for most transfers and up to ten years for transfers into a trust that benefits yourself. Moving your home into an LLC or trust can also cost you the homestead protection you already have, and transfers can affect Medicaid eligibility.",
-  },
-  {
     q: "Are these results guaranteed?",
     a: "No. This checker gives general information based on federal rules and broad state patterns. Exact protections depend on your state's law and your situation. Talk to our debt specialists for free about your situation.",
   },
@@ -49,6 +45,7 @@ const RELATED: ResourceGroup[] = [
     heading: "Related tools",
     links: [
       { href: "/financial-tools/senior-debt-help", label: "Debt Help Finder for seniors" },
+      { href: "/financial-tools/social-security-garnishment-calculator", label: "Social Security garnishment calculator" },
       { href: "/financial-tools/letter-generator/judgment-proof", label: "Judgment-proof letter" },
       { href: "/financial-tools/letter-generator/stop-contact", label: "Stop-contact letter" },
       { href: "/financial-tools/letter-generator/stop-robocalls", label: "Stop-robocalls letter" },

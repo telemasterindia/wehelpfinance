@@ -196,13 +196,45 @@ const LIVE_TOOLS = [
     badge: "New",
     featured: false,
   },
-  {
+];
+
+// Tools built for older adults and retirees — shown in their own
+// "For seniors" section (anchor #seniors) below the general tools.
+const SENIOR_TOOLS = [
+ {
     href: "/financial-tools/senior-debt-help",
     name: "Debt Help Finder for Seniors",
     description:
-      "For older adults living on Social Security or a pension: answer 8 simple questions and get a plain-language plan to stop collector calls, protect your income, and respond if you're sued.",
+      "Answer 8 simple questions and get a plain-language plan to stop collector calls, protect your income, and respond if you're sued.",
     icon: HeartHandshake,
-    badge: "New",
+    badge: "Seniors",
+    featured: true,
+  },
+  {
+    href: "/financial-tools/social-security-garnishment-calculator",
+    name: "Social Security Garnishment Calculator",
+    description:
+      "See how much of your bank balance a debt collector can't touch when Social Security, SSI, VA or a federal pension is direct-deposited.",
+    icon: ShieldCheck,
+    badge: "Seniors",
+    featured: false,
+  },
+  {
+    href: "/financial-tools/retirement-income-debt-calculator",
+    name: "Retirement Income Debt Calculator",
+    description:
+      "On Social Security or a pension? See what's left after bills and minimum payments, and how long your debt will take to pay off.",
+    icon: PiggyBank,
+    badge: "Seniors",
+    featured: false,
+  },
+  {
+    href: "/financial-tools/401k-withdrawal-to-pay-debt-calculator",
+    name: "401(k) & IRA Withdrawal Cost Calculator",
+    description:
+      "Thinking of cashing out retirement savings to pay cards? See the taxes, the 10% early withdrawal tax and the growth you'd give up.",
+    icon: Wallet,
+    badge: "Seniors",
     featured: false,
   },
 ];
@@ -237,7 +269,7 @@ export default function Page() {
               "Free financial calculators from WeHelpFinance: debt payoff planning, settlement savings estimation, and more.",
             mainEntity: {
               "@type": "ItemList",
-              itemListElement: LIVE_TOOLS.map((t, i) => ({
+              itemListElement: [...LIVE_TOOLS, ...SENIOR_TOOLS].map((t, i) => ({
                 "@type": "ListItem",
                 position: i + 1,
                 name: t.name,
@@ -274,6 +306,13 @@ export default function Page() {
               <BookOpen className="h-4 w-4 text-primary" aria-hidden="true" /> Methodology on every tool
             </span>
           </div>
+
+          <a
+            href="#seniors"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-card px-4 py-2 text-sm font-semibold text-primary transition hover:border-primary"
+          >
+            <HeartHandshake className="h-4 w-4" aria-hidden="true" /> Tools for seniors and retirees
+          </a>
         </div>
       </section>
 
@@ -314,6 +353,52 @@ export default function Page() {
               </Link>
             );
           })}
+        </div>
+      </section>
+
+      {/* ── For seniors ── */}
+      <section id="seniors" className="container-page scroll-mt-24 pb-12" aria-labelledby="senior-tools-heading">
+        <div className="rounded-3xl border border-primary/30 bg-primary-soft/20 p-6 lg:p-8">
+          <h2 id="senior-tools-heading" className="!mt-0 font-display text-2xl text-foreground">
+            For seniors and retirees
+          </h2>
+          <p className="mt-2 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            Living on Social Security, a pension or retirement savings? These free tools are built
+            for your situation, in plain words, with no sign-up.
+          </p>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            {SENIOR_TOOLS.map((t) => {
+              const Icon = t.icon;
+              return (
+                <Link
+                  key={t.href}
+                  href={t.href}
+                  className={`group flex flex-col rounded-3xl border bg-card p-6 transition hover:border-primary hover:shadow-md lg:p-8 ${
+                    t.featured ? "border-primary/40 bg-primary-soft/20" : "border-border"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-primary-soft">
+                      <Icon className="h-6 w-6 text-primary" aria-hidden="true" />
+                    </span>
+                    <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
+                      {t.badge}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 font-display text-xl font-semibold text-foreground group-hover:text-primary">
+                    {t.name}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    {t.description}
+                  </p>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                    Open {t.name}
+                    <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 

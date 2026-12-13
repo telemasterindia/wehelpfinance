@@ -35,10 +35,6 @@ const FAQS = [
     a: "No. Changing your address can cause you to miss court papers. If you are sued and don't respond, the collector can win automatically and ask the court to take money from your bank account. Using a stop-contact letter is a safer way to get peace and quiet.",
   },
   {
-    q: "Should I put my house or savings in a trust or LLC to protect them?",
-    a: "Not after you already have debt. Moving property to a trust, an LLC, or a family member when you owe money can be undone by a court as a fraudulent transfer, can remove protections you already have (such as your state's homestead protection), and can affect Medicaid eligibility. Most older adults' main assets, like Social Security, retirement plans, and some home equity, are already protected by law.",
-  },
-  {
     q: "What should I do if I'm sued over a debt?",
     a: "Don't ignore it. You usually have 14 to 30 days, depending on your state and court, to file a written answer. Contact the court's self-help center for answer forms and talk to our team right away for a free review of your options. Common defenses include asking the creditor to prove it owns the debt and checking whether the debt is too old to sue on.",
   },
@@ -52,6 +48,9 @@ const RELATED: ResourceGroup[] = [
   {
     heading: "Tools for older adults",
     links: [
+      { href: "/financial-tools/social-security-garnishment-calculator", label: "Social Security garnishment calculator" },
+      { href: "/financial-tools/retirement-income-debt-calculator", label: "Retirement income debt calculator" },
+      { href: "/financial-tools/401k-withdrawal-to-pay-debt-calculator", label: "401(k) withdrawal cost calculator" },
       { href: "/financial-tools/am-i-protected", label: "Am I Protected? checker" },
       { href: "/financial-tools/letter-generator/judgment-proof", label: "Judgment-proof letter" },
       { href: "/financial-tools/letter-generator/stop-contact", label: "Stop-contact letter" },
