@@ -9,7 +9,7 @@ import { faqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
 import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/seo";
 
 const CANONICAL = "https://www.wehelpfinance.com/financial-tools/am-i-protected";
-const TITLE = "Am I Protected From Debt Collectors? Free Checker for Seniors | WeHelpFinance";
+const TITLE = "Am I Protected From Debt Collectors? Free Income & Asset Checker | WeHelpFinance";
 const DESCRIPTION =
   "See which of your income and assets are usually safe from debt collectors: Social Security, VA benefits, 401(k), IRA, your home and car. Free, private, plain-language checker.";
 
@@ -46,7 +46,7 @@ const FAQS = [
 
 const RELATED: ResourceGroup[] = [
   {
-    heading: "Tools for older adults",
+    heading: "Related tools",
     links: [
       { href: "/financial-tools/senior-debt-help", label: "Debt Help Finder for seniors" },
       { href: "/financial-tools/letter-generator/judgment-proof", label: "Judgment-proof letter" },
@@ -107,7 +107,7 @@ export default function Page() {
           </nav>
           <h1>Is my money protected from debt collectors?</h1>
           <p className="mt-4 max-w-2xl text-xl leading-relaxed text-muted-foreground">
-            Most of what many older adults own is already protected by law. Tell us what you have, and we&rsquo;ll
+            Many people have more protected by law than they think. Tell us what you have, and we&rsquo;ll
             show what is usually safe and what may be at risk.
           </p>
           <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">

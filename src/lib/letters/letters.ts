@@ -699,7 +699,7 @@ const judgmentProof: LetterDef = {
   recipientLabel: "Creditor or collector",
   metaTitle: "Free Judgment-Proof Letter (Protected Income Notice) | WeHelpFinance",
   metaDescription:
-    "Tell a collector your only income is protected, like Social Security or VA benefits, and ask them to stop. Free judgment-proof letter generator for seniors and others.",
+    "Tell a collector your only income is protected, like Social Security or VA benefits, and ask them to stop. Free judgment-proof letter generator.",
   summary: "Tell a collector your income is protected, like Social Security, and ask them to stop.",
   intro:
     "Federal law protects Social Security, SSI, VA benefits, and certain other federal benefits from ordinary debt collectors. If those benefits are your only income and you have no property a collector could take, you may be \"judgment-proof\": even if a collector sued and won, it usually could not collect. This letter explains your situation and asks the collector to stop. It does not erase the debt.",

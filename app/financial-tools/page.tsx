@@ -71,42 +71,6 @@ const RELATED: ResourceGroup[] = [
 
 const LIVE_TOOLS = [
   {
-    href: "/financial-tools/senior-debt-help",
-    name: "Debt Help Finder for Seniors",
-    description:
-      "For older adults living on Social Security or a pension: answer 8 simple questions and get a plain-language plan to stop collector calls, protect your income, and respond if you're sued.",
-    icon: HeartHandshake,
-    badge: "New",
-    featured: false,
-  },
-  {
-    href: "/financial-tools/collector-tracker",
-    name: "Collector Tracker",
-    description:
-      "Call log, collector contacts and certified mail tracker in one place. Flags calls that may break federal rules, like 7 calls in 7 days, and counts down your 30-day validation window. Saved only on your device.",
-    icon: Phone,
-    badge: "New",
-    featured: false,
-  },
-  {
-    href: "/financial-tools/multi-letter-builder",
-    name: "Multi-Creditor Letter Builder",
-    description:
-      "Enter your details once, add every collector, and print a separate validation, stop-contact, judgment-proof, dispute or hardship letter for each one.",
-    icon: Files,
-    badge: "New",
-    featured: false,
-  },
-  {
-    href: "/financial-tools/am-i-protected",
-    name: "Am I Protected? Checker",
-    description:
-      "See which income and assets are usually safe from debt collectors — Social Security, VA benefits, 401(k), IRA, your home and car — with clear green, yellow and red results.",
-    icon: ShieldCheck,
-    badge: "New",
-    featured: false,
-  },
-  {
     href: "/financial-tools/financial-health-score",
     name: "Financial Health Score",
     description:
@@ -116,20 +80,38 @@ const LIVE_TOOLS = [
     featured: true,
   },
   {
-    href: "/financial-tools/consumer-rights-wizard",
-    name: "Consumer Rights & Debt Options Wizard",
+    href: "/debt-settlement-calculator",
+    name: "Debt Settlement Calculator",
     description:
-      "Know your rights with debt collectors, understand debt validation, and see every option worth exploring — a guided educational wizard with a printable summary.",
+      "Estimate what your debt could realistically settle for, program costs, and your savings versus minimum payments.",
     icon: Scale,
-    badge: "New",
+    badge: "Popular",
     featured: false,
   },
   {
-    href: "/financial-tools/letter-generator",
-    name: "Debt Letter Generator",
+    href: "/financial-tools/debt-payoff-calculator",
+    name: "Debt Payoff Calculator",
     description:
-      "Build a debt validation, collection dispute, stop-contact, judgment-proof, stop-robocalls, hardship, settlement, or paid-in-full letter — edit it, then print or save as PDF. Nothing is stored.",
-    icon: FileText,
+      "Enter unlimited debts and compare the Snowball and Avalanche methods side by side — debt-free date, total interest, and live charts.",
+    icon: Calculator,
+    badge: "Free",
+    featured: true,
+  },
+  {
+    href: "/financial-tools/debt-solutions-comparison",
+    name: "Debt Solutions Comparison",
+    description:
+      "Minimum payments vs. settlement vs. consolidation vs. DMP — every path's payment, timeline, cost, and credit impact in one honest table.",
+    icon: Scale,
+    badge: "Popular",
+    featured: false,
+  },
+  {
+    href: "/financial-tools/dti-calculator",
+    name: "Debt-to-Income (DTI) Calculator",
+    description:
+      "Front-end and back-end DTI computed the way lenders do — with qualification bands and the exact dollars of debt to eliminate.",
+    icon: Scale,
     badge: "New",
     featured: false,
   },
@@ -152,29 +134,38 @@ const LIVE_TOOLS = [
     featured: false,
   },
   {
-    href: "/financial-tools/debt-solutions-comparison",
-    name: "Debt Solutions Comparison",
+    href: "/financial-tools/consumer-rights-wizard",
+    name: "Consumer Rights & Debt Options Wizard",
     description:
-      "Minimum payments vs. settlement vs. consolidation vs. DMP — every path's payment, timeline, cost, and credit impact in one honest table.",
+      "Know your rights with debt collectors, understand debt validation, and see every option worth exploring — a guided educational wizard with a printable summary.",
     icon: Scale,
-    badge: "Popular",
+    badge: "New",
     featured: false,
   },
   {
-    href: "/financial-tools/debt-payoff-calculator",
-    name: "Debt Payoff Calculator",
+    href: "/financial-tools/letter-generator",
+    name: "Debt Letter Generator",
     description:
-      "Enter unlimited debts and compare the Snowball and Avalanche methods side by side — debt-free date, total interest, and live charts.",
-    icon: Calculator,
-    badge: "Free",
-    featured: true,
+      "Build a debt validation, collection dispute, stop-contact, judgment-proof, stop-robocalls, hardship, settlement, or paid-in-full letter — edit it, then print or save as PDF. Nothing is stored.",
+    icon: FileText,
+    badge: "New",
+    featured: false,
   },
   {
-    href: "/financial-tools/dti-calculator",
-    name: "Debt-to-Income (DTI) Calculator",
+    href: "/financial-tools/multi-letter-builder",
+    name: "Multi-Creditor Letter Builder",
     description:
-      "Front-end and back-end DTI computed the way lenders do — with qualification bands and the exact dollars of debt to eliminate.",
-    icon: Scale,
+      "Enter your details once, add every collector, and print a separate validation, stop-contact, judgment-proof, dispute or hardship letter for each one.",
+    icon: Files,
+    badge: "New",
+    featured: false,
+  },
+  {
+    href: "/financial-tools/collector-tracker",
+    name: "Collector Tracker",
+    description:
+      "Call log, collector contacts and certified mail tracker in one place. Flags calls that may break federal rules, like 7 calls in 7 days, and counts down your 30-day validation window. Saved only on your device.",
+    icon: Phone,
     badge: "New",
     featured: false,
   },
@@ -197,12 +188,21 @@ const LIVE_TOOLS = [
     featured: false,
   },
   {
-    href: "/debt-settlement-calculator",
-    name: "Debt Settlement Calculator",
+    href: "/financial-tools/am-i-protected",
+    name: "Am I Protected? Checker",
     description:
-      "Estimate what your debt could realistically settle for, program costs, and your savings versus minimum payments.",
-    icon: Scale,
-    badge: "Popular",
+      "See which of your income and assets are usually safe from debt collectors, like wages, retirement accounts, your home and car, with clear green, yellow and red results.",
+    icon: ShieldCheck,
+    badge: "New",
+    featured: false,
+  },
+  {
+    href: "/financial-tools/senior-debt-help",
+    name: "Debt Help Finder for Seniors",
+    description:
+      "For older adults living on Social Security or a pension: answer 8 simple questions and get a plain-language plan to stop collector calls, protect your income, and respond if you're sued.",
+    icon: HeartHandshake,
+    badge: "New",
     featured: false,
   },
 ];
