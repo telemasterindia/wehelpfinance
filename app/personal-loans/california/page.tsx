@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   title:
     "Personal Loans in California — Options for CA Residents | WeHelpFinance",
   description:
-    "California caps personal loan rates at 36% APR for loans $2,500–$10,000 — one of the strongest consumer protections in the US. Explore personal loan options for California residents.",
+    "Personal loans in California: how state rate caps on $2,500–$9,999 loans protect you, and how to compare lenders. Free, no-obligation consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Personal Loans in California | WeHelpFinance",
     description:
-      "California's 36% APR cap on $2,500–$10,000 loans protects borrowers. Explore your personal loan options — free consultation.",
+      "California's rate cap on $2,500–$9,999 loans from licensed lenders protects borrowers. Explore your personal loan options — free consultation.",
     url: CANONICAL,
     type: "website",
     images: [DEFAULT_OG_IMAGE],
@@ -33,11 +33,11 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is California's interest rate cap on personal loans?",
-    a: "California caps interest rates on consumer loans of $2,500–$10,000 at 36% APR — one of the strongest protections in the country for this loan range. For loans above $10,000, rates are generally unregulated by the state. California requires clear APR disclosure on all consumer loan products.",
+    a: "For consumer loans of at least $2,500 and under $10,000 from lenders licensed under the California Financing Law, the rate is capped at 36% a year plus the federal funds rate. Banks and credit unions are regulated separately, and loans of $10,000 or more are not covered by this cap. Federal law requires every lender to disclose the APR.",
   },
   {
     q: "Can I use a personal loan to consolidate credit card debt in California?",
-    a: "Yes — and California's 36% APR cap means borrowers accessing loans in the $2,500–$10,000 range have meaningful rate protection. For larger consolidation amounts, comparing credit union rates against online lenders is important since the cap does not apply above $10,000.",
+    a: "Yes — and California's rate cap (36% plus the federal funds rate) gives borrowers of $2,500–$9,999 from licensed finance lenders meaningful rate protection. For larger consolidation amounts, compare credit union rates against online lenders, since the cap does not apply at $10,000 or more.",
   },
   {
     q: "What credit score do I need for a personal loan in California?",
@@ -99,9 +99,9 @@ export default function Page() {
             <span className="italic text-primary">California</span>
           </>
         }
-        lede="California has the most competitive personal lending market of any US state — and since 2020, one of the strongest rate protections for borrowers seeking loans between $2,500 and $10,000. Understanding the 36% APR cap and how it works helps California residents access fair-priced loans and avoid predatory alternatives."
+        lede="California has the most competitive personal lending market of any US state — and since 2020, one of the strongest rate protections for borrowers seeking loans between $2,500 and $9,999. Understanding the state rate cap and how it works helps California residents access fair-priced loans and avoid predatory alternatives."
         bullets={[
-          "36% APR cap on consumer loans $2,500–$10,000 — meaningful protection for this range",
+          "Rate cap of 36% plus the federal funds rate on licensed lenders' $2,500–$9,999 loans",
           "Most competitive credit union market in the country",
           "Strong disclosure requirements on all consumer loan products",
           "Options for debt consolidation across credit profiles",
@@ -122,20 +122,22 @@ export default function Page() {
             </p>
             <p>{S.personalLoans.lendingContext}</p>
             <p>{S.personalLoans.localEconomy}</p>
-            <h2>California's 36% APR Cap: What It Means for You</h2>
+            <h2>California's Rate Cap: What It Means for You</h2>
             <p>{S.personalLoans.usuryCap}</p>
             <p>
               This cap — enacted through AB 539 in 2020 — was specifically
               designed to address the "middle market" of personal loans that
               previously had no rate protection. Before this law, lenders could
-              charge rates of 90–200% on loans in this range while technically
-              staying legal. The 36% cap brought California in line with the
+              charge triple-digit APRs on loans in this range while staying
+              legal. The cap brought California in line with the
               strongest consumer-protective states.
             </p>
             <p>
-              One important caveat: the cap applies to loans of $2,500–$10,000.
-              For larger consolidation amounts, the cap does not apply. Some
-              lenders structure loan offers above $10,000 to avoid the cap —
+              One important caveat: the cap applies to loans of at least $2,500 and under
+              $10,000 from lenders licensed under the California Financing Law;
+              banks and credit unions are regulated separately. For larger
+              consolidation amounts, the cap does not apply. Some lenders
+              structure loan offers at $10,000 or more to avoid the cap —
               review the loan structure carefully when comparing options for
               larger amounts.
             </p>

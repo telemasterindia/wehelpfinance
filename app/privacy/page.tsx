@@ -4,12 +4,12 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy Policy | WeHelpFinance",
   description:
-    "How WeHelpFinance collects, uses, and protects your information.",
+    "How WeHelpFinance collects, uses, shares, and protects your information, including when we share your details with providers matched to your request.",
   alternates: { canonical: "/privacy" },
   openGraph: {
     title: "Privacy Policy | WeHelpFinance",
     description:
-      "How WeHelpFinance collects, uses, and protects your information.",
+      "How WeHelpFinance collects, uses, shares, and protects your information, including when we share your details with providers matched to your request.",
     url: "/privacy",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Privacy Policy | WeHelpFinance",
     description:
-      "How WeHelpFinance collects, uses, and protects your information.",
+      "How WeHelpFinance collects, uses, shares, and protects your information, including when we share your details with providers matched to your request.",
     images: [DEFAULT_OG_IMAGE.url],
   },
 };

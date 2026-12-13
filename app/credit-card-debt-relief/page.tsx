@@ -7,7 +7,7 @@ import { faqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
 export const metadata: Metadata = {
   title: "Credit Card Debt Relief — Stop the Interest Cycle | WeHelpFinance",
   description:
-    "Trapped paying minimum payments that never reduce your balance? Explore credit card debt relief options with an independent specialist. Free consultation, no obligation.",
+    "Stuck making minimum payments that never shrink the balance? Compare credit card debt relief options with an independent specialist. Free, no obligation.",
   alternates: {
     canonical: "https://www.wehelpfinance.com/credit-card-debt-relief",
   },

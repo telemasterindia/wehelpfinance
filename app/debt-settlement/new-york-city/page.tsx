@@ -9,7 +9,7 @@ const CANONICAL = `https://www.wehelpfinance.com/debt-settlement/new-york-city`;
 
 export const metadata: Metadata = {
   title: `Debt Settlement in New York City, NY — Free Consultation | WeHelpFinance`,
-  description: `New York City residents facing high credit card balances have debt settlement options. New York has a 3-year statute of limitations on credit card debt. Free consultation.`,
+  description: `Debt settlement in New York City: how New York's 3-year statute of limitations and debt collection rules apply. Free, no-obligation consultation.`,
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: `Debt Settlement in New York City | WeHelpFinance`,

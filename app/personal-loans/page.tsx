@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   title:
     "Personal Loans - Compare Options for Debt Consolidation | WeHelpFinance",
   description:
-    "A complete guide to personal loans in 2026: how they compare to debt settlement, what credit score you need, typical APR ranges, and qualification criteria. Free specialist consultation.",
+    "Personal loans in 2026: how they compare to debt settlement, the credit score you need, typical APR ranges, and who qualifies. Free consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Personal Loans | WeHelpFinance",

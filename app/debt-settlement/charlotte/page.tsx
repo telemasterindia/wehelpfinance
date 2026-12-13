@@ -10,7 +10,7 @@ const CANONICAL = "https://www.wehelpfinance.com/debt-settlement/charlotte";
 export const metadata: Metadata = {
   title: "Debt Settlement in Charlotte, NC — Free Consultation | WeHelpFinance",
   description:
-    "Charlotte is the banking capital of the Southeast. North Carolina prohibits wage garnishment for consumer debt and has a 3-year statute of limitations. Free consultation.",
+    "Debt settlement in Charlotte, NC: how North Carolina's wage garnishment limits and 3-year statute of limitations apply. Free consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Settlement in Charlotte | WeHelpFinance",

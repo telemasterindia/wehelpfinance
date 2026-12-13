@@ -13,11 +13,11 @@ const CANONICAL = `https://www.wehelpfinance.com/research/${META.slug}`;
 
 export const metadata: Metadata = {
   title: `${META.title} | WeHelpFinance Research`,
-  description: META.excerpt,
+  description: META.metaDescription ?? META.excerpt,
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: META.title,
-    description: META.excerpt,
+    description: META.metaDescription ?? META.excerpt,
     url: CANONICAL,
     type: "article",
     images: [DEFAULT_OG_IMAGE],
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: META.title,
-    description: META.excerpt,
+    description: META.metaDescription ?? META.excerpt,
     images: [DEFAULT_TWITTER_IMAGE],
   },
 };

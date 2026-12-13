@@ -17,7 +17,7 @@ const CANONICAL = "https://www.wehelpfinance.com/financial-tools/debt-payoff-cal
 export const metadata: Metadata = {
   title: "Debt Payoff Calculator — Snowball vs. Avalanche Planner | WeHelpFinance",
   description:
-    "Free debt payoff calculator. Enter unlimited debts, compare the Snowball and Avalanche methods side by side, and see your debt-free date, total interest, and how much an extra payment saves.",
+    "Free debt payoff calculator: compare Snowball and Avalanche side by side and see your debt-free date, total interest, and what extra payments save.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Free Debt Payoff Calculator — Snowball vs. Avalanche | WeHelpFinance",

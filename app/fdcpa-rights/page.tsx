@@ -6,7 +6,7 @@ import { faqJsonLd, breadcrumbJsonLd, articleJsonLd } from "@/lib/schema";
 const SLUG = "fdcpa-rights";
 const TITLE = "Your FDCPA Rights: What Debt Collectors Can and Cannot Do";
 const EXCERPT =
-  "The Fair Debt Collection Practices Act gives you powerful protections against abusive, deceptive, and unfair debt collection. Here is a complete guide to what collectors can and cannot legally do.";
+  "Your rights under the Fair Debt Collection Practices Act: what debt collectors can and cannot do, and how to act if your rights are violated.";
 const PUBLISHED = "2026-06-24";
 const AUTHOR = AUTHORS.financial_education;
 

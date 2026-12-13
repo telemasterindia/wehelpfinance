@@ -10,7 +10,7 @@ const CANONICAL = "https://www.wehelpfinance.com/tax-relief/texas";
 export const metadata: Metadata = {
   title: "Tax Relief in Texas — IRS Debt Help for TX Residents | WeHelpFinance",
   description:
-    "Texas has no state income tax — but IRS federal tax debt is a significant issue for the state's large self-employed and 1099 workforce. Explore tax relief options for Texas residents.",
+    "Texas has no state income tax, but IRS debt is common among self-employed and 1099 workers. Explore federal tax relief options for Texans.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Tax Relief in Texas | WeHelpFinance",

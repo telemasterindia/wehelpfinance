@@ -4,12 +4,12 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "WeHelpFinance — Debt Relief, Tax Relief & Personal Loan Help",
   description:
-    "Making good money but still struggling with debt? WeHelpFinance connects you with independent specialists for debt relief, tax relief, and personal loans. Free, with no obligation.",
+    "Making good money but still struggling with debt? Get free help with debt relief, tax relief, and personal loans from independent specialists. No obligation.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "WeHelpFinance — Debt Relief, Tax Relief & Personal Loan Help",
     description:
-      "Making good money but still struggling with debt? WeHelpFinance connects you with independent specialists for debt relief, tax relief, and personal loans. Free, with no obligation.",
+      "Making good money but still struggling with debt? Get free help with debt relief, tax relief, and personal loans from independent specialists. No obligation.",
     url: "/",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "WeHelpFinance - Debt Relief, Tax Relief & Personal Loan Help",
     description:
-      "Making good money but still struggling with debt? WeHelpFinance connects you with independent specialists for debt relief, tax relief, and personal loans. Free, with no obligation.",
+      "Making good money but still struggling with debt? Get free help with debt relief, tax relief, and personal loans from independent specialists. No obligation.",
     images: [DEFAULT_TWITTER_IMAGE],
   },
 };

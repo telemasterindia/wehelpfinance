@@ -9,7 +9,7 @@ const CITY = CITY_GUIDES.orlando;
 export const metadata: Metadata = {
   title: "Debt Relief Options for Orlando, FL Residents | WeHelpFinance",
   description:
-    "Working hourly or seasonal hours in Orlando's tourism economy and falling behind on credit cards? A plain-language guide to debt settlement, Florida law, risks, and alternatives.",
+    "Hourly or seasonal work in Orlando and behind on credit cards? A plain-language guide to debt settlement, Florida law, risks, and alternatives.",
   alternates: { canonical: "https://www.wehelpfinance.com/debt-settlement/orlando" },
   openGraph: {
     title: "Debt Settlement in Orlando, FL | WeHelpFinance",

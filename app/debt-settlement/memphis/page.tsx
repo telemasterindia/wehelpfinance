@@ -9,7 +9,7 @@ const CITY = CITY_GUIDES.memphis;
 export const metadata: Metadata = {
   title: "Memphis, TN Debt Settlement: Options & Tennessee Law | WeHelpFinance",
   description:
-    "A plain-language guide for Shelby County residents: how debt settlement works, Tennessee's new debt resolution registration law, real risks, and alternatives to consider first.",
+    "Debt settlement in Memphis: how it works, Tennessee's new debt resolution registration law, the real risks, and alternatives to consider first.",
   alternates: { canonical: "https://www.wehelpfinance.com/debt-settlement/memphis" },
   openGraph: {
     title: "Debt Settlement in Memphis, TN | WeHelpFinance",

@@ -9,7 +9,7 @@ const CITY = CITY_GUIDES.nashville;
 export const metadata: Metadata = {
   title: "Debt Settlement in Nashville, TN: What to Know | WeHelpFinance",
   description:
-    "Tennessee's new Debt Resolution Services Act, statute of limitations, wage garnishment rules, and a plain-language look at how debt settlement works for Nashville-area residents.",
+    "Debt settlement in Nashville: Tennessee's Debt Resolution Services Act, statute of limitations, garnishment rules, and how settlement works.",
   alternates: { canonical: "https://www.wehelpfinance.com/debt-settlement/nashville" },
   openGraph: {
     title: "Debt Settlement in Nashville, TN | WeHelpFinance",

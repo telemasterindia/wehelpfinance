@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title:
     "Personal Loans in Pennsylvania — Options for PA Residents | WeHelpFinance",
   description:
-    "Pennsylvania effectively prohibits payday loans and has a traditional community banking culture. Explore personal loan options for Pennsylvania residents — free consultation.",
+    "Personal loans in Pennsylvania, where payday loans are effectively banned. Compare banks, credit unions, and online lenders. Free consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Personal Loans in Pennsylvania | WeHelpFinance",

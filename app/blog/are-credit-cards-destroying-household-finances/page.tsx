@@ -8,7 +8,7 @@ import { ComparisonTable, KeyTakeaway } from "@/components/ContentAuthorityBlock
 const SLUG = "are-credit-cards-destroying-household-finances";
 const TITLE = "Are Credit Cards Destroying Household Finances?";
 const EXCERPT =
-  "It's a provocative question, and the honest answer is more specific than yes or no. Here's what Federal Reserve and New York Fed data actually shows — and who is genuinely most exposed.";
+  "Are credit cards wrecking household budgets? What Federal Reserve and New York Fed data actually shows, and which households are most exposed.";
 const PUBLISHED = "2026-09-28";
 const UPDATED = "2026-12-12";
 const AUTHOR = AUTHORS.research;

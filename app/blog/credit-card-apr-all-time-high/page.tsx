@@ -6,7 +6,7 @@ import { faqJsonLd, breadcrumbJsonLd, articleJsonLd } from "@/lib/schema";
 const SLUG = "credit-card-apr-all-time-high";
 const TITLE = "Credit Card APR Is Near Historic Highs — Here's What To Do";
 const EXCERPT =
-  "Average credit card interest rates have stayed near historic highs through 2025–2026. Here's what that means for your balance and what practical steps you can take right now.";
+  "Credit card APRs have stayed near record highs through 2026. What that means for your balance, and practical steps you can take right now.";
 const PUBLISHED = "2026-05-13";
 const UPDATED = "2026-12-12";
 const AUTHOR = AUTHORS.research;

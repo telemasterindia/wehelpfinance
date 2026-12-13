@@ -7,7 +7,7 @@ import { faqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
 export const metadata: Metadata = {
   title: "Debt Consolidation — One Payment, Lower Stress | WeHelpFinance",
   description:
-    "Combine multiple debts into one manageable monthly payment. Explore debt consolidation options with an independent specialist — free consultation, no obligation.",
+    "Combine several debts into one monthly payment. Compare debt consolidation options with an independent specialist. Free consultation, no obligation.",
   alternates: { canonical: "https://www.wehelpfinance.com/debt-consolidation" },
   openGraph: {
     title: "Debt Consolidation — One Payment, Lower Stress | WeHelpFinance",

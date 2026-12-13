@@ -8,7 +8,7 @@ const SLUG = "debt-validation-letter";
 const TITLE =
   "Debt Validation Letter: A Complete Template and Step-by-Step Guide";
 const EXCERPT =
-  "A debt validation letter is the written document you send to a debt collector to trigger your legal right to verification. Here is the exact template, what to include, and how to send it correctly.";
+  "Free debt validation letter template: what to include, when to send it within the 30-day window, and how to keep proof the collector received it.";
 const PUBLISHED = "2026-06-24";
 const AUTHOR = AUTHORS.financial_education;
 

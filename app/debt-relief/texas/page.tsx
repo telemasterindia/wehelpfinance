@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title:
     "Debt Relief in Texas — Free Consultation for TX Residents | WeHelpFinance",
   description:
-    "Texas prohibits wage garnishment for consumer debt and offers an unlimited homestead exemption. Explore debt relief options for Texas residents — free, no-obligation consultation.",
+    "Texas bars wage garnishment for most consumer debt and has a strong homestead exemption. Explore debt relief options for Texans. Free consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Debt Relief in Texas | WeHelpFinance",

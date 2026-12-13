@@ -59,7 +59,7 @@ const RESEARCH_DATE = "September 2026";
 export const metadata: Metadata = {
   title: "Back Taxes Help — Resolve Unfiled & Unpaid Tax Debt | WeHelpFinance",
   description:
-    "Owe back taxes to the IRS? Whether you have unfiled returns or unpaid balances, an independent tax specialist can help you resolve your situation. Free consultation.",
+    "Owe back taxes or have unfiled returns? Learn your IRS options and talk with an independent tax specialist. Free consultation, no obligation.",
   alternates: { canonical: "https://www.wehelpfinance.com/back-taxes-help" },
   openGraph: {
     title:

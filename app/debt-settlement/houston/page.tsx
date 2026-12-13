@@ -9,7 +9,7 @@ const CANONICAL = `https://www.wehelpfinance.com/debt-settlement/houston`;
 
 export const metadata: Metadata = {
   title: `Debt Settlement in Houston, TX — Free Consultation | WeHelpFinance`,
-  description: `Houston residents benefit from Texas's no-wage-garnishment protection. Explore debt settlement options for Houston area residents — free, no-obligation consultation.`,
+  description: `Debt settlement in Houston, TX: how Texas's ban on wage garnishment for most consumer debt protects you. Free, no-obligation consultation.`,
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: `Debt Settlement in Houston | WeHelpFinance`,

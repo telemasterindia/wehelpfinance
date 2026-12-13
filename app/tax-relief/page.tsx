@@ -26,7 +26,7 @@ const CANONICAL = "https://www.wehelpfinance.com/tax-relief";
 export const metadata: Metadata = {
   title: "Tax Relief - IRS Back Tax Help & Resolution Options | WeHelpFinance",
   description:
-    "A complete guide to IRS tax relief in 2026: Offer in Compromise, installment agreements, Currently Not Collectible status, and penalty abatement compared. Free specialist consultation.",
+    "Compare IRS tax relief options for 2026: Offer in Compromise, installment agreements, Currently Not Collectible, and penalty abatement. Free consultation.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Tax Relief | WeHelpFinance",

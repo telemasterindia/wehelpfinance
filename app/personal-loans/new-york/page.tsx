@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title:
     "Personal Loans in New York — Options for NY Residents | WeHelpFinance",
   description:
-    "New York's 16% civil usury cap limits many online lenders from operating in the state. Learn where New York residents can access competitive personal loans and what alternatives exist.",
+    "Personal loans in New York: how the 16% civil usury cap limits many online lenders, where to find competitive rates, and alternatives.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Personal Loans in New York | WeHelpFinance",

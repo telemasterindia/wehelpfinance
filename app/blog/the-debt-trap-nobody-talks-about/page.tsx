@@ -8,7 +8,7 @@ import { KeyTakeaway } from "@/components/ContentAuthorityBlocks";
 const SLUG = "the-debt-trap-nobody-talks-about";
 const TITLE = "The Debt Trap Nobody Talks About";
 const EXCERPT =
-  "It rarely starts with one bad decision. It starts with a shrinking gap between income and required expenses — and credit quietly filling that gap until the gap is the debt itself.";
+  "Debt rarely starts with one bad decision. How a shrinking gap between income and costs gets filled by credit, and how to close that gap.";
 const PUBLISHED = "2026-09-28";
 const AUTHOR = AUTHORS.financial_education;
 

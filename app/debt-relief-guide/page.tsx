@@ -22,7 +22,7 @@ const CANONICAL_URL = `https://www.wehelpfinance.com${CANONICAL_PATH}`;
 const META_TITLE =
   "Debt Relief Guide: Options, Programs & Costs (2026)";
 const META_DESCRIPTION =
-  "A complete, unbiased guide to debt relief: debt settlement, consolidation, management plans, bankruptcy, and DIY strategies. Real costs, credit impact, and how to avoid scams.";
+  "An unbiased guide to debt relief: settlement, consolidation, management plans, bankruptcy, and DIY. Real costs, credit impact, and scams to avoid.";
 
 // On-page H1 — exactly as specified in the content brief.
 const H1_TITLE = "Debt Relief Explained: The Complete Guide to Your Options";

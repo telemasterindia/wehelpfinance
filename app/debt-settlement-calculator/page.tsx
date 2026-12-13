@@ -18,7 +18,7 @@ const CANONICAL = "https://www.wehelpfinance.com/debt-settlement-calculator";
 export const metadata: Metadata = {
   title: "Debt Settlement Calculator 2026 — Estimate Your Savings | WeHelpFinance",
   description:
-    "Free debt settlement calculator. Enter your debt, creditors, and delinquency status to see a realistic settlement estimate, program cost, monthly deposit, timeline, and savings vs. minimum payments.",
+    "Free debt settlement calculator: estimate a realistic settlement, program cost, monthly deposit, timeline, and savings vs. minimum payments.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Free Debt Settlement Calculator | WeHelpFinance",

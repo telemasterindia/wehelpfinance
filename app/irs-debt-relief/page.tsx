@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title:
     "IRS Debt Relief — Stop Collections & Resolve Tax Debt | WeHelpFinance",
   description:
-    "Received an IRS notice or facing wage garnishment? Explore IRS debt relief options including Offer in Compromise, payment plans, and penalty abatement. Free consultation.",
+    "Got an IRS notice or facing a levy? Compare IRS debt relief options: Offer in Compromise, payment plans, and penalty abatement. Free consultation.",
   alternates: { canonical: "https://www.wehelpfinance.com/irs-debt-relief" },
   openGraph: {
     title:
