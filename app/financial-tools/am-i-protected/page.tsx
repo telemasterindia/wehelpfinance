@@ -9,7 +9,7 @@ import { faqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
 import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/seo";
 
 const CANONICAL = "https://www.wehelpfinance.com/financial-tools/am-i-protected";
-const TITLE = "Am I Protected From Debt Collectors? Free Checker for Seniors | WeHelpFinance";
+const TITLE = "Am I Protected From Debt Collectors? Free Income & Asset Checker | WeHelpFinance";
 const DESCRIPTION =
   "See which of your income and assets are usually safe from debt collectors: Social Security, VA benefits, 401(k), IRA, your home and car. Free, private, plain-language checker.";
 
@@ -32,23 +32,20 @@ const FAQS = [
   },
   {
     q: "Can a creditor take my house?",
-    a: "Every state protects some equity in your main home through a \"homestead exemption,\" but the amount varies widely. A few states, including Florida and Texas, protect the home's full value within acreage limits. Others protect a set dollar amount. Mortgage lenders and tax authorities follow different rules. Free legal aid can tell you your state's amount.",
-  },
-  {
-    q: "Should I move my assets into a trust or LLC?",
-    a: "Not if you already owe money. A transfer made to avoid creditors can be reversed by a court, and bankruptcy courts can look back two years for most transfers and up to ten years for transfers into a trust that benefits yourself. Moving your home into an LLC or trust can also cost you the homestead protection you already have, and transfers can affect Medicaid eligibility.",
+    a: "Every state protects some equity in your main home through a \"homestead exemption,\" but the amount varies widely. A few states, including Florida and Texas, protect the home's full value within acreage limits. Others protect a set dollar amount. Mortgage lenders and tax authorities follow different rules. Our debt specialists can go over your state's rules with you for free.",
   },
   {
     q: "Are these results guaranteed?",
-    a: "No. This checker gives general information based on federal rules and broad state patterns. Exact protections depend on your state's law and your situation. Talk to a free legal aid office for a clear answer.",
+    a: "No. This checker gives general information based on federal rules and broad state patterns. Exact protections depend on your state's law and your situation. Talk to our debt specialists for free about your situation.",
   },
 ];
 
 const RELATED: ResourceGroup[] = [
   {
-    heading: "Tools for older adults",
+    heading: "Related tools",
     links: [
       { href: "/financial-tools/senior-debt-help", label: "Debt Help Finder for seniors" },
+      { href: "/financial-tools/social-security-garnishment-calculator", label: "Social Security garnishment calculator" },
       { href: "/financial-tools/letter-generator/judgment-proof", label: "Judgment-proof letter" },
       { href: "/financial-tools/letter-generator/stop-contact", label: "Stop-contact letter" },
       { href: "/financial-tools/letter-generator/stop-robocalls", label: "Stop-robocalls letter" },
@@ -107,7 +104,7 @@ export default function Page() {
           </nav>
           <h1>Is my money protected from debt collectors?</h1>
           <p className="mt-4 max-w-2xl text-xl leading-relaxed text-muted-foreground">
-            Most of what many older adults own is already protected by law. Tell us what you have, and we&rsquo;ll
+            Many people have more protected by law than they think. Tell us what you have, and we&rsquo;ll
             show what is usually safe and what may be at risk.
           </p>
           <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">

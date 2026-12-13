@@ -96,7 +96,7 @@ export function ConsumerRightsWizard() {
         caption: "Educational rights overview (general information, not legal advice)",
         columns: ["What it generally means"],
         rows: r.rights.map((x) => ({ label: x.title, cells: [x.detail] })),
-        note: "Consumer-protection specifics vary by state; a licensed attorney or your state legal-aid program can address your specific case.",
+        note: "Consumer-protection specifics vary by state; a licensed attorney can address your specific case, and our debt specialists can review your options for free.",
       },
       options: r.options.map((o) => ({ name: o.title, why: o.detail })),
       nextSteps: [

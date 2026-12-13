@@ -71,42 +71,6 @@ const RELATED: ResourceGroup[] = [
 
 const LIVE_TOOLS = [
   {
-    href: "/financial-tools/senior-debt-help",
-    name: "Debt Help Finder for Seniors",
-    description:
-      "For older adults living on Social Security or a pension: answer 8 simple questions and get a plain-language plan to stop collector calls, protect your income, and respond if you're sued.",
-    icon: HeartHandshake,
-    badge: "New",
-    featured: false,
-  },
-  {
-    href: "/financial-tools/collector-tracker",
-    name: "Collector Tracker",
-    description:
-      "Call log, collector contacts and certified mail tracker in one place. Flags calls that may break federal rules, like 7 calls in 7 days, and counts down your 30-day validation window. Saved only on your device.",
-    icon: Phone,
-    badge: "New",
-    featured: false,
-  },
-  {
-    href: "/financial-tools/multi-letter-builder",
-    name: "Multi-Creditor Letter Builder",
-    description:
-      "Enter your details once, add every collector, and print a separate validation, stop-contact, judgment-proof, dispute or hardship letter for each one.",
-    icon: Files,
-    badge: "New",
-    featured: false,
-  },
-  {
-    href: "/financial-tools/am-i-protected",
-    name: "Am I Protected? Checker",
-    description:
-      "See which income and assets are usually safe from debt collectors — Social Security, VA benefits, 401(k), IRA, your home and car — with clear green, yellow and red results.",
-    icon: ShieldCheck,
-    badge: "New",
-    featured: false,
-  },
-  {
     href: "/financial-tools/financial-health-score",
     name: "Financial Health Score",
     description:
@@ -116,20 +80,38 @@ const LIVE_TOOLS = [
     featured: true,
   },
   {
-    href: "/financial-tools/consumer-rights-wizard",
-    name: "Consumer Rights & Debt Options Wizard",
+    href: "/debt-settlement-calculator",
+    name: "Debt Settlement Calculator",
     description:
-      "Know your rights with debt collectors, understand debt validation, and see every option worth exploring — a guided educational wizard with a printable summary.",
+      "Estimate what your debt could realistically settle for, program costs, and your savings versus minimum payments.",
     icon: Scale,
-    badge: "New",
+    badge: "Popular",
     featured: false,
   },
   {
-    href: "/financial-tools/letter-generator",
-    name: "Debt Letter Generator",
+    href: "/financial-tools/debt-payoff-calculator",
+    name: "Debt Payoff Calculator",
     description:
-      "Build a debt validation, collection dispute, stop-contact, judgment-proof, stop-robocalls, hardship, settlement, or paid-in-full letter — edit it, then print or save as PDF. Nothing is stored.",
-    icon: FileText,
+      "Enter unlimited debts and compare the Snowball and Avalanche methods side by side — debt-free date, total interest, and live charts.",
+    icon: Calculator,
+    badge: "Free",
+    featured: true,
+  },
+  {
+    href: "/financial-tools/debt-solutions-comparison",
+    name: "Debt Solutions Comparison",
+    description:
+      "Minimum payments vs. settlement vs. consolidation vs. DMP — every path's payment, timeline, cost, and credit impact in one honest table.",
+    icon: Scale,
+    badge: "Popular",
+    featured: false,
+  },
+  {
+    href: "/financial-tools/dti-calculator",
+    name: "Debt-to-Income (DTI) Calculator",
+    description:
+      "Front-end and back-end DTI computed the way lenders do — with qualification bands and the exact dollars of debt to eliminate.",
+    icon: Scale,
     badge: "New",
     featured: false,
   },
@@ -152,29 +134,38 @@ const LIVE_TOOLS = [
     featured: false,
   },
   {
-    href: "/financial-tools/debt-solutions-comparison",
-    name: "Debt Solutions Comparison",
+    href: "/financial-tools/consumer-rights-wizard",
+    name: "Consumer Rights & Debt Options Wizard",
     description:
-      "Minimum payments vs. settlement vs. consolidation vs. DMP — every path's payment, timeline, cost, and credit impact in one honest table.",
+      "Know your rights with debt collectors, understand debt validation, and see every option worth exploring — a guided educational wizard with a printable summary.",
     icon: Scale,
-    badge: "Popular",
+    badge: "New",
     featured: false,
   },
   {
-    href: "/financial-tools/debt-payoff-calculator",
-    name: "Debt Payoff Calculator",
+    href: "/financial-tools/letter-generator",
+    name: "Debt Letter Generator",
     description:
-      "Enter unlimited debts and compare the Snowball and Avalanche methods side by side — debt-free date, total interest, and live charts.",
-    icon: Calculator,
-    badge: "Free",
-    featured: true,
+      "Build a debt validation, collection dispute, stop-contact, judgment-proof, stop-robocalls, hardship, settlement, or paid-in-full letter — edit it, then print or save as PDF. Nothing is stored.",
+    icon: FileText,
+    badge: "New",
+    featured: false,
   },
   {
-    href: "/financial-tools/dti-calculator",
-    name: "Debt-to-Income (DTI) Calculator",
+    href: "/financial-tools/multi-letter-builder",
+    name: "Multi-Creditor Letter Builder",
     description:
-      "Front-end and back-end DTI computed the way lenders do — with qualification bands and the exact dollars of debt to eliminate.",
-    icon: Scale,
+      "Enter your details once, add every collector, and print a separate validation, stop-contact, judgment-proof, dispute or hardship letter for each one.",
+    icon: Files,
+    badge: "New",
+    featured: false,
+  },
+  {
+    href: "/financial-tools/collector-tracker",
+    name: "Collector Tracker",
+    description:
+      "Call log, collector contacts and certified mail tracker in one place. Flags calls that may break federal rules, like 7 calls in 7 days, and counts down your 30-day validation window. Saved only on your device.",
+    icon: Phone,
     badge: "New",
     featured: false,
   },
@@ -197,12 +188,53 @@ const LIVE_TOOLS = [
     featured: false,
   },
   {
-    href: "/debt-settlement-calculator",
-    name: "Debt Settlement Calculator",
+    href: "/financial-tools/am-i-protected",
+    name: "Am I Protected? Checker",
     description:
-      "Estimate what your debt could realistically settle for, program costs, and your savings versus minimum payments.",
-    icon: Scale,
-    badge: "Popular",
+      "See which of your income and assets are usually safe from debt collectors, like wages, retirement accounts, your home and car, with clear green, yellow and red results.",
+    icon: ShieldCheck,
+    badge: "New",
+    featured: false,
+  },
+];
+
+// Tools built for older adults and retirees — shown in their own
+// "For seniors" section (anchor #seniors) below the general tools.
+const SENIOR_TOOLS = [
+ {
+    href: "/financial-tools/senior-debt-help",
+    name: "Debt Help Finder for Seniors",
+    description:
+      "Answer 8 simple questions and get a plain-language plan to stop collector calls, protect your income, and respond if you're sued.",
+    icon: HeartHandshake,
+    badge: "Seniors",
+    featured: true,
+  },
+  {
+    href: "/financial-tools/social-security-garnishment-calculator",
+    name: "Social Security Garnishment Calculator",
+    description:
+      "See how much of your bank balance a debt collector can't touch when Social Security, SSI, VA or a federal pension is direct-deposited.",
+    icon: ShieldCheck,
+    badge: "Seniors",
+    featured: false,
+  },
+  {
+    href: "/financial-tools/retirement-income-debt-calculator",
+    name: "Retirement Income Debt Calculator",
+    description:
+      "On Social Security or a pension? See what's left after bills and minimum payments, and how long your debt will take to pay off.",
+    icon: PiggyBank,
+    badge: "Seniors",
+    featured: false,
+  },
+  {
+    href: "/financial-tools/401k-withdrawal-to-pay-debt-calculator",
+    name: "401(k) & IRA Withdrawal Cost Calculator",
+    description:
+      "Thinking of cashing out retirement savings to pay cards? See the taxes, the 10% early withdrawal tax and the growth you'd give up.",
+    icon: Wallet,
+    badge: "Seniors",
     featured: false,
   },
 ];
@@ -237,7 +269,7 @@ export default function Page() {
               "Free financial calculators from WeHelpFinance: debt payoff planning, settlement savings estimation, and more.",
             mainEntity: {
               "@type": "ItemList",
-              itemListElement: LIVE_TOOLS.map((t, i) => ({
+              itemListElement: [...LIVE_TOOLS, ...SENIOR_TOOLS].map((t, i) => ({
                 "@type": "ListItem",
                 position: i + 1,
                 name: t.name,
@@ -274,6 +306,13 @@ export default function Page() {
               <BookOpen className="h-4 w-4 text-primary" aria-hidden="true" /> Methodology on every tool
             </span>
           </div>
+
+          <a
+            href="#seniors"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-card px-4 py-2 text-sm font-semibold text-primary transition hover:border-primary"
+          >
+            <HeartHandshake className="h-4 w-4" aria-hidden="true" /> Tools for seniors and retirees
+          </a>
         </div>
       </section>
 
@@ -314,6 +353,52 @@ export default function Page() {
               </Link>
             );
           })}
+        </div>
+      </section>
+
+      {/* ── For seniors ── */}
+      <section id="seniors" className="container-page scroll-mt-24 pb-12" aria-labelledby="senior-tools-heading">
+        <div className="rounded-3xl border border-primary/30 bg-primary-soft/20 p-6 lg:p-8">
+          <h2 id="senior-tools-heading" className="!mt-0 font-display text-2xl text-foreground">
+            For seniors and retirees
+          </h2>
+          <p className="mt-2 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            Living on Social Security, a pension or retirement savings? These free tools are built
+            for your situation, in plain words, with no sign-up.
+          </p>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            {SENIOR_TOOLS.map((t) => {
+              const Icon = t.icon;
+              return (
+                <Link
+                  key={t.href}
+                  href={t.href}
+                  className={`group flex flex-col rounded-3xl border bg-card p-6 transition hover:border-primary hover:shadow-md lg:p-8 ${
+                    t.featured ? "border-primary/40 bg-primary-soft/20" : "border-border"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-primary-soft">
+                      <Icon className="h-6 w-6 text-primary" aria-hidden="true" />
+                    </span>
+                    <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
+                      {t.badge}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 font-display text-xl font-semibold text-foreground group-hover:text-primary">
+                    {t.name}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    {t.description}
+                  </p>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                    Open {t.name}
+                    <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 

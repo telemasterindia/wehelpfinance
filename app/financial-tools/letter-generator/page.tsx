@@ -30,7 +30,7 @@ const FAQS = [
   },
   {
     q: "Are these legal documents?",
-    a: "They are educational templates written in plain English, not legal advice. WeHelpFinance is not a law firm. Review every statement before you send a letter. For a lawsuit, wage garnishment, or a debt that may be past the statute of limitations, consider a licensed attorney or legal aid office.",
+    a: "They are educational templates written in plain English, not legal advice. WeHelpFinance is not a law firm. Review every statement before you send a letter. For a lawsuit, wage garnishment, or a debt that may be past the statute of limitations, consider a licensed attorney, or get a free debt review from our team.",
   },
   {
     q: "How should I send the letter?",
@@ -102,7 +102,7 @@ export default function Page() {
           <p>
             <strong>Educational templates, not legal advice.</strong> WeHelpFinance is not a law firm.
             Laws vary by state. If you have been sued, face wage garnishment, or a debt may be past
-            the statute of limitations, consider a licensed attorney or a legal aid office. Writing to
+            the statute of limitations, consider a licensed attorney, or get a free debt review from our team. Writing to
             several collectors? Use the{" "}
             <Link href="/financial-tools/multi-letter-builder" className="font-semibold underline">
               Multi-Creditor Letter Builder

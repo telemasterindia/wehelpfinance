@@ -116,8 +116,8 @@ export default function Page() {
             <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
             <p>
               <strong>Educational tool, not legal advice.</strong> WeHelpFinance is not a law firm. If you have
-              been sued or a collector may have broken the law, talk to a consumer attorney or a free legal aid office (
-              <a href="https://www.lawhelp.org" target="_blank" rel="noopener noreferrer" className="font-semibold underline">LawHelp.org</a>).
+              been sued or a collector may have broken the law,{" "}
+              <Link href="/get-help" className="font-semibold underline">talk to our team</Link>.
             </p>
           </div>
         </section>

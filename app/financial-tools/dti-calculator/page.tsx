@@ -278,31 +278,19 @@ export default function Page() {
           <h2>Authoritative references</h2>
           <p>
             The CFPB's plain-English explainer,{" "}
-            <a
-              href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               "What is a debt-to-income ratio?"
-            </a>
+            </span>
             , covers what counts and why it matters. For the 43% history and what replaced it,
             see the CFPB's{" "}
-            <a
-              href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-qualified-mortgage-en-1789/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               Qualified Mortgage explainer
-            </a>
+            </span>
             . And for VA's residual-income approach — the reason 41% is a guideline, not a cap —
             the{" "}
-            <a
-              href="https://www.benefits.va.gov/warms/pam26_7.asp"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               VA Lenders Handbook (M26-7)
-            </a>{" "}
+            </span>{" "}
             is the source underwriters use.
           </p>
         </div>

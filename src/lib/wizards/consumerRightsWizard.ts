@@ -368,7 +368,7 @@ export function calculateGuidance(a: WizardAnswers): GuidanceOutput {
     rights.push({
       title: "Court papers deserve a response — never silence",
       detail:
-        "If you're sued over a debt, ignoring it is the one move that reliably makes things worse: missing the response deadline typically leads to a default judgment. Deadlines and procedures vary by state and court. This is exactly the moment general education stops being enough — a consumer attorney or your state's legal-aid program can review your specific papers, and many offer free consultations.",
+        "If you're sued over a debt, ignoring it is the one move that reliably makes things worse: missing the response deadline typically leads to a default judgment. Deadlines and procedures vary by state and court. This is exactly the moment general education stops being enough — a consumer attorney can review your specific papers, and our debt specialists can go over the rest of your options for free.",
     });
   }
   if (debtType === "judgment") {
@@ -549,7 +549,7 @@ export function calculateGuidance(a: WizardAnswers): GuidanceOutput {
   // ── Next steps + checklist ──
   const nextSteps: string[] = [];
   if (status === "lawsuit")
-    nextSteps.push("Read the court papers today and note the response deadline — then contact a consumer attorney or your state legal-aid program about your specific case.");
+    nextSteps.push("Read the court papers today and note the response deadline — then contact a consumer attorney about your specific case.");
   if (collectorContact && validation !== "yes")
     nextSteps.push("Request written validation of the debt before making any payment or promise.");
   if (delinquent && !seriouslyDelinquent)

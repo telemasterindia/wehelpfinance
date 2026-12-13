@@ -319,10 +319,10 @@ export function CollectorTracker() {
             {data.calls.length > 0 && (
               <p className="mt-4 text-base text-muted-foreground">
                 Automatic checks apply to collection agencies, debt buyers and collection law firms. Original creditors follow
-                different rules. A flag is not a legal finding, but it is worth showing to legal aid or including in a{" "}
-                <a href="https://www.consumerfinance.gov/complaint/" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline">
+                different rules. A flag is not a legal finding, but it is worth sharing with our debt specialists or including in a{" "}
+                <span className="font-semibold text-primary">
                   CFPB complaint
-                </a>
+                </span>
                 .
               </p>
             )}
@@ -367,14 +367,9 @@ export function CollectorTracker() {
                     </div>
                   </div>
                   {m.method === "certified" && m.tracking && (
-                    <a
-                      href={`https://tools.usps.com/go/TrackConfirmAction?tLabels=${encodeURIComponent(m.tracking.replace(/\s+/g, ""))}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-block text-base font-semibold text-primary underline"
-                    >
+                    <span className="mt-2 inline-block text-base font-semibold text-primary">
                       Check delivery on USPS.com
-                    </a>
+                    </span>
                   )}
                   {m.notes && <p className="mt-2 whitespace-pre-line text-base text-foreground/90">{m.notes}</p>}
                 </li>

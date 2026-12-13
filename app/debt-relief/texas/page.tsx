@@ -168,8 +168,8 @@ export default function Page() {
               before making any contact or payment. Since 2019, Texas Finance Code
               § 392.307 has barred debt buyers from suing once this period
               expires, and a payment or acknowledgment does not revive the debt.
-              If the original creditor still holds the account, check with a
-              legal aid office before paying on an old debt.
+              If the original creditor still holds the account, talk to our
+              debt specialists for free before paying on an old debt.
             </p>
 
             <h2>Debt Relief Options for Texas Residents</h2>

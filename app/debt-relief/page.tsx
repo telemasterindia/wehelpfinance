@@ -272,13 +272,9 @@ export default function DebtReliefPage() {
         <Content>
           <p>
             Under the{" "}
-            <a
-              href="https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               FTC Telemarketing Sales Rule
-            </a>
+            </span>
             , debt settlement companies are prohibited from collecting fees
             before they actually settle a debt.
           </p>
@@ -374,13 +370,9 @@ export default function DebtReliefPage() {
           <h2>Your Rights During the Process</h2>
           <p>
             Federal law protects consumers during debt collection. The{" "}
-            <a
-              href="https://www.consumerfinance.gov/consumer-tools/debt-collection/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               Consumer Financial Protection Bureau
-            </a>{" "}
+            </span>{" "}
             provides free resources for understanding your rights under the
             FDCPA.
           </p>

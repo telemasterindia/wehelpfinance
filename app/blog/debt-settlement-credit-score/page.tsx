@@ -373,50 +373,30 @@ function Content() {
       <h2 id="sources">Sources</h2>
       <ul>
         <li>
-          <a
-            href="https://www.law.cornell.edu/uscode/text/15/1681c"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <span>
             Fair Credit Reporting Act, 15 U.S.C. § 1681c (reporting time
             limits)
-          </a>
+          </span>
         </li>
         <li>
-          <a
-            href="https://www.myfico.com/crediteducation/whatsinyourscore.aspx"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <span>
             myFICO, What&apos;s in my FICO Scores
-          </a>
+          </span>
         </li>
         <li>
-          <a
-            href="https://www.experian.com/blogs/ask-experian/how-long-do-settled-accounts-remain-on-a-credit-report"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <span>
             Experian, How Long Do Settled Accounts Stay on a Credit Report?
-          </a>
+          </span>
         </li>
         <li>
-          <a
-            href="https://www.experian.com/blogs/ask-experian/is-it-better-to-pay-off-bad-debt-or-to-settle-it/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <span>
             Experian, Is It Better to Pay Off Debt or Settle It?
-          </a>
+          </span>
         </li>
         <li>
-          <a
-            href="https://www.consumerfinance.gov/ask-cfpb/what-is-debt-settlement-en-1449/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <span>
             CFPB, What is debt settlement / relief?
-          </a>
+          </span>
         </li>
       </ul>
     </>

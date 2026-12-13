@@ -94,8 +94,8 @@ export function SeniorDebtFinder() {
             <ul className="mt-3 list-disc space-y-1 pl-6 text-lg">
               <li>Call the court clerk or the court&rsquo;s self-help center. Many courts have free answer forms.</li>
               <li>
-                Call free legal aid today:{" "}
-                <a href="https://www.lawhelp.org" className="font-semibold underline">LawHelp.org</a>
+                Talk to our team today:{" "}
+                <Link href="/get-help" className="font-semibold underline">get help now</Link>
               </li>
               <li>Go to every court date.</li>
             </ul>
@@ -136,15 +136,9 @@ export function SeniorDebtFinder() {
                   ))}
                   {c.links?.map((l) =>
                     isExternal(l.href) ? (
-                      <a
-                        key={l.href}
-                        href={l.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-12 items-center rounded-xl border-2 border-border px-4 py-2 text-base font-semibold text-foreground hover:border-primary"
-                      >
+                      <span key={l.href} className="inline-flex min-h-12 items-center rounded-xl border-2 border-border px-4 py-2 text-base font-semibold text-foreground">
                         {l.label}
-                      </a>
+                      </span>
                     ) : (
                       <Link
                         key={l.href}

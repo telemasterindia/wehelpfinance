@@ -241,13 +241,9 @@ export default function Page() {
             on-time histories are sometimes granted one; and if your credit is still strong, a{" "}
             <Link href="/debt-consolidation">consolidation loan</Link> at a lower APR can turn the
             same monthly budget into a much faster payoff. The{" "}
-            <a
-              href="https://consumer.ftc.gov/articles/getting-out-debt"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               FTC's guide to getting out of debt
-            </a>{" "}
+            </span>{" "}
             also covers free and low-cost credit counseling options worth knowing about.
           </p>
         </div>
@@ -281,21 +277,13 @@ export default function Page() {
             60+ days behind — the smarter move is usually{" "}
             <Link href="/debt-relief">debt relief</Link>: settlement, consolidation, or a
             nonprofit management plan. Know your rights first: the{" "}
-            <a
-              href="https://www.consumerfinance.gov/consumer-tools/debt-collection/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               CFPB's debt collection resources
-            </a>{" "}
+            </span>{" "}
             explain what collectors can and cannot do, and the{" "}
-            <a
-              href="https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <span>
               FTC's Telemarketing Sales Rule
-            </a>{" "}
+            </span>{" "}
             prohibits settlement companies from charging fees before they actually settle a debt —
             a useful screen for spotting legitimate help.
           </p>

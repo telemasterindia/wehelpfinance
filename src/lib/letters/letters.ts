@@ -177,7 +177,7 @@ const debtValidation: LetterDef = {
     },
     {
       q: "Is this legal advice?",
-      a: "No. This is an educational template based on the structure of CFPB sample letters. WeHelpFinance is not a law firm. For a lawsuit, wage garnishment, or a debt that may be past the statute of limitations, consider a licensed attorney in your state or a legal aid office.",
+      a: "No. This is an educational template based on the structure of CFPB sample letters. WeHelpFinance is not a law firm. For a lawsuit, wage garnishment, or a debt that may be past the statute of limitations, consider a licensed attorney in your state, or get a free debt review from our team.",
     },
   ],
   build: (v) => {
@@ -399,7 +399,7 @@ const settlementOffer: LetterDef = {
     "You want the terms on paper before any money changes hands.",
   ],
   beforeYouSend: [
-    "If the debt may be past your state's statute of limitations, talk to a legal aid office or attorney first. In some states, a payment or a written acknowledgment can restart the clock.",
+    "If the debt may be past your state's statute of limitations, talk to an attorney or our debt specialists first. In some states, a payment or a written acknowledgment can restart the clock.",
     "Never pay until you have a signed, written agreement that states the amount and that it resolves the account.",
     "Forgiven debt of $600 or more may be reported to the IRS on Form 1099-C and may be taxable, depending on your situation.",
     "Pay in a traceable way, like a cashier's check or a one-time payment you control — avoid giving ongoing access to your bank account.",
@@ -699,7 +699,7 @@ const judgmentProof: LetterDef = {
   recipientLabel: "Creditor or collector",
   metaTitle: "Free Judgment-Proof Letter (Protected Income Notice) | WeHelpFinance",
   metaDescription:
-    "Tell a collector your only income is protected, like Social Security or VA benefits, and ask them to stop. Free judgment-proof letter generator for seniors and others.",
+    "Tell a collector your only income is protected, like Social Security or VA benefits, and ask them to stop. Free judgment-proof letter generator.",
   summary: "Tell a collector your income is protected, like Social Security, and ask them to stop.",
   intro:
     "Federal law protects Social Security, SSI, VA benefits, and certain other federal benefits from ordinary debt collectors. If those benefits are your only income and you have no property a collector could take, you may be \"judgment-proof\": even if a collector sued and won, it usually could not collect. This letter explains your situation and asks the collector to stop. It does not erase the debt.",
@@ -709,7 +709,7 @@ const judgmentProof: LetterDef = {
     "Collectors keep contacting you about debts you cannot pay.",
   ],
   beforeYouSend: [
-    "Only send this if it is true. Check the Am I Protected? tool first, and talk to free legal aid if you are not sure.",
+    "Only send this if it is true. Check the Am I Protected? tool first, and talk to our debt specialists for free if you are not sure.",
     "Keep your benefits in a bank account by direct deposit, and don't mix other money into it. That makes the protection easier to apply.",
     "Don't include your bank name, account numbers, or Social Security number.",
     "If you are sued anyway, still respond to the court papers by the deadline, and tell the court your income is protected.",
@@ -744,7 +744,7 @@ const judgmentProof: LetterDef = {
     },
     {
       q: "Is this legal advice?",
-      a: "No. This is an educational template. WeHelpFinance is not a law firm. What is protected depends on federal law and your state's law, so check with free legal aid if you are unsure.",
+      a: "No. This is an educational template. WeHelpFinance is not a law firm. What is protected depends on federal law and your state's law, so talk to our debt specialists for free if you are unsure.",
     },
   ],
   build: (v) => {
