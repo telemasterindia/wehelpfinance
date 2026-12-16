@@ -19,6 +19,46 @@ export type BlogArticle = {
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
+    slug: "how-does-debt-settlement-work",
+    title: "How Does Debt Settlement Work? The Process, Step by Step",
+    excerpt:
+      "Debt settlement means a creditor agrees to take less than the full balance. Here's how the process works, step by step, how long it takes and what to expect.",
+    category: "Debt Relief",
+    date: "2026-12-16",
+    readingTime: 9,
+    featured: true,
+  },
+  {
+    slug: "how-much-does-debt-settlement-cost",
+    title: "How Much Does Debt Settlement Cost? Fees, Savings and a Worked Example",
+    excerpt:
+      "Debt settlement fees usually run 15% to 25% of the debt you enroll, paid only after a debt is settled. A worked example of what you pay, save and may owe.",
+    category: "Debt Relief",
+    date: "2026-12-16",
+    readingTime: 8,
+    featured: true,
+  },
+  {
+    slug: "can-you-settle-a-personal-loan",
+    title: "Can You Settle a Personal Loan? What to Know Before You Try",
+    excerpt:
+      "Yes, most unsecured personal loans can be settled for less than the balance. How it works, what changes with collateral or a co-signer, and the trade-offs.",
+    category: "Debt Relief",
+    date: "2026-12-16",
+    readingTime: 7,
+    featured: true,
+  },
+  {
+    slug: "medical-debt-relief",
+    title: "Medical Debt Relief: Can You Settle Medical Bills for Less?",
+    excerpt:
+      "Medical bills can often be reduced or settled for less. How medical debt affects your credit in 2026, what to check first and when settlement makes sense.",
+    category: "Debt Relief",
+    date: "2026-12-16",
+    readingTime: 8,
+    featured: true,
+  },
+  {
     slug: "debt-help-for-seniors",
     title: "Debt Help for Seniors: Protect Your Social Security and Get Out of Debt",
     excerpt:
