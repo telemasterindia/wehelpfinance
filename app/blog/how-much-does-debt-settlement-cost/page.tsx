@@ -357,19 +357,29 @@ function Content() {
       <h2 id="sources">Sources</h2>
       <ul>
         <li>
-          <span>FTC, Debt Relief Services &amp; the Telemarketing Sales Rule: A Guide for Business</span>
+          <a href="https://www.ftc.gov/business-guidance/resources/debt-relief-services-telemarketing-sales-rule-guide-business" target="_blank" rel="noopener noreferrer">
+            FTC, Debt Relief Services &amp; the Telemarketing Sales Rule: A Guide for Business
+          </a>
         </li>
         <li>
-          <span>FTC, How To Get Out of Debt</span>
+          <a href="https://consumer.ftc.gov/articles/how-get-out-debt" target="_blank" rel="noopener noreferrer">
+            FTC, How To Get Out of Debt
+          </a>
         </li>
         <li>
-          <span>CFPB, What is the difference between credit counseling and debt settlement, debt consolidation, or credit repair?</span>
+          <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-debt-settlement-en-1449/" target="_blank" rel="noopener noreferrer">
+            CFPB, What is the difference between credit counseling and debt settlement, debt consolidation, or credit repair?
+          </a>
         </li>
         <li>
-          <span>IRS, Instructions for Forms 1099-A and 1099-C</span>
+          <a href="https://www.irs.gov/instructions/i1099ac" target="_blank" rel="noopener noreferrer">
+            IRS, Instructions for Forms 1099-A and 1099-C
+          </a>
         </li>
         <li>
-          <span>IRS, Publication 4681, Canceled Debts, Foreclosures, Repossessions, and Abandonments</span>
+          <a href="https://www.irs.gov/publications/p4681" target="_blank" rel="noopener noreferrer">
+            IRS, Publication 4681, Canceled Debts, Foreclosures, Repossessions, and Abandonments
+          </a>
         </li>
       </ul>
     </>

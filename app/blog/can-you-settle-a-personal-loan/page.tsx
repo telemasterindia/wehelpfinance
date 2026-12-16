@@ -353,19 +353,29 @@ function Content() {
       <h2 id="sources">Sources</h2>
       <ul>
         <li>
-          <span>FTC, Cosigning a Loan FAQs</span>
+          <a href="https://consumer.ftc.gov/articles/cosigning-loan-faqs" target="_blank" rel="noopener noreferrer">
+            FTC, Cosigning a Loan FAQs
+          </a>
         </li>
         <li>
-          <span>FTC, How To Get Out of Debt</span>
+          <a href="https://consumer.ftc.gov/articles/how-get-out-debt" target="_blank" rel="noopener noreferrer">
+            FTC, How To Get Out of Debt
+          </a>
         </li>
         <li>
-          <span>CFPB, What is the difference between credit counseling and debt settlement, debt consolidation, or credit repair?</span>
+          <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-debt-settlement-en-1449/" target="_blank" rel="noopener noreferrer">
+            CFPB, What is the difference between credit counseling and debt settlement, debt consolidation, or credit repair?
+          </a>
         </li>
         <li>
-          <span>IRS, Instructions for Forms 1099-A and 1099-C</span>
+          <a href="https://www.irs.gov/instructions/i1099ac" target="_blank" rel="noopener noreferrer">
+            IRS, Instructions for Forms 1099-A and 1099-C
+          </a>
         </li>
         <li>
-          <span>Fair Credit Reporting Act, 15 U.S.C. § 1681c</span>
+          <a href="https://uscode.house.gov/us/usc/t15/s1681c/" target="_blank" rel="noopener noreferrer">
+            Fair Credit Reporting Act, 15 U.S.C. § 1681c
+          </a>
         </li>
       </ul>
     </>

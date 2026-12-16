@@ -323,19 +323,29 @@ function Content() {
       <h2 id="sources">Sources</h2>
       <ul>
         <li>
-          <span>Congressional Research Service, An Overview of Medical Debt: Collection, Credit Reporting, and Related Policy Issues (August 2025)</span>
+          <a href="https://www.congress.gov/crs_external_products/IF/PDF/IF12169/IF12169.7.pdf" target="_blank" rel="noopener noreferrer">
+            Congressional Research Service, An Overview of Medical Debt: Collection, Credit Reporting, and Related Policy Issues
+          </a>
         </li>
         <li>
-          <span>CFPB, Medical debt rule (January 2025)</span>
+          <a href="https://www.consumerfinance.gov/archive/newsroom/cfpb-finalizes-rule-to-remove-medical-bills-from-credit-reports/" target="_blank" rel="noopener noreferrer">
+            CFPB, Rule to Remove Medical Bills from Credit Reports (January 2025, later vacated)
+          </a>
         </li>
         <li>
-          <span>IRS, Billing and collections, Section 501(r)(6)</span>
+          <a href="https://www.irs.gov/charities-non-profits/billing-and-collections-section-501r6" target="_blank" rel="noopener noreferrer">
+            IRS, Billing and collections, Section 501(r)(6)
+          </a>
         </li>
         <li>
-          <span>IRS, Financial assistance policies, Section 501(r)(4)</span>
+          <a href="https://www.irs.gov/charities-non-profits/financial-assistance-policies-faps" target="_blank" rel="noopener noreferrer">
+            IRS, Financial assistance policies, Section 501(r)(4)
+          </a>
         </li>
         <li>
-          <span>IRS, Instructions for Forms 1099-A and 1099-C</span>
+          <a href="https://www.irs.gov/instructions/i1099ac" target="_blank" rel="noopener noreferrer">
+            IRS, Instructions for Forms 1099-A and 1099-C
+          </a>
         </li>
       </ul>
     </>
