@@ -95,7 +95,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         menuButtonRef.current?.focus();
       }
     };
-    const mq = window.matchMedia("(min-width: 1024px)");
+    const mq = window.matchMedia("(min-width: 1280px)");
     const onMq = () => {
       if (mq.matches) setOpen(false);
     };
@@ -111,23 +111,27 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
       <header className={`sticky top-0 z-40 border-b border-border/70 bg-background/95 backdrop-blur transition-shadow ${scrolled || open ? "shadow-sm" : ""}`}>
-        <div className="container-page relative flex h-16 items-center justify-between gap-3 sm:gap-4">
-          <Logo size="md" />
+        <div className="container-page relative flex h-16 items-center justify-between gap-3">
+          <div className="shrink-0">
+            <Logo size="md" />
+          </div>
 
           <DesktopNav pathname={pathname} />
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <a
               href={`tel:${PHONE_NUMBER}`}
               aria-label={`Call ${PHONE_DISPLAY}`}
               onClick={() => trackPhoneClick("header")}
-              className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft sm:inline-flex lg:px-2.5 xl:px-3"
+              className="hidden items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft sm:inline-flex xl:px-2"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
-              <span className="lg:hidden xl:inline">{PHONE_DISPLAY}</span>
+              <span>{PHONE_DISPLAY}</span>
             </a>
-            <Link href={helpHref} className="btn-cta h-10 min-h-0 shrink-0 px-3 text-sm min-[420px]:px-4 lg:px-5">
-              <span className="max-[419px]:hidden">Get&nbsp;</span>Free Help
+            <Link href={helpHref} className="btn-cta h-10 min-h-0 shrink-0 whitespace-nowrap px-3 text-sm min-[420px]:px-4">
+              <span>
+                <span className="max-[419px]:hidden">Get </span>Free Help
+              </span>
             </Link>
             <button
               ref={menuButtonRef}
@@ -136,7 +140,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen((value) => !value)}
-              className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border text-foreground transition-colors lg:hidden ${
+              className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border text-foreground transition-colors xl:hidden ${
                 open ? "border-primary bg-primary-soft text-primary" : "border-border bg-card hover:bg-muted"
               }`}
             >
@@ -146,7 +150,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         </div>
 
         {open && (
-          <div id="mobile-menu" className="border-t border-border bg-background/98 shadow-lg lg:hidden">
+          <div id="mobile-menu" className="border-t border-border bg-background/98 shadow-lg xl:hidden">
             <div className="container-page max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain pb-[calc(6rem+env(safe-area-inset-bottom))] pt-4 md:pb-4">
               <div className="rounded-2xl border border-border bg-card p-3 shadow-sm">
                 <div className="grid grid-cols-2 gap-2">
