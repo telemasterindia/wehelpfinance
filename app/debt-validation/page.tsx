@@ -107,6 +107,12 @@ const RELATED_ARTICLES = [
     excerpt:
       "Understanding the limits of collection agency authority over your accounts.",
   },
+  {
+    href: "/financial-tools/letter-generator",
+    title: "Free Debt Letter Generator",
+    excerpt:
+      "Create a debt validation letter and other collector letters in a few minutes.",
+  },
 ];
 
 const RELATED_SERVICES = [

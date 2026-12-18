@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight,
-  ChevronDown,
   Facebook,
   Instagram,
   Linkedin,
@@ -19,12 +18,15 @@ import { FooterLogo, Logo } from "@/components/Logo";
 import { MobileCallButton } from "@/components/MobileCallButton";
 import { TrustSignals } from "@/components/TrustSignals";
 import { trackPhoneClick } from "@/lib/calculators/track";
+import { DesktopNav, MobileNav, getHelpHref } from "@/components/SiteNav";
 
 const PHONE_NUMBER = "+17183604806";
 const PHONE_DISPLAY = "(718) 360-4806";
 
 type NavItem = { to: string; label: string; soon?: boolean };
 
+// SERVICES and RESOURCES now feed the footer columns only (unchanged).
+// The header uses NAV_SECTIONS in src/components/SiteNav.tsx.
 const SERVICES: NavItem[] = [
   { to: "/debt-relief", label: "Debt Relief" },
   { to: "/credit-card-debt-relief", label: "Credit Card Debt Relief" },
@@ -54,11 +56,6 @@ const RESOURCES: NavItem[] = [
   { to: "/editorial-policy", label: "Editorial Policy" },
 ];
 
-const NAV: NavItem[] = [
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
-];
-
 const SOCIAL = [
   { href: "https://youtube.com/@wehelpfinance", label: "YouTube", icon: Youtube, color: "hover:text-red-500" },
   { href: "https://linkedin.com/company/wehelpfinance", label: "LinkedIn", icon: Linkedin, color: "hover:text-blue-600" },
@@ -70,9 +67,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-
-  const servicesActive = SERVICES.some((service) => pathname === service.to || pathname.startsWith(`${service.to}/`));
-  const resourcesActive = RESOURCES.some((resource) => pathname === resource.to || pathname.startsWith(`${resource.to}/`));
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const helpHref = getHelpHref(pathname);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -81,43 +77,60 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close the mobile menu after navigation.
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  // While the mobile menu is open: lock page scroll, close on Escape
+  // (returning focus to the menu button), and close if the window grows
+  // to the desktop layout.
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onMq = () => {
+      if (mq.matches) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    mq.addEventListener("change", onMq);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onMq);
+    };
+  }, [open]);
+
   return (
     <div className="flex min-h-screen flex-col">
       <header className={`sticky top-0 z-40 border-b border-border/70 bg-background/95 backdrop-blur transition-shadow ${scrolled || open ? "shadow-sm" : ""}`}>
-        <div className="container-page flex h-16 items-center justify-between gap-3 sm:gap-4">
+        <div className="container-page relative flex h-16 items-center justify-between gap-3 sm:gap-4">
           <Logo size="md" />
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
-            <Dropdown label="Services" active={servicesActive} items={SERVICES} pathname={pathname} />
-            <Dropdown label="Resources" active={resourcesActive} items={RESOURCES} pathname={pathname} />
-            {NAV.map((item) => (
-              <Link
-                key={item.to}
-                href={item.to}
-                className={`rounded-full px-3 py-2 text-sm font-medium transition-colors hover:bg-muted ${
-                  pathname === item.to ? "bg-primary-soft text-primary" : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {item.label}
-                {item.soon && <span className="ml-1 text-[10px] uppercase tracking-wide text-gold">Soon</span>}
-              </Link>
-            ))}
-          </nav>
+          <DesktopNav pathname={pathname} />
 
           <div className="flex items-center gap-2">
             <a
               href={`tel:${PHONE_NUMBER}`}
               aria-label={`Call ${PHONE_DISPLAY}`}
               onClick={() => trackPhoneClick("header")}
-              className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft sm:inline-flex"
+              className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft sm:inline-flex lg:px-2.5 xl:px-3"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
-              <span>{PHONE_DISPLAY}</span>
+              <span className="lg:hidden xl:inline">{PHONE_DISPLAY}</span>
             </a>
-            <Link href="/get-help" className="btn-cta hidden h-10 min-h-0 px-5 text-sm lg:inline-flex">
-              Get Free Help
+            <Link href={helpHref} className="btn-cta h-10 min-h-0 shrink-0 px-3 text-sm min-[420px]:px-4 lg:px-5">
+              <span className="max-[419px]:hidden">Get&nbsp;</span>Free Help
             </Link>
             <button
+              ref={menuButtonRef}
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
@@ -134,10 +147,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
         {open && (
           <div id="mobile-menu" className="border-t border-border bg-background/98 shadow-lg lg:hidden">
-            <div className="container-page max-h-[calc(100dvh-4rem)] overflow-y-auto py-4">
+            <div className="container-page max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain pb-[calc(6rem+env(safe-area-inset-bottom))] pt-4 md:pb-4">
               <div className="rounded-2xl border border-border bg-card p-3 shadow-sm">
                 <div className="grid grid-cols-2 gap-2">
-                  <Link href="/get-help" onClick={() => setOpen(false)} className="btn-cta min-h-12 px-3 text-sm">
+                  <Link href={helpHref} onClick={() => setOpen(false)} className="btn-cta min-h-12 px-3 text-sm">
                     Get Free Help
                   </Link>
                   <a
@@ -158,11 +171,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 </div>
               </div>
 
-              <nav className="mt-3 space-y-3" aria-label="Mobile navigation">
-                <MobileSection title="Services" items={SERVICES} pathname={pathname} onClick={() => setOpen(false)} />
-                <MobileSection title="Resources" items={RESOURCES} pathname={pathname} onClick={() => setOpen(false)} />
-                <MobileSection title="Company" items={NAV} pathname={pathname} onClick={() => setOpen(false)} />
-              </nav>
+              <MobileNav pathname={pathname} onNavigate={() => setOpen(false)} />
 
               <div className="mt-3 rounded-2xl border border-border bg-card p-3 text-center shadow-sm">
                 <a
@@ -274,67 +283,6 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
       <MobileCallButton />
     </div>
-  );
-}
-
-function Dropdown({ label, active, items, pathname }: { label: string; active: boolean; items: NavItem[]; pathname: string }) {
-  return (
-    <div className="group relative">
-      <button
-        type="button"
-        className={`flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition-colors hover:bg-muted ${
-          active ? "bg-primary-soft text-primary" : "text-muted-foreground hover:text-foreground"
-        }`}
-        aria-haspopup="true"
-      >
-        {label}
-        <ChevronDown className="h-4 w-4 transition group-hover:rotate-180" aria-hidden="true" />
-      </button>
-      <div className="invisible absolute left-0 top-full z-50 w-80 translate-y-2 rounded-2xl border border-border bg-background p-2 opacity-0 shadow-xl transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-        {items.map((item) => (
-          <Link
-            key={item.to}
-            href={item.to}
-            className={`block rounded-xl px-4 py-3 text-sm font-medium transition-colors hover:bg-muted ${
-              pathname === item.to ? "bg-primary-soft text-primary" : "text-foreground"
-            }`}
-          >
-            {item.label}
-          </Link>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function MobileSection({ title, items, pathname, onClick }: { title: string; items: NavItem[]; pathname: string; onClick: () => void }) {
-  return (
-    <section className="rounded-2xl border border-border bg-card p-2 shadow-sm">
-      <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{title}</div>
-      <div className="grid gap-1">
-        {items.map((item) => {
-          const active = pathname === item.to || pathname.startsWith(`${item.to}/`);
-
-          return (
-            <Link
-              key={item.to}
-              href={item.to}
-              onClick={onClick}
-              className={`flex min-h-12 items-center justify-between gap-3 rounded-xl px-3 text-[15px] font-medium leading-snug transition-colors ${
-                active ? "bg-primary-soft text-primary" : "text-foreground hover:bg-muted"
-              }`}
-            >
-              <span>{item.label}</span>
-              {item.soon && (
-                <span className="shrink-0 rounded-full bg-gold/15 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-gold-foreground">
-                  Soon
-                </span>
-              )}
-            </Link>
-          );
-        })}
-      </div>
-    </section>
   );
 }
 

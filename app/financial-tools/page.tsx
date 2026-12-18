@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TrustBox } from "@/components/TrustBox";
+import { InlineCTA } from "@/components/BlogPost";
 import { FAQ } from "@/components/FAQ";
 import { RelatedResources } from "@/components/RelatedResources";
 import type { ResourceGroup } from "@/components/RelatedResources";
@@ -427,6 +428,15 @@ export default function Page() {
             specialist consultation is one click away — never a requirement.
           </p>
         </div>
+      </section>
+
+      <section className="container-page max-w-5xl">
+        <InlineCTA
+          heading="Rather talk it through with a specialist?"
+          subtext="Free, no-obligation consultation about your debt, tax or loan options."
+          ctaLabel="Get Free Help"
+          ctaHref="/get-help?source=financial_tools_hub"
+        />
       </section>
 
       <FAQ items={FAQS} title="About these tools" />

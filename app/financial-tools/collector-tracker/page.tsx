@@ -3,6 +3,8 @@ import Link from "next/link";
 import { CheckCircle2, ShieldAlert } from "lucide-react";
 import { CollectorTracker } from "@/components/tools/CollectorTracker";
 import { FAQ } from "@/components/FAQ";
+import { InlineCTA } from "@/components/BlogPost";
+import { buildHelpHref } from "@/lib/leads/sourceContext";
 import { RelatedResources, type ResourceGroup } from "@/components/RelatedResources";
 import { faqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
 import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/seo";
@@ -121,10 +123,15 @@ export default function Page() {
             <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
             <p>
               <strong>Educational tool, not legal advice.</strong> WeHelpFinance is not a law firm. Automatic flags follow federal rules; state laws may add more. If you have
-              been sued or a collector may have broken the law,{" "}
-              <Link href="/get-help" className="font-semibold underline">talk to our team</Link>.
+              been sued or a collector may have broken the law, talk to our team.
             </p>
           </div>
+          <InlineCTA
+            heading="Been sued, or think a collector broke the rules?"
+            subtext="Free, no-obligation consultation with a specialist about your options."
+            ctaLabel="Get Free Help"
+            ctaHref={buildHelpHref("collector_tracker", "debt-relief")}
+          />
         </section>
         <FAQ items={FAQS} />
         <RelatedResources groups={RELATED} />

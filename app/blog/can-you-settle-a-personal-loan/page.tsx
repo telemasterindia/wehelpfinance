@@ -87,6 +87,7 @@ const RELATED_ARTICLES = [
 ];
 
 const RELATED_SERVICES = [
+  { href: "/personal-loans", label: "Personal Loans" },
   { href: "/debt-relief-vs-personal-loan", label: "Debt Relief vs. Personal Loan" },
   { href: "/financial-tools/personal-loan-calculator", label: "Personal Loan Calculator" },
   { href: "/debt-settlement-calculator", label: "Debt Settlement Calculator" },

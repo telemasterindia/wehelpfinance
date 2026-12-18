@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Clock, Calendar } from "lucide-react";
 import { faqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
 import { BLOG_ARTICLES as ARTICLES } from "@/lib/blogData";
+import { InlineCTA } from "@/components/BlogPost";
 
 export const metadata: Metadata = {
   title: "Financial Education Blog — Debt Relief, Tax & Loans | WeHelpFinance",
@@ -111,6 +112,13 @@ const rest = sortedArticles.filter((a) => !a.featured);
             ))}
           </div>
         </section>
+
+        <InlineCTA
+          heading="Want help with your own situation?"
+          subtext="Free, no-obligation consultation with a specialist who can review your debt, tax or loan options."
+          ctaLabel="Get Free Help"
+          ctaHref="/get-help?source=blog_index"
+        />
       </div>
     </>
   );
