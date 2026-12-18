@@ -173,7 +173,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const article of BLOG_ARTICLES) {
     entries.push({
       url: `${BASE_URL}/blog/${article.slug}`,
-      lastModified: article.date,
+      lastModified: article.updated ?? article.date,
       changeFrequency: "yearly",
       priority: 0.6,
     });
