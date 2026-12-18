@@ -15,6 +15,8 @@ export type BlogArticle = {
   date: string;
   readingTime: number;
   featured: boolean;
+  /** Last substantive content update (YYYY-MM-DD); used for sitemap lastmod. */
+  updated?: string;
 };
 
 export const BLOG_ARTICLES: BlogArticle[] = [
@@ -150,12 +152,13 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: "what-happens-if-i-stop-paying-my-credit-cards",
-    title: "What Happens If I Stop Paying My Credit Cards?",
+    title: "What Happens If You Stop Paying (or Can't Pay) Your Credit Cards?",
     excerpt:
-      "Before you make the decision to stop paying, understand exactly what the timeline looks like — from the first missed payment to a potential lawsuit — and what your options are at every stage.",
+      "What happens if you don't pay your credit card, stage by stage: late fees, credit damage, a higher rate, charge-off, collections and possible lawsuits, plus your options at each step.",
     category: "Debt Relief",
     date: "2026-05-08",
-    readingTime: 9,
+    updated: "2026-12-18",
+    readingTime: 12,
     featured: true,
   },
   {
