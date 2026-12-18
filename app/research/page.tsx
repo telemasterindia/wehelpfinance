@@ -8,6 +8,7 @@ import {
   CATEGORY_LABELS,
   type ResearchCategory,
 } from "@/lib/researchData";
+import { InlineCTA } from "@/components/BlogPost";
 
 export const metadata: Metadata = {
   title:
@@ -176,6 +177,13 @@ export default function ResearchIndex() {
             </Link>
           </div>
         </section>
+
+        <InlineCTA
+          heading="Dealing with debt yourself?"
+          subtext="Free, no-obligation consultation with a specialist who can review your options."
+          ctaLabel="Get Free Help"
+          ctaHref="/get-help?source=research_index"
+        />
       </div>
     </>
   );

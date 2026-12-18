@@ -92,6 +92,7 @@ const RELATED_SERVICES = [
   { href: "/debt-settlement-calculator", label: "Debt Settlement Calculator" },
   { href: "/debt-settlement-vs-bankruptcy", label: "Debt Settlement vs. Bankruptcy" },
   { href: "/tax-relief", label: "Tax Relief" },
+  { href: "/financial-tools/insolvency-calculator", label: "1099-C Insolvency Calculator" },
 ];
 
 export default function Page() {

@@ -103,6 +103,7 @@ const RELATED_LINKS = [
     label: "Debt Relief vs. Personal Loan",
   },
   { href: "/debt-settlement-calculator", label: "Debt Settlement Calculator" },
+  { href: "/financial-tools/letter-generator", label: "Free Debt Letter Generator" },
   { href: "/fdcpa-rights", label: "Your FDCPA Rights" },
   { href: "/debt-validation", label: "Debt Validation" },
 ];

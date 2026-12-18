@@ -91,6 +91,7 @@ const RELATED_ARTICLES = [
 
 const RELATED_SERVICES = [
   { href: "/debt-relief", label: "Debt Relief Overview" },
+  { href: "/credit-card-debt-relief", label: "Credit Card Debt Relief" },
   { href: "/debt-settlement", label: "Debt Settlement" },
   { href: "/debt-consolidation", label: "Debt Consolidation" },
   { href: "/personal-loans", label: "Personal Loans" },
