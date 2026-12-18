@@ -325,8 +325,8 @@ export function DesktopNav({ pathname }: { pathname: string }) {
   );
 
   return (
-    <nav ref={navRef} className="hidden items-center lg:flex" aria-label="Main navigation" onKeyDown={onKeyDown}>
-      <ul className="flex items-center gap-0.5 xl:gap-1">
+    <nav ref={navRef} className="hidden items-center xl:flex" aria-label="Main navigation" onKeyDown={onKeyDown}>
+      <ul className="flex items-center">
         {NAV_SECTIONS.map((section) => {
           const open = openId === section.id;
           const active = isSectionActive(pathname, section);
@@ -363,12 +363,12 @@ export function DesktopNav({ pathname }: { pathname: string }) {
                   if (open && justHovered) return;
                   setOpenId(open ? null : section.id);
                 }}
-                className={`flex items-center gap-1 rounded-full px-2.5 py-2 text-sm font-medium transition-colors hover:bg-muted xl:px-3 ${
+                className={`flex items-center gap-0.5 whitespace-nowrap rounded-full px-1.5 py-2 text-sm font-medium transition-colors hover:bg-muted ${
                   active || open ? "bg-primary-soft text-primary" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {section.label}
-                <ChevronDown className={`h-4 w-4 transition ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+                <ChevronDown className={`h-3.5 w-3.5 transition ${open ? "rotate-180" : ""}`} aria-hidden="true" />
               </button>
               <DesktopPanel id={panelId} section={section} open={open} pathname={pathname} />
             </li>
