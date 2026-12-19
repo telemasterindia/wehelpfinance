@@ -16,9 +16,18 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Lock, Phone } from "lucide-react";
 import { ConsentCheckbox } from "@/components/shared/ConsentCheckbox";
-import { CONSENT_VERSION, CONSENT_REQUIRED_ERROR } from "@/lib/leads/consent";
+import { CONSENT_REQUIRED_ERROR } from "@/lib/leads/consent";
 import { getContextualFormHeading } from "@/lib/leads/formHeading";
-import { trackPhoneClick } from "@/lib/calculators/track";
+import { derivePageType, trackPhoneClick } from "@/lib/calculators/track";
+import { HoneypotField } from "@/components/shared/HoneypotField";
+import { getUtm, submitLead } from "@/lib/leads/submitLead";
+import { trackLeadSuccess } from "@/lib/leads/leadAnalytics";
+import { validateEmail, validateName, validatePhone } from "@/lib/leads/validation";
+
+// Re-exported so existing imports keep working; the rules themselves now
+// live in src/lib/leads/validation.ts and are shared by every form.
+export { stripPhone, validatePhone, validateEmail } from "@/lib/leads/validation";
+export { getUtm, getLandingPage, W3F_KEY, W3F_URL } from "@/lib/leads/submitLead";
 
 declare global {
   interface Window {
@@ -47,25 +56,6 @@ export type LeadData = {
   consentGiven?: boolean;
 };
 
-export function stripPhone(raw: string): string {
-  return raw.replace(/\D/g, "");
-}
-
-export function validatePhone(raw: string): string | null {
-  const digits = stripPhone(raw);
-  if (digits.length !== 10) return "Please enter a valid 10-digit phone number.";
-  if (/^(\d)\1{9}$/.test(digits)) return "Please enter a valid phone number.";
-  if (digits === "1234567890" || digits === "0123456789") return "Please enter a valid phone number.";
-  if (!/^[2-9]\d{2}[2-9]\d{6}$/.test(digits)) return "Please enter a valid U.S. phone number.";
-  return null;
-}
-
-export function validateEmail(raw: string): string | null {
-  const re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  if (!raw.trim() || !re.test(raw.trim())) return "Please enter a valid email address.";
-  return null;
-}
-
 const STATES = [
   "AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA",
   "KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ",
@@ -80,36 +70,7 @@ const CAT_LABEL: Record<Category, string> = {
   "tax-relief": "Tax Relief",
 };
 
-export const W3F_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "19b473ef-4a3d-4d3e-807d-82ed6bb3be99";
-export const W3F_URL = "https://api.web3forms.com/submit";
 const NOTES_MAX = 500;
-
-export function getUtm(): Record<string, string> {
-  if (typeof window === "undefined") return {};
-  const p = new URLSearchParams(window.location.search);
-  const out: Record<string, string> = {};
-  ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"].forEach((k) => {
-    const v = p.get(k);
-    if (v) out[k] = v;
-  });
-  try {
-    const stored = sessionStorage.getItem("whf_utm");
-    if (stored) Object.assign(out, JSON.parse(stored) as Record<string, string>);
-  } catch {
-    // Ignore unavailable storage or malformed campaign data.
-  }
-  return out;
-}
-
-export function getLandingPage(): string {
-  if (typeof window === "undefined") return "";
-  try {
-    return sessionStorage.getItem("whf_landing") ?? window.location.href;
-  } catch {
-    // Fall back to the current URL when session storage is blocked.
-  }
-  return window.location.href;
-}
 
 export function track(event: string, params?: Record<string, string | undefined>) {
   try {
@@ -119,78 +80,53 @@ export function track(event: string, params?: Record<string, string | undefined>
   }
 }
 
+/** Which page a lead came from when no calculator `source` was passed.
+ *  Before the Dec 2026 audit every embedded form reported "get_help_direct",
+ *  so a lead from a blog post or state page looked like a /get-help lead. */
+function defaultSourceTool(): string {
+  if (typeof window === "undefined") return "get_help_direct";
+  const path = window.location.pathname;
+  if (path === "/get-help") return "get_help_direct";
+  const type = derivePageType(path);
+  return type === "page" ? `page_${path.replace(/^\/|\/$/g, "").replace(/[^a-z0-9]+/gi, "_") || "home"}` : `${type}_page`;
+}
+
 async function sendFinalLead(
   data: LeadData,
   source: string | undefined,
-): Promise<{ ok: boolean; error?: string }> {
-  try {
-    sessionStorage.setItem("whf:lead:final", JSON.stringify(data));
-  } catch {
-    // Keep the final submission path available in privacy-restricted browsers.
-  }
-  const utm = data.utm ?? {};
+  honeypot: string,
+) {
   let qualifier = "";
   if (data.category === "debt-relief") qualifier = data.debtAmount ?? "";
   if (data.category === "personal-loan" || data.category === "personal-loans") qualifier = data.loanAmount ?? "";
   if (data.category === "tax-relief") qualifier = data.taxDebt ?? "";
-  try {
-    const res = await fetch(W3F_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        access_key: W3F_KEY,
-        subject: `New ${CAT_LABEL[data.category ?? "debt-relief"]} Lead - ${data.state ?? "Unknown State"} - ${qualifier}`,
-        // Lead Email Notification Fix: from_name is the Gmail sender
-        // display identity (Web3Forms docs: "how the sender appears in
-        // recipient inboxes") — it must identify the business, never the
-        // customer submitting the form. replyto is the Web3Forms field
-        // that controls where a Gmail "Reply" actually goes; set
-        // explicitly to the customer's email rather than relying on
-        // Web3Forms' undocumented-to-us implicit "use the `email` field"
-        // default, so the behavior is guaranteed regardless of field
-        // order or future payload changes.
-        from_name: "WeHelpFinance Leads",
-        replyto: data.email ?? "",
-        first_name: data.firstName ?? "",
-        last_name: data.lastName ?? "",
-        phone: data.phone ?? "",
-        email: data.email ?? "",
-        category: CAT_LABEL[data.category ?? "debt-relief"] ?? "",
-        qualifier,
-        debt_amount: data.debtAmount ?? "",
-        loan_amount: data.loanAmount ?? "",
-        tax_debt: data.taxDebt ?? "",
-        credit_score: data.creditScore ?? "",
-        employment: data.employment ?? "",
-        irs_notice: data.irsNotice ?? "",
-        state: data.state ?? "",
-        in_collections: data.inCollections ?? "",
-        notes: data.notes ?? "",
-        utm_source: utm.utm_source ?? "",
-        utm_medium: utm.utm_medium ?? "",
-        utm_campaign: utm.utm_campaign ?? "",
-        utm_term: utm.utm_term ?? "",
-        utm_content: utm.utm_content ?? "",
-        gclid: utm.gclid ?? "",
-        fbclid: utm.fbclid ?? "",
-        landing_page: getLandingPage(),
-        source_tool: source ?? "get_help_direct",
-        timestamp: new Date().toISOString(),
-        // Consent evidence — see src/lib/leads/consent.ts. Submission is
-        // blocked client-side until consentGiven is true (onSubmit below),
-        // so this should always be "yes" in practice; sent explicitly so
-        // the record is self-contained.
-        consent_given: data.consentGiven ? "yes" : "no",
-        consent_version: CONSENT_VERSION,
-        botcheck: "",
-      }),
-    });
-    const json = await res.json() as { success: boolean; message?: string };
-    if (!res.ok || !json.success) return { ok: false, error: json.message ?? "Submission failed" };
-    return { ok: true };
-  } catch {
-    return { ok: false, error: "Network error - please try again." };
-  }
+  return submitLead(
+    {
+      first_name: data.firstName?.trim() ?? "",
+      last_name: data.lastName?.trim() ?? "",
+      phone: data.phone ?? "",
+      email: data.email ?? "",
+      category: CAT_LABEL[data.category ?? "debt-relief"] ?? "",
+      qualifier,
+      debt_amount: data.debtAmount ?? "",
+      loan_amount: data.loanAmount ?? "",
+      tax_debt: data.taxDebt ?? "",
+      credit_score: data.creditScore ?? "",
+      employment: data.employment ?? "",
+      irs_notice: data.irsNotice ?? "",
+      state: data.state ?? "",
+      in_collections: data.inCollections ?? "",
+      notes: data.notes ?? "",
+      source_tool: source ?? defaultSourceTool(),
+    },
+    {
+      formId: "main_lead_form",
+      subject: `New ${CAT_LABEL[data.category ?? "debt-relief"]} Lead - ${data.state ?? "Unknown State"} - ${qualifier}`,
+      honeypot,
+      includeConsent: true,
+      consentGiven: !!data.consentGiven,
+    },
+  );
 }
 
 export function LeadForm({
@@ -218,8 +154,12 @@ export function LeadForm({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [phoneError, setPhoneError] = useState<string | null>(null);
   const [emailError, setEmailError] = useState<string | null>(null);
+  const [firstNameError, setFirstNameError] = useState<string | null>(null);
+  const [lastNameError, setLastNameError] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState("");
   const [consentError, setConsentError] = useState<string | null>(null);
   const phoneEnteredRef = useRef(false);
+  const startedRef = useRef(false);
 
   useEffect(() => {
     const utm = getUtm();
@@ -234,10 +174,22 @@ export function LeadForm({
     } catch {
       // Ignore unavailable storage.
     }
-    track("form_start", { event_label: source });
+    // A view, not a start. This used to be sent as "form_start", which
+    // fired on page load (not on interaction) and shared its name with
+    // GA4's own automatic form_start event (Dec 2026 form audit, D6).
+    track("lead_form_view", { event_label: source });
   }, [source]);
 
-  const update = (patch: Partial<LeadData>) => setData((d) => ({ ...d, ...patch }));
+  function markStarted() {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    track("lead_form_started", { event_label: source, form_id: "main_lead_form" });
+  }
+
+  const update = (patch: Partial<LeadData>) => {
+    markStarted();
+    setData((d) => ({ ...d, ...patch }));
+  };
 
   function pickCategory(c: Category) {
     update({ category: c });
@@ -274,11 +226,17 @@ export function LeadForm({
     e.preventDefault();
     if (submitted || submitting) return;
 
+    // First and last name were never checked before (the form uses
+    // noValidate), so leads could arrive with blank names (audit D5).
+    const fErr = validateName(data.firstName ?? "", "first name");
+    const lErr = validateName(data.lastName ?? "", "last name");
     const pErr = validatePhone(data.phone ?? "");
     const eErr = validateEmail(data.email ?? "");
+    setFirstNameError(fErr);
+    setLastNameError(lErr);
     setPhoneError(pErr);
     setEmailError(eErr);
-    if (pErr || eErr) return;
+    if (fErr || lErr || pErr || eErr) return;
 
     if (!data.consentGiven) {
       setConsentError(CONSENT_REQUIRED_ERROR);
@@ -288,18 +246,25 @@ export function LeadForm({
 
     setSubmitError(null);
     setSubmitting(true);
-    const result = await sendFinalLead({ ...data }, source);
+    const result = await sendFinalLead({ ...data }, source, honeypot);
     if (!result.ok) {
-      setSubmitError(result.error ?? "Something went wrong submitting your information. Please try again, or call us directly.");
+      setSubmitError(result.error);
       setSubmitting(false);
       return;
     }
     setSubmitted(true);
-    track("generate_lead", {
-      lead_type: data.category,
-      lead_state: data.state,
-      debt_amount: data.debtAmount,
-    });
+    if (!result.suppressed) {
+      // Waits (max 1.5 s) for GA4 to take the event before leaving the page,
+      // so the redirect can't cancel the conversion (audit R3).
+      await trackLeadSuccess({
+        formId: "main_lead_form",
+        leadId: result.leadId,
+        leadType: data.category,
+        leadState: data.state,
+        debtAmount: data.debtAmount,
+        leadSource: source ?? defaultSourceTool(),
+      });
+    }
     window.location.href = "/thank-you";
   }
 
@@ -413,15 +378,15 @@ export function LeadForm({
       )}
 
       {step === 3 && (
-        <form onSubmit={onSubmit} className="space-y-4" noValidate>
+        <form onSubmit={onSubmit} className="relative space-y-4" noValidate>
           <StepHeader title="Where should our specialist reach you?" onBack={() => setStep(2)} />
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="First name" htmlFor="lead-first-name">
-              <Input id="lead-first-name" value={data.firstName} onChange={(v) => update({ firstName: v })} autoComplete="given-name" required />
+            <Field label="First name" htmlFor="lead-first-name" error={firstNameError} errorId="lead-first-name-error">
+              <Input id="lead-first-name" value={data.firstName} onChange={(v) => { update({ firstName: v }); setFirstNameError(null); }} autoComplete="given-name" required />
             </Field>
-            <Field label="Last name" htmlFor="lead-last-name">
-              <Input id="lead-last-name" value={data.lastName} onChange={(v) => update({ lastName: v })} autoComplete="family-name" required />
+            <Field label="Last name" htmlFor="lead-last-name" error={lastNameError} errorId="lead-last-name-error">
+              <Input id="lead-last-name" value={data.lastName} onChange={(v) => { update({ lastName: v }); setLastNameError(null); }} autoComplete="family-name" required />
             </Field>
           </div>
 
@@ -499,7 +464,7 @@ export function LeadForm({
             </span>
           </Field>
 
-          <input type="checkbox" name="botcheck" id="botcheck" style={{ display: "none" }} tabIndex={-1} autoComplete="off" aria-hidden="true" />
+          <HoneypotField value={honeypot} onChange={setHoneypot} />
 
           <input type="hidden" name="utm_source" value={data.utm?.utm_source ?? ""} readOnly />
           <input type="hidden" name="utm_medium" value={data.utm?.utm_medium ?? ""} readOnly />

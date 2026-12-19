@@ -28,14 +28,11 @@ export type ToolEvent =
   | "report_action_modal_dismissed"
   // Sprint B — visible inline consultation card (one per calculator).
   // "inline_consultation_viewed" fires once on mount (the card is always
-  // rendered, unconditional on any calculation); "lead_form_started" and
-  // "generate_lead" below are REUSED (not new event names) so inline
-  // submissions feed the same funnel/conversion signals as the primary
-  // LeadForm rather than a second, disconnected taxonomy.
-  | "inline_consultation_viewed"
-  // Reused from the primary LeadForm's local analytics helper so both
-  // lead paths report the same "successful submission" conversion event.
-  | "generate_lead";
+  // rendered, unconditional on any calculation).
+  | "inline_consultation_viewed";
+// The `generate_lead` conversion is NOT sent from here. It goes only through
+// trackLeadSuccess() in src/lib/leads/leadAnalytics.ts, which fires it once
+// per lead ID, after the lead was accepted, with form_id and page_path.
 
 export function trackToolEvent(
   event: ToolEvent,
@@ -44,9 +41,15 @@ export function trackToolEvent(
   try {
     if (typeof window === "undefined" || typeof window.gtag !== "function")
       return;
+    // GA4 reads an event parameter named `source` as a traffic source, so
+    // tool slugs such as "letter_generator" were replacing the visit's
+    // real source in acquisition reports (Dec 2026 form audit, D7). The
+    // value is still sent, under `lead_source`.
+    const { source, ...rest } = params;
     window.gtag("event", event, {
       event_category: "financial_tools",
-      ...params,
+      ...rest,
+      ...(source !== undefined ? { lead_source: source } : {}),
     });
   } catch {
     // Analytics must never break the tool.
@@ -90,7 +93,7 @@ export type PhoneClickPlacement =
 // page_type (e.g. the global header/footer); a caller that DOES know
 // (a city page's own consultation form, for instance) should pass its
 // own value instead.
-function derivePageType(pathPath: string): string {
+export function derivePageType(pathPath: string): string {
   if (pathPath === "/") return "home";
   if (pathPath.startsWith("/debt-settlement/")) return "city";
   if (

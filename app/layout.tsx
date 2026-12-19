@@ -104,8 +104,13 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <SiteLayout>{children}</SiteLayout>
+        {/* Must stay BEFORE <SiteLayout>: React runs the effects of earlier
+            siblings first, so GA4 (window.gtag) is set up before any page
+            or form sends its on-load event. When this came after the page,
+            on-load events on a direct landing were silently dropped
+            (Dec 2026 form audit, D6). */}
         <MarketingAnalytics />
+        <SiteLayout>{children}</SiteLayout>
         <VercelAnalytics />
       </body>
     </html>
