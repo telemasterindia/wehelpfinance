@@ -10,7 +10,8 @@
     "start": "next start",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "seo-crawl": "node scripts/seo-crawl.mjs"
+    "seo-crawl": "node scripts/seo-crawl.mjs",
+    "test:leads": "tsc -p tests/leads/tsconfig.json && node -e \"require('fs').writeFileSync('.leads-test-build/package.json', '{\\\"type\\\":\\\"commonjs\\\"}')\" && node --test tests/leads/serverLead.test.mjs tests/leads/submitLead.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

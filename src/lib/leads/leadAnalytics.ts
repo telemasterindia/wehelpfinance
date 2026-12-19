@@ -79,6 +79,16 @@ export function sendGaEvent(
   });
 }
 
+/** The database save failed. Not a conversion: a monitoring signal only. */
+export function trackLeadUnconfirmed(p: { formId: LeadFormId; leadId: string; backupSent: boolean }): void {
+  void sendGaEvent("lead_save_unconfirmed", {
+    event_category: "Lead Form",
+    form_id: p.formId,
+    lead_id: p.leadId,
+    backup_email: p.backupSent ? "sent" : "failed",
+  });
+}
+
 export function trackLeadSuccess(p: {
   formId: LeadFormId;
   leadId: string;

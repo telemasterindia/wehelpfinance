@@ -20,8 +20,8 @@ import { CONSENT_REQUIRED_ERROR } from "@/lib/leads/consent";
 import { getContextualFormHeading } from "@/lib/leads/formHeading";
 import { derivePageType, trackPhoneClick } from "@/lib/calculators/track";
 import { HoneypotField } from "@/components/shared/HoneypotField";
-import { getUtm, submitLead } from "@/lib/leads/submitLead";
-import { trackLeadSuccess } from "@/lib/leads/leadAnalytics";
+import { getUtm, newLeadId, submitLead } from "@/lib/leads/submitLead";
+import { trackLeadSuccess, trackLeadUnconfirmed } from "@/lib/leads/leadAnalytics";
 import { validateEmail, validateName, validatePhone } from "@/lib/leads/validation";
 
 // Re-exported so existing imports keep working; the rules themselves now
@@ -95,6 +95,7 @@ async function sendFinalLead(
   data: LeadData,
   source: string | undefined,
   honeypot: string,
+  leadId: string,
 ) {
   let qualifier = "";
   if (data.category === "debt-relief") qualifier = data.debtAmount ?? "";
@@ -121,6 +122,7 @@ async function sendFinalLead(
     },
     {
       formId: "main_lead_form",
+      leadId,
       subject: `New ${CAT_LABEL[data.category ?? "debt-relief"]} Lead - ${data.state ?? "Unknown State"} - ${qualifier}`,
       honeypot,
       includeConsent: true,
@@ -160,6 +162,8 @@ export function LeadForm({
   const [consentError, setConsentError] = useState<string | null>(null);
   const phoneEnteredRef = useRef(false);
   const startedRef = useRef(false);
+  // One lead ID for every retry of this form, so the database keeps one row.
+  const leadIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     const utm = getUtm();
@@ -246,8 +250,12 @@ export function LeadForm({
 
     setSubmitError(null);
     setSubmitting(true);
-    const result = await sendFinalLead({ ...data }, source, honeypot);
+    leadIdRef.current ??= newLeadId();
+    const result = await sendFinalLead({ ...data }, source, honeypot, leadIdRef.current);
     if (!result.ok) {
+      if (result.kind === "unconfirmed") {
+        trackLeadUnconfirmed({ formId: "main_lead_form", leadId: result.leadId, backupSent: !!result.backupSent });
+      }
       setSubmitError(result.error);
       setSubmitting(false);
       return;

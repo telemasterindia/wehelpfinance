@@ -36,14 +36,14 @@
 // "State" is not asked — the city already establishes it, so it's
 // passed through automatically from `city.stateAbbr`.
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { ArrowRight, Phone } from "lucide-react";
 import { ConsentCheckbox } from "@/components/shared/ConsentCheckbox";
 import { CONSENT_REQUIRED_ERROR } from "@/lib/leads/consent";
 import { type Category } from "@/components/LeadForm";
 import { HoneypotField } from "@/components/shared/HoneypotField";
-import { submitLead } from "@/lib/leads/submitLead";
-import { trackLeadSuccess } from "@/lib/leads/leadAnalytics";
+import { newLeadId, submitLead } from "@/lib/leads/submitLead";
+import { trackLeadSuccess, trackLeadUnconfirmed } from "@/lib/leads/leadAnalytics";
 import { validateEmail, validateName, validatePhone } from "@/lib/leads/validation";
 import { getContextualFormHeading } from "@/lib/leads/formHeading";
 import { trackPhoneClick } from "@/lib/calculators/track";
@@ -121,6 +121,7 @@ export function CityConsultationForm({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [firstNameError, setFirstNameError] = useState<string | null>(null);
   const [honeypot, setHoneypot] = useState("");
+  const leadIdRef = useRef<string | null>(null);
 
   const update = (patch: Partial<FormState>) => setData((d) => ({ ...d, ...patch }));
 
@@ -153,6 +154,7 @@ export function CityConsultationForm({
     setSubmitError(null);
     setSubmitting(true);
 
+    leadIdRef.current ??= newLeadId();
     const result = await submitLead(
       {
         first_name: data.firstName.trim(),
@@ -174,6 +176,7 @@ export function CityConsultationForm({
       },
       {
         formId: "city_guide_form",
+        leadId: leadIdRef.current,
         subject: `New Debt Relief Lead - ${cityLabel}, ${stateAbbr} - ${data.debtAmount}`,
         honeypot,
         includeConsent: true,
@@ -181,6 +184,9 @@ export function CityConsultationForm({
       },
     );
     if (!result.ok) {
+      if (result.kind === "unconfirmed") {
+        trackLeadUnconfirmed({ formId: "city_guide_form", leadId: result.leadId, backupSent: !!result.backupSent });
+      }
       setSubmitError(result.error);
       setSubmitting(false);
       return;

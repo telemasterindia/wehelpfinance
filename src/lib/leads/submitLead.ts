@@ -9,9 +9,15 @@
 // honeypot that was never read, no lead ID, and no record of the page or
 // form a lead came from. All of that now lives here, once.
 //
-// Success is reported ONLY when the endpoint returns HTTP 2xx and
-// `success: true`. Every other outcome returns { ok: false } with a
-// message the form can show; no form may show success on a failure.
+// Flow (fix 2, approved by Amit Dec 20):
+//   1. POST /api/leads → the server validates and saves the lead in Supabase.
+//   2. Only when the server confirms the row: send the Web3Forms email
+//      notification and report its result back. The visitor sees success.
+//   3. If the save fails (server/database down, timeout, network): send a
+//      Web3Forms BACKUP email whose subject starts DATABASE_SAVE_FAILED,
+//      report it, and tell the visitor the request could not be confirmed
+//      and to call. Never a success screen, never a generate_lead event.
+//   4. Validation errors and rate limits: show the message; nothing is sent.
 
 import { derivePageType } from "@/lib/calculators/track";
 import { CONSENT_VERSION } from "@/lib/leads/consent";
@@ -22,16 +28,35 @@ export const W3F_KEY =
 export const W3F_URL = "https://api.web3forms.com/submit";
 
 export const SUBMIT_TIMEOUT_MS = 15_000;
-const DUPLICATE_WINDOW_MS = 10 * 60 * 1000;
-const RECENT_KEY = "whf_recent_lead_fp";
 
 export const PHONE_FALLBACK = "(718) 360-4806";
 
 export type SubmitFailureKind = "timeout" | "network" | "rejected" | "rate_limited";
 
 export type SubmitResult =
-  | { ok: true; leadId: string; suppressed: boolean; possibleDuplicate: boolean }
-  | { ok: false; leadId: string; kind: SubmitFailureKind; error: string };
+  | { ok: true; leadId: string; suppressed: boolean; possibleDuplicate: boolean; emailSent: boolean }
+  | {
+      ok: false;
+      leadId: string;
+      /** invalid: a field or consent was refused; rate_limited: too many;
+       *  unconfirmed: the database save failed (backup email attempted). */
+      kind: "invalid" | "rate_limited" | "unconfirmed";
+      error: string;
+      backupSent?: boolean;
+    };
+
+const UNCONFIRMED_MESSAGE =
+  `We couldn't confirm that your request was saved. To make sure a specialist reaches you, please call us at ${PHONE_FALLBACK}.`;
+
+const FIELD_MESSAGES: Record<string, string> = {
+  email: "Please enter a valid email address.",
+  phone: "Please enter a valid U.S. phone number.",
+  first_name: "Please enter your first name.",
+  last_name: "Please enter your last name.",
+  full_name: "Please enter your name.",
+  state: "Please select your state.",
+  message: "Please enter a message.",
+};
 
 export function newLeadId(): string {
   try {
@@ -77,40 +102,6 @@ export function getLandingPage(): string {
     return sessionStorage.getItem("whf_landing") ?? window.location.href;
   } catch {
     return window.location.href;
-  }
-}
-
-/** SHA-256 of normalised email + phone digits. Only this hash is kept in
- *  the browser, never the contact details themselves. */
-async function fingerprint(email: string, phone: string): Promise<string | null> {
-  try {
-    const text = `${email.trim().toLowerCase()}|${phone.replace(/\D/g, "").slice(-10)}`;
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-    return Array.from(new Uint8Array(buf))
-      .map((b) => b.toString(16).padStart(2, "0"))
-      .join("");
-  } catch {
-    return null;
-  }
-}
-
-function readRecent(): { fp: string; at: number }[] {
-  try {
-    const raw = sessionStorage.getItem(RECENT_KEY);
-    const list = raw ? (JSON.parse(raw) as { fp: string; at: number }[]) : [];
-    return list.filter((r) => Date.now() - r.at < DUPLICATE_WINDOW_MS);
-  } catch {
-    return [];
-  }
-}
-
-function rememberRecent(fp: string): void {
-  try {
-    const list = readRecent();
-    list.push({ fp, at: Date.now() });
-    sessionStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(-10)));
-  } catch {
-    // Non-fatal.
   }
 }
 
@@ -166,15 +157,89 @@ export async function postToWeb3Forms(
   }
 }
 
+type SaveOutcome =
+  | { kind: "saved"; possibleDuplicate: boolean }
+  | { kind: "suppressed" }
+  | { kind: "invalid"; message: string }
+  | { kind: "rate_limited" }
+  | { kind: "failed" };
+
+/** Step 1: ask our server to save the lead. Never throws. */
+async function saveToDatabase(body: Record<string, unknown>): Promise<SaveOutcome> {
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS) : null;
+  try {
+    const res = await fetch("/api/leads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body),
+      signal: controller?.signal,
+      cache: "no-store",
+    });
+    const json = (await res.json().catch(() => null)) as
+      | { ok?: boolean; saved?: boolean; suppressed?: boolean; code?: string; field?: string; possible_duplicate?: boolean }
+      | null;
+    if (res.ok && json?.ok && json.suppressed) return { kind: "suppressed" };
+    // Success ONLY when the server says the database confirmed the row.
+    if (res.ok && json?.ok && json.saved === true) {
+      return { kind: "saved", possibleDuplicate: json.possible_duplicate === true };
+    }
+    if (res.status === 429 || json?.code === "rate_limited") return { kind: "rate_limited" };
+    if (res.status === 400 && (json?.code === "invalid_field" || json?.code === "consent_required")) {
+      const message =
+        json.code === "consent_required"
+          ? "Please check the box to confirm you agree to be contacted before continuing."
+          : FIELD_MESSAGES[json.field ?? ""] ?? "Please check your details and try again.";
+      return { kind: "invalid", message };
+    }
+    return { kind: "failed" };
+  } catch {
+    return { kind: "failed" };
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+/** Tell our server whether a Web3Forms email went out. Fire and forget. */
+function reportEmailResult(leadId: string, kind: "notification" | "backup", sent: boolean): void {
+  try {
+    void fetch("/api/leads/email-result", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ lead_id: leadId, kind, status: sent ? "sent" : "failed" }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    // Non-fatal: the lead_attention view lists unconfirmed emails anyway.
+  }
+}
+
+/** Fields the server/database accepts (everything else is email-only). */
+function databaseBody(
+  fields: Record<string, string>,
+  base: Record<string, unknown>,
+): Record<string, unknown> {
+  const body: Record<string, unknown> = { ...base };
+  for (const [k, v] of Object.entries(fields)) body[k] = v;
+  if (fields.name && !fields.full_name) body.full_name = fields.name;
+  if (fields.source && !fields.lead_source) body.lead_source = fields.source;
+  for (const k of ["report_generated", "report_printed", "report_downloaded"]) {
+    if (fields[k] === "yes") body[k] = true;
+    else if (fields[k] === "no") body[k] = false;
+  }
+  delete body.device;
+  delete body.browser;
+  return body;
+}
+
 /**
  * Submit one lead. `fields` are the form's own fields (names, contact,
  * qualifiers). This adds the lead ID, form ID, page, landing page, UTM,
- * consent version, duplicate flag and timestamp, then sends it.
+ * consent version and timestamp, saves it, then sends the email.
  *
- * `honeypot` is the value of the form's hidden field. Real visitors never
- * fill it; when it is filled the lead is dropped and the form is told
- * `suppressed: true`, so it can show its normal success screen to the bot
- * without sending anything or firing a conversion.
+ * `leadId`: pass the same ID for every retry of the same form, so the
+ * database keeps one row (idempotency). `honeypot` is the hidden field's
+ * value; when it is filled nothing is sent and `suppressed` is true.
  */
 export async function submitLead(
   fields: Record<string, string>,
@@ -185,30 +250,20 @@ export async function submitLead(
     honeypot?: string;
     includeConsent?: boolean;
     consentGiven?: boolean;
+    leadId?: string;
   },
 ): Promise<SubmitResult> {
-  const leadId = newLeadId();
+  const leadId = opts.leadId ?? newLeadId();
 
   if (opts.honeypot && opts.honeypot.trim() !== "") {
-    return { ok: true, leadId, suppressed: true, possibleDuplicate: false };
+    return { ok: true, leadId, suppressed: true, possibleDuplicate: false, emailSent: false };
   }
 
   const email = (fields.email ?? "").trim();
   const phone = (fields.phone ?? "").trim();
-  const fp = email || phone ? await fingerprint(email, phone) : null;
-  const possibleDuplicate = fp ? readRecent().some((r) => r.fp === fp) : false;
-
   const utm = getUtm();
   const pagePath = currentPagePath();
-  const payload: Record<string, unknown> = {
-    subject: opts.subject,
-    // from_name identifies the business as the email sender, never the
-    // customer; replyto makes "Reply" in the inbox address the customer.
-    from_name: opts.fromName ?? "WeHelpFinance Leads",
-    replyto: email,
-    ...fields,
-    email,
-    phone,
+  const context = {
     lead_id: leadId,
     form_id: opts.formId,
     page_url: currentPageUrl(),
@@ -222,19 +277,64 @@ export async function submitLead(
     utm_content: utm.utm_content ?? "",
     gclid: utm.gclid ?? "",
     fbclid: utm.fbclid ?? "",
-    possible_duplicate: possibleDuplicate ? "yes - same email and phone in the last 10 minutes" : "no",
+  };
+  const consent: Record<string, unknown> = opts.includeConsent
+    ? { consent_given: opts.consentGiven === true, consent_version: CONSENT_VERSION }
+    : {};
+
+  // 1. Database first.
+  const saved = await saveToDatabase(
+    databaseBody({ ...fields, email, phone }, { ...context, ...consent, honeypot: "" }),
+  );
+  if (saved.kind === "suppressed") {
+    return { ok: true, leadId, suppressed: true, possibleDuplicate: false, emailSent: false };
+  }
+  if (saved.kind === "invalid") return { ok: false, leadId, kind: "invalid", error: saved.message };
+  if (saved.kind === "rate_limited") {
+    return {
+      ok: false,
+      leadId,
+      kind: "rate_limited",
+      error: `We've received several requests from you already. Please call us at ${PHONE_FALLBACK} instead.`,
+    };
+  }
+
+  const dbSaved = saved.kind === "saved";
+  const emailPayload: Record<string, unknown> = {
+    subject: dbSaved ? opts.subject : `DATABASE_SAVE_FAILED — ${opts.subject}`,
+    // from_name identifies the business as the email sender, never the
+    // customer; replyto makes "Reply" in the inbox address the customer.
+    from_name: opts.fromName ?? "WeHelpFinance Leads",
+    replyto: email,
+    database_status: dbSaved ? "SAVED" : "DATABASE_SAVE_FAILED",
+    ...fields,
+    email,
+    phone,
+    ...context,
+    possible_duplicate: dbSaved && saved.possibleDuplicate ? "yes - same email or phone in the last 24 hours" : "no",
     timestamp: new Date().toISOString(),
     botcheck: "",
   };
   if (opts.includeConsent) {
     // Consent evidence. Forms block submission until consent is ticked,
     // so this is "yes" in practice; it is sent so each record stands alone.
-    payload.consent_given = opts.consentGiven ? "yes" : "no";
-    payload.consent_version = CONSENT_VERSION;
+    emailPayload.consent_given = opts.consentGiven ? "yes" : "no";
+    emailPayload.consent_version = CONSENT_VERSION;
   }
 
-  const result = await postToWeb3Forms(payload);
-  if (!result.ok) return { ok: false, leadId, kind: result.kind, error: result.error };
-  if (fp) rememberRecent(fp);
-  return { ok: true, leadId, suppressed: false, possibleDuplicate };
+  // 2. Email (notification for a saved lead, or backup for a failed save).
+  const emailed = await postToWeb3Forms(emailPayload);
+  reportEmailResult(leadId, dbSaved ? "notification" : "backup", emailed.ok);
+
+  if (dbSaved) {
+    return { ok: true, leadId, suppressed: false, possibleDuplicate: saved.possibleDuplicate, emailSent: emailed.ok };
+  }
+  // 3. Save failed: never a success, whatever the backup email did.
+  return {
+    ok: false,
+    leadId,
+    kind: "unconfirmed",
+    backupSent: emailed.ok,
+    error: UNCONFIRMED_MESSAGE,
+  };
 }

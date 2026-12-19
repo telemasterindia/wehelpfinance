@@ -41,7 +41,8 @@ import { trackToolEvent, trackPhoneClick } from "@/lib/calculators/track";
 import { ConsentCheckbox } from "@/components/shared/ConsentCheckbox";
 import { CONSENT_REQUIRED_ERROR } from "@/lib/leads/consent";
 import { HoneypotField } from "@/components/shared/HoneypotField";
-import { trackLeadSuccess } from "@/lib/leads/leadAnalytics";
+import { trackLeadSuccess, trackLeadUnconfirmed } from "@/lib/leads/leadAnalytics";
+import { newLeadId } from "@/lib/leads/submitLead";
 import {
   submitConsultationLead,
   validateConsultation,
@@ -82,6 +83,7 @@ export function FinancialConsultationModal({
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
+  const leadIdRef = useRef<string | null>(null);
   const [started, setStarted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -166,11 +168,14 @@ export function FinancialConsultationModal({
     setConsentError(null);
     setSubmitting(true);
     const res = await submitConsultationLead(
-      { fullName, phone, email, consentGiven: consent, honeypot },
+      { fullName, phone, email, consentGiven: consent, honeypot, leadId: (leadIdRef.current ??= newLeadId()) },
       meta,
       "report_consultation_popup",
     );
     if (!res.ok) {
+      if (res.unconfirmed && res.leadId) {
+        trackLeadUnconfirmed({ formId: "report_consultation_popup", leadId: res.leadId, backupSent: !!res.backupSent });
+      }
       setSubmitting(false);
       setError(res.error ?? "Your request didn't go through. Please try again, or call us directly.");
       return;

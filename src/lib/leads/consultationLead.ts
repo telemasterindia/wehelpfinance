@@ -31,6 +31,8 @@ export interface ConsultationContact {
   state?: string;
   /** Value of the form's hidden honeypot field; real visitors leave it empty. */
   honeypot?: string;
+  /** Same ID for every retry of the same form (idempotency). */
+  leadId?: string;
 }
 
 /** Fields the InlineConsultationCard collects (first/last name + state,
@@ -106,7 +108,14 @@ export async function submitConsultationLead(
   contact: ConsultationContact,
   meta: ConsultationMeta,
   formId: "inline_consultation_card" | "report_consultation_popup" = "report_consultation_popup",
-): Promise<{ ok: boolean; error?: string; leadId?: string; suppressed?: boolean }> {
+): Promise<{
+  ok: boolean;
+  error?: string;
+  leadId?: string;
+  suppressed?: boolean;
+  unconfirmed?: boolean;
+  backupSent?: boolean;
+}> {
   const { device, browser } = deviceInfo();
   const res = await submitLead(
     {
@@ -129,13 +138,22 @@ export async function submitConsultationLead(
     },
     {
       formId,
+      leadId: contact.leadId,
       subject: `Free Financial Consultation Request — ${meta.toolName}`,
       honeypot: contact.honeypot,
       includeConsent: true,
       consentGiven: contact.consentGiven,
     },
   );
-  if (!res.ok) return { ok: false, error: res.error, leadId: res.leadId };
+  if (!res.ok) {
+    return {
+      ok: false,
+      error: res.error,
+      leadId: res.leadId,
+      unconfirmed: res.kind === "unconfirmed",
+      backupSent: res.backupSent,
+    };
+  }
   return { ok: true, leadId: res.leadId, suppressed: res.suppressed };
 }
 

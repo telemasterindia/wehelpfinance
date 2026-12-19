@@ -29,3 +29,15 @@ export const CONSENT_DISCLOSURE_TEXT =
 
 export const CONSENT_REQUIRED_ERROR =
   "Please check the box to confirm you agree to be contacted before continuing.";
+
+/** The exact sentence a visitor sees next to the checkbox (ConsentCheckbox
+ *  renders the disclosure followed by a Privacy Policy link). Stored with
+ *  each lead as consent evidence. Wording above is unchanged. */
+export const CONSENT_DISPLAYED_TEXT = `${CONSENT_DISCLOSURE_TEXT} View our Privacy Policy.`;
+
+/** Server-side lookup: the text shown for each consent version. When the
+ *  wording changes, bump CONSENT_VERSION and keep the old entry here so
+ *  older leads still map to the text they actually saw. */
+export const CONSENT_TEXT_BY_VERSION: Record<string, string> = {
+  v1: CONSENT_DISPLAYED_TEXT,
+};

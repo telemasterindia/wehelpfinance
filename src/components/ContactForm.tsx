@@ -11,10 +11,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import { HoneypotField } from "@/components/shared/HoneypotField";
-import { submitLead } from "@/lib/leads/submitLead";
+import { newLeadId, submitLead } from "@/lib/leads/submitLead";
 import { sendGaEvent } from "@/lib/leads/leadAnalytics";
 import { validateEmail, validateName, validatePhone } from "@/lib/leads/validation";
 
@@ -45,6 +45,7 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errorText, setErrorText] = useState<string | null>(null);
   const [honeypot, setHoneypot] = useState("");
+  const leadIdRef = useRef<string | null>(null);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -62,9 +63,10 @@ export function ContactForm() {
     setErrorText(null);
     setStatus("submitting");
     const result = await submitLead(
-      { name: form.name.trim(), email: form.email, phone: form.phone, message: form.message },
+      { name: form.name.trim(), full_name: form.name.trim(), email: form.email, phone: form.phone, message: form.message },
       {
         formId: "contact_form",
+        leadId: (leadIdRef.current ??= newLeadId()),
         subject: `Contact Form — WeHelpFinance — ${form.name.trim()}`,
         fromName: "WeHelpFinance Contact",
         honeypot,
