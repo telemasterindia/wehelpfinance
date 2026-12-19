@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { processLeadSubmission } = require("../../.leads-test-build/lib/leads/serverLead.js");
+const consent = require("../../.leads-test-build/lib/leads/consent.js");
 
 const ID = "6f1d2c3b-4a5e-4f70-8a9b-0c1d2e3f4a5b";
 const valid = {
@@ -58,8 +59,16 @@ test("consent text comes from the server, not the request", async () => {
   const store = memoryStore();
   await processLeadSubmission(valid, "preview", store);
   const row = store.rows.get(ID);
-  assert.match(row.consent_text, /^I agree to be contacted by WeHelpFinance/);
-  assert.match(row.consent_text, /View our Privacy Policy\.$/);
+  // Same pieces ConsentCheckbox renders: disclosure, "View our", link text, "."
+  assert.equal(
+    row.consent_text,
+    `${consent.CONSENT_DISCLOSURE_TEXT} ${consent.CONSENT_PRIVACY_LEAD_IN} ${consent.CONSENT_PRIVACY_LINK_TEXT}.`,
+  );
+  assert.equal(row.consent_text, consent.CONSENT_DISPLAYED_TEXT);
+  assert.equal(
+    row.consent_text,
+    "I agree to be contacted by WeHelpFinance and its specialist partners about my request — by phone, text, or email, including by automated telephone dialing systems and prerecorded messages — even if my number is on a do-not-call list. This isn't required to purchase anything, and I can opt out at any time. View our Privacy Policy.",
+  );
   assert.equal(row.consent_version, "v1");
 });
 

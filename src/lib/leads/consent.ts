@@ -33,7 +33,11 @@ export const CONSENT_REQUIRED_ERROR =
 /** The exact sentence a visitor sees next to the checkbox (ConsentCheckbox
  *  renders the disclosure followed by a Privacy Policy link). Stored with
  *  each lead as consent evidence. Wording above is unchanged. */
-export const CONSENT_DISPLAYED_TEXT = `${CONSENT_DISCLOSURE_TEXT} View our Privacy Policy.`;
+export const CONSENT_PRIVACY_LEAD_IN = "View our";
+export const CONSENT_PRIVACY_LINK_TEXT = "Privacy Policy";
+// Built from the same constants ConsentCheckbox renders, so the stored text
+// and the displayed text cannot drift apart.
+export const CONSENT_DISPLAYED_TEXT = `${CONSENT_DISCLOSURE_TEXT} ${CONSENT_PRIVACY_LEAD_IN} ${CONSENT_PRIVACY_LINK_TEXT}.`;
 
 /** Server-side lookup: the text shown for each consent version. When the
  *  wording changes, bump CONSENT_VERSION and keep the old entry here so

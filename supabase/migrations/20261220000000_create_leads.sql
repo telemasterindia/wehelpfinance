@@ -70,6 +70,7 @@ create table if not exists public.leads (
   notification_status      text        not null default 'pending'
                              check (notification_status in ('pending', 'sent', 'failed')),
   notification_updated_at  timestamptz,
+  notification_attempts    integer     not null default 0,
   recovered_from_backup    boolean     not null default false,
   sales_status             text        not null default 'new'
                              check (sales_status in ('new', 'contacted', 'qualified', 'closed', 'invalid', 'test')),
@@ -139,6 +140,19 @@ begin
     raise exception 'lead_id is required' using errcode = '22023';
   end if;
 
+  -- Serialise every submission for the same email or phone (and the same
+  -- lead_id) until this transaction ends, so the hourly count, the
+  -- duplicate check and the insert below act as one step. Without this,
+  -- two concurrent requests could both count 4 and both insert a 5th+6th.
+  -- Locks are taken in a fixed order so two requests can't deadlock.
+  perform pg_advisory_xact_lock(k)
+     from (select distinct hashtextextended(x, 0) as k
+             from unnest(array['lead:' || v_lead_id::text,
+                               'email:' || v_env || ':' || v_email,
+                               'phone:' || v_env || ':' || v_phone]) as x
+            where x is not null
+            order by 1) locks;
+
   -- Idempotency first: a retry of a saved lead is a success, not a duplicate.
   if exists (select 1 from leads where lead_id = v_lead_id) then
     return jsonb_build_object('status', 'existing', 'lead_id', v_lead_id,
@@ -202,7 +216,8 @@ end;
 $$;
 
 -- ── set_lead_notification: record whether the email went out ───────
--- Only moves a lead out of 'pending' once; returns false otherwise.
+-- 'sent' is final. 'failed' can later become 'sent' when a retry works.
+-- Every report counts as one attempt. Returns false if nothing changed.
 create or replace function public.set_lead_notification(p_lead_id uuid, p_status text)
 returns boolean
 language plpgsql
@@ -216,18 +231,28 @@ begin
     raise exception 'invalid status' using errcode = '22023';
   end if;
   update leads
-     set notification_status = p_status, notification_updated_at = now()
-   where lead_id = p_lead_id and notification_status = 'pending';
+     set notification_status   = p_status,
+         notification_updated_at = now(),
+         notification_attempts = notification_attempts + 1
+   where lead_id = p_lead_id
+     and notification_status <> 'sent'
+     and (p_status = 'sent' or notification_status = 'pending' or notification_status = 'failed');
   get diagnostics v_count = row_count;
   return v_count = 1;
 end;
 $$;
 
--- ── recover_backup_lead: admin re-entry of a backup-only lead ──────
--- Used from the SQL editor with the fields from a DATABASE_SAVE_FAILED
--- email (see docs/lead-recovery.md). Idempotent by lead_id, and marks the
--- matching failure row resolved.
-create or replace function public.recover_backup_lead(p jsonb, p_note text default 'recovered from backup email')
+-- ── lead_admin schema: administrator-only tools ────────────────────
+-- Not exposed through the Supabase API (not in the API's exposed schemas),
+-- and no API role may even use the schema. Run these from the SQL editor,
+-- which connects as the database owner.
+create schema if not exists lead_admin;
+revoke all on schema lead_admin from public, anon, authenticated, service_role;
+
+-- recover_backup_lead: re-enter a lead that exists only as a
+-- DATABASE_SAVE_FAILED backup email (see docs/lead-database.md).
+-- Idempotent by lead_id; marks the matching failure row resolved.
+create or replace function lead_admin.recover_backup_lead(p jsonb, p_note text default 'recovered from backup email')
 returns jsonb
 language plpgsql
 security invoker
@@ -236,9 +261,9 @@ as $$
 declare
   v_result jsonb;
 begin
-  v_result := submit_lead(p || jsonb_build_object('recovered_from_backup', true));
+  v_result := public.submit_lead(p || jsonb_build_object('recovered_from_backup', true));
   if v_result->>'status' in ('inserted', 'existing') then
-    update lead_save_failures
+    update public.lead_save_failures
        set resolved_at = now(), resolution_note = left(p_note, 500)
      where lead_id = (p->>'lead_id')::uuid and resolved_at is null;
   end if;
@@ -246,9 +271,13 @@ begin
 end;
 $$;
 
+revoke all on function lead_admin.recover_backup_lead(jsonb, text) from public, anon, authenticated, service_role;
+
+-- Clean up the earlier draft location of this function, if it was created.
+drop function if exists public.recover_backup_lead(jsonb, text);
+
 revoke all on function public.submit_lead(jsonb)                   from public, anon, authenticated;
 revoke all on function public.set_lead_notification(uuid, text)    from public, anon, authenticated;
-revoke all on function public.recover_backup_lead(jsonb, text)     from public, anon, authenticated;
 grant execute on function public.submit_lead(jsonb)                to service_role;
 grant execute on function public.set_lead_notification(uuid, text) to service_role;
 

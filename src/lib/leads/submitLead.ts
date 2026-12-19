@@ -105,12 +105,14 @@ export function getLandingPage(): string {
   }
 }
 
-/** POST to Web3Forms with a timeout. Never throws. */
+/** POST to Web3Forms with a timeout. Never throws. `retryable` is true for
+ *  timeouts, network errors and 5xx replies (worth another try). */
 export async function postToWeb3Forms(
   payload: Record<string, unknown>,
-): Promise<{ ok: true } | { ok: false; kind: SubmitFailureKind; error: string }> {
+  timeoutMs = SUBMIT_TIMEOUT_MS,
+): Promise<{ ok: true } | { ok: false; kind: SubmitFailureKind; error: string; retryable: boolean }> {
   const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-  const timer = controller ? setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS) : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
   try {
     const res = await fetch(W3F_URL, {
       method: "POST",
@@ -128,6 +130,7 @@ export async function postToWeb3Forms(
       return {
         ok: false,
         kind: "rate_limited",
+        retryable: false,
         error: `We're getting a lot of requests right now and yours didn't go through. Please try again in a few minutes, or call ${PHONE_FALLBACK}.`,
       };
     }
@@ -135,6 +138,7 @@ export async function postToWeb3Forms(
       return {
         ok: false,
         kind: "rejected",
+        retryable: res.status >= 500,
         error: `Your request didn't go through. Please try again, or call ${PHONE_FALLBACK}.`,
       };
     }
@@ -145,11 +149,13 @@ export async function postToWeb3Forms(
       ? {
           ok: false,
           kind: "timeout",
+          retryable: true,
           error: `This is taking too long and your request didn't go through. Please try again, or call ${PHONE_FALLBACK}.`,
         }
       : {
           ok: false,
           kind: "network",
+          retryable: true,
           error: `We couldn't reach our server, so your request didn't go through. Check your connection and try again, or call ${PHONE_FALLBACK}.`,
         };
   } finally {
@@ -198,6 +204,26 @@ async function saveToDatabase(body: Record<string, unknown>): Promise<SaveOutcom
   } finally {
     if (timer) clearTimeout(timer);
   }
+}
+
+const EMAIL_RETRY_DELAYS_MS = [1000, 2500];
+const EMAIL_RETRY_TIMEOUT_MS = 8000;
+
+/** Send a Web3Forms email, retrying up to twice on timeouts, network
+ *  errors and 5xx replies. A 4xx (e.g. 429 rate limit) is not retried. */
+export async function postToWeb3FormsWithRetry(
+  payload: Record<string, unknown>,
+  delays: number[] = EMAIL_RETRY_DELAYS_MS,
+): Promise<{ ok: boolean; attempts: number }> {
+  let attempts = 0;
+  for (let i = 0; i <= delays.length; i++) {
+    attempts++;
+    const r = await postToWeb3Forms(payload, i === 0 ? SUBMIT_TIMEOUT_MS : EMAIL_RETRY_TIMEOUT_MS);
+    if (r.ok) return { ok: true, attempts };
+    if (!r.retryable || i === delays.length) return { ok: false, attempts };
+    await new Promise((res) => setTimeout(res, delays[i]));
+  }
+  return { ok: false, attempts };
 }
 
 /** Tell our server whether a Web3Forms email went out. Fire and forget. */
@@ -251,6 +277,8 @@ export async function submitLead(
     includeConsent?: boolean;
     consentGiven?: boolean;
     leadId?: string;
+    /** Test hook: waits between email retries (default 1 s, 2.5 s). */
+    emailRetryDelaysMs?: number[];
   },
 ): Promise<SubmitResult> {
   const leadId = opts.leadId ?? newLeadId();
@@ -323,7 +351,7 @@ export async function submitLead(
   }
 
   // 2. Email (notification for a saved lead, or backup for a failed save).
-  const emailed = await postToWeb3Forms(emailPayload);
+  const emailed = await postToWeb3FormsWithRetry(emailPayload, opts.emailRetryDelaysMs);
   reportEmailResult(leadId, dbSaved ? "notification" : "backup", emailed.ok);
 
   if (dbSaved) {

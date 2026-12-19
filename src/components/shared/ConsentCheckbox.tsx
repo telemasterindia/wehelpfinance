@@ -10,7 +10,11 @@
 "use client";
 
 import Link from "next/link";
-import { CONSENT_DISCLOSURE_TEXT } from "@/lib/leads/consent";
+import {
+  CONSENT_DISCLOSURE_TEXT,
+  CONSENT_PRIVACY_LEAD_IN,
+  CONSENT_PRIVACY_LINK_TEXT,
+} from "@/lib/leads/consent";
 
 export function ConsentCheckbox({
   id,
@@ -38,10 +42,11 @@ export function ConsentCheckbox({
           className="mt-0.5 h-4 w-4 shrink-0 rounded border-input text-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
         />
         <span>
-          {CONSENT_DISCLOSURE_TEXT}{" "}
-          View our{" "}
+          {/* Rendered text must equal CONSENT_DISPLAYED_TEXT (consent.ts),
+              which is what each lead stores as its consent evidence. */}
+          {CONSENT_DISCLOSURE_TEXT} {CONSENT_PRIVACY_LEAD_IN}{" "}
           <Link href="/privacy" className="text-primary underline">
-            Privacy Policy
+            {CONSENT_PRIVACY_LINK_TEXT}
           </Link>
           .
         </span>

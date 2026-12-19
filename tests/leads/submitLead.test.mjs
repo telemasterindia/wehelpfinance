@@ -43,7 +43,7 @@ globalThis.fetch = async (url, init = {}) => {
 };
 
 const fields = { first_name: "Test", last_name: "Lead", email: "t@example.com", phone: "2125550142", state: "TX" };
-const opts = { formId: "main_lead_form", subject: "New Debt Relief Lead - TX", includeConsent: true, consentGiven: true, leadId: "6f1d2c3b-4a5e-4f70-8a9b-0c1d2e3f4a5b" };
+const opts = { formId: "main_lead_form", subject: "New Debt Relief Lead - TX", includeConsent: true, consentGiven: true, leadId: "6f1d2c3b-4a5e-4f70-8a9b-0c1d2e3f4a5b", emailRetryDelaysMs: [0, 0] };
 const W3F = "https://api.web3forms.com/submit";
 
 beforeEach(() => {
@@ -71,7 +71,8 @@ test("saved but email fails: still success (lead is stored), email marked failed
   await new Promise((r) => setTimeout(r, 0));
   assert.equal(r.ok, true);
   assert.equal(r.emailSent, false);
-  assert.equal(calls[2].body.status, "failed");
+  assert.equal(calls.filter((c) => c.url === W3F).length, 3, "5xx retried twice");
+  assert.deepEqual(calls.at(-1).body, { lead_id: opts.leadId, kind: "notification", status: "failed" });
 });
 
 for (const [name, handler] of [
@@ -147,4 +148,23 @@ test("device and browser are not sent to the database", async () => {
   assert.equal(dbBody.device, undefined);
   assert.equal(dbBody.browser, undefined);
   assert.equal(dbBody.report_printed, true);
+});
+
+test("email fails once with 5xx then succeeds on retry: recorded as sent", async () => {
+  script["/api/leads"] = () => json(200, { ok: true, saved: true });
+  let n = 0;
+  script[W3F] = () => (++n === 1 ? json(502, {}) : json(200, { success: true }));
+  const r = await submitLead(fields, opts);
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(r.ok, true);
+  assert.equal(r.emailSent, true);
+  assert.equal(calls.filter((c) => c.url === W3F).length, 2);
+  assert.deepEqual(calls.at(-1).body, { lead_id: opts.leadId, kind: "notification", status: "sent" });
+});
+
+test("email 429 is not retried (Web3Forms blocks for an hour)", async () => {
+  script["/api/leads"] = () => json(200, { ok: true, saved: true });
+  script[W3F] = () => json(429, {});
+  await submitLead(fields, opts);
+  assert.equal(calls.filter((c) => c.url === W3F).length, 1);
 });
