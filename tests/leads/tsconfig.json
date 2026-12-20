@@ -13,5 +13,5 @@
     "lib": ["ES2022", "DOM"],
     "types": ["node"]
   },
-  "files": ["../../src/lib/leads/serverLead.ts", "../../src/lib/leads/submitLead.ts", "../../src/lib/leads/notification.ts", "../../src/lib/leads/leadAnalytics.ts"]
+  "files": ["../../src/lib/leads/serverLead.ts", "../../src/lib/leads/submitLead.ts", "../../src/lib/leads/notification.ts", "../../src/lib/leads/leadAnalytics.ts", "../../src/lib/leads/consultationLead.ts"]
 }

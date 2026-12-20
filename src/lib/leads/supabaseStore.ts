@@ -68,7 +68,7 @@ export const supabaseLeadStore: LeadStore = {
   async submit(row): Promise<StoreResult> {
     let r;
     try {
-      r = await call("rpc/submit_lead", { p: row });
+      r = await call("rpc/whf_submit_lead", { p: row });
     } catch (err) {
       const aborted = err instanceof Error && err.name === "AbortError";
       return { status: "error", code: aborted ? "db_timeout" : "db_unreachable" };
@@ -77,23 +77,27 @@ export const supabaseLeadStore: LeadStore = {
       // 400 from a CHECK constraint means the row broke a database rule.
       return { status: "error", code: r.status === 400 ? "db_rejected_row" : `db_http_${r.status}` };
     }
-    const out = r.json as { status?: string; possible_duplicate?: boolean } | null;
+    const out = r.json as { status?: string; possible_duplicate?: boolean; notification_status?: string } | null;
     if (out?.status === "inserted" || out?.status === "existing") {
-      return { status: out.status, possibleDuplicate: out.possible_duplicate === true };
+      return {
+        status: out.status,
+        possibleDuplicate: out.possible_duplicate === true,
+        notificationStatus: typeof out.notification_status === "string" ? out.notification_status : undefined,
+      };
     }
     if (out?.status === "rate_limited") return { status: "rate_limited" };
     return { status: "error", code: "db_unexpected_response" };
   },
 
   async recordFailure(f) {
-    await call("lead_save_failures", f, "return=minimal");
+    await call("whf_lead_save_failures", f, "return=minimal");
   },
 };
 
 /** Queue access for server-side notifications (see notification.ts). */
 export const supabaseNotificationStore: NotificationStore = {
   async claim({ leadId, limit, force, environment }) {
-    const r = await call("rpc/claim_lead_notifications", {
+    const r = await call("rpc/whf_claim_lead_notifications", {
       p_environment: environment,
       p_lead_id: leadId ?? null,
       p_limit: limit,
@@ -103,7 +107,7 @@ export const supabaseNotificationStore: NotificationStore = {
     return r.json as ClaimedLead[];
   },
   async recordAttempt(a) {
-    const r = await call("rpc/record_lead_notification_attempt", {
+    const r = await call("rpc/whf_record_lead_notification_attempt", {
       p_lead_id: a.lead_id,
       p_kind: a.kind,
       p_channel: a.channel,
@@ -112,6 +116,7 @@ export const supabaseNotificationStore: NotificationStore = {
       p_code: a.code,
       p_message: a.message,
       p_retryable: a.retryable,
+      p_release: a.release !== false,
     });
     return r.ok && r.json === true;
   },
@@ -119,7 +124,7 @@ export const supabaseNotificationStore: NotificationStore = {
 
 /** The browser reports what happened to the email it sent. For a saved
  *  lead (kind "notification") this updates the lead; for a failed save
- *  (kind "backup") it updates, or adds, the lead_save_failures row.
+ *  (kind "backup") it updates, or adds, the whf_lead_save_failures row.
  *  Returns false when nothing was recorded. */
 export async function recordEmailResult(
   leadId: string,
@@ -145,7 +150,7 @@ export async function recordEmailResult(
 /** A cheap read that also counts as activity for the Supabase project. */
 export async function pingDatabase(): Promise<boolean> {
   try {
-    const r = await call("rpc/lead_db_ping", {});
+    const r = await call("rpc/whf_lead_db_ping", {});
     return r.ok;
   } catch {
     return false;

@@ -234,7 +234,7 @@ export function buildEmailPayload(
 
 // ── Queue ──────────────────────────────────────────────────────────
 
-/** A lead row as returned by claim_lead_notifications. */
+/** A lead row as returned by whf_claim_lead_notifications. */
 export type ClaimedLead = Record<string, unknown> & { lead_id: string; notification_attempts: number };
 
 export interface NotificationStore {
@@ -251,6 +251,8 @@ export interface NotificationStore {
     code: string;
     message: string;
     retryable: boolean;
+    /** false while this same run is about to retry, so the lead stays locked. */
+    release?: boolean;
   }): Promise<boolean>;
 }
 
@@ -279,6 +281,8 @@ export async function deliverClaimed(
     const attempt = Number(lead.notification_attempts ?? 0) + i + 1;
     const payload = buildEmailPayload(lead, { kind: "notification", environment: deps.environment, attempt, channel });
     last = await deps.send(payload);
+    const retryNow =
+      last.outcome !== "accepted" && last.retryable && last.outcome !== "rate_limited" && i < quickRetries.length;
     const recorded = await deps.store
       .recordAttempt({
         lead_id: lead.lead_id,
@@ -289,6 +293,7 @@ export async function deliverClaimed(
         code: last.code,
         message: last.message,
         retryable: last.retryable,
+        release: !retryNow,
       })
       .catch(() => false);
     if (!recorded) log(`[lead-email-attempt-not-recorded] lead_id=${lead.lead_id} code=${last.code}`);
@@ -296,7 +301,7 @@ export async function deliverClaimed(
     if (last.outcome === "accepted") return "accepted";
     // A 429 lasts about an hour, and a refused message won't change: stop
     // quick retries and leave it to the queue's schedule.
-    if (!last.retryable || last.outcome === "rate_limited" || i === quickRetries.length) break;
+    if (!retryNow) break;
     await sleep(quickRetries[i]);
   }
   return last?.outcome ?? "failed";

@@ -3,7 +3,11 @@
 -- Run once in the Supabase SQL editor of the WeHelpFinance project,
 -- AFTER supabase/pre_migration_inventory.sql shows no NAME CONFLICT.
 --
--- Protection for anything else in the project (e.g. MutualFundAdvisor):
+-- Protection for anything else in the project:
+-- • Every object here has its own whf_ name (Amit's Dec 21 decision,
+--   Option A). The project's existing public.leads, agents,
+--   lead_agent_routing, lead_audit_logs and sms_queue tables, and their
+--   functions, triggers, policies and grants, are not touched.
 -- • It only CREATES objects with the names listed in the guard below; it
 --   drops nothing and changes no other table, function, policy or bucket.
 -- • The guard stops the whole script, before any change, if one of those
@@ -26,15 +30,15 @@ begin
   if current_setting('server_version_num')::int < 150000 then
     raise exception 'Stopped: Postgres 15 or newer is needed (found %). Nothing was changed.', current_setting('server_version');
   end if;
-  foreach v_name in array array['public.leads', 'public.lead_save_failures', 'public.lead_notification_attempts',
-                                'public.lead_attention'] loop
+  foreach v_name in array array['public.whf_leads', 'public.whf_lead_save_failures', 'public.whf_lead_notification_attempts',
+                                'public.whf_lead_attention'] loop
     v_oid := to_regclass(v_name);
     if v_oid is not null and coalesce(obj_description(v_oid, 'pg_class'), '') <> v_marker then
       raise exception 'Stopped: % already exists and belongs to something else. Nothing was changed.', v_name;
     end if;
   end loop;
-  foreach v_name in array array['submit_lead', 'record_lead_notification_attempt', 'claim_lead_notifications',
-                                'lead_db_ping', 'set_lead_notification', 'recover_backup_lead'] loop
+  foreach v_name in array array['whf_submit_lead', 'whf_record_lead_notification_attempt', 'whf_claim_lead_notifications',
+                                'whf_lead_db_ping'] loop
     for v_oid in select p.oid from pg_proc p join pg_namespace n on n.oid = p.pronamespace
                   where n.nspname = 'public' and p.proname = v_name loop
       if coalesce(obj_description(v_oid, 'pg_proc'), '') <> v_marker then
@@ -42,9 +46,9 @@ begin
       end if;
     end loop;
   end loop;
-  select oid into v_oid from pg_namespace where nspname = 'lead_admin';
+  select oid into v_oid from pg_namespace where nspname = 'whf_lead_admin';
   if v_oid is not null and coalesce(obj_description(v_oid, 'pg_namespace'), '') <> v_marker then
-    raise exception 'Stopped: schema lead_admin already exists and belongs to something else. Nothing was changed.';
+    raise exception 'Stopped: schema whf_lead_admin already exists and belongs to something else. Nothing was changed.';
   end if;
 end
 $guard$;
@@ -62,16 +66,16 @@ $guard$;
 --
 -- Email notifications (Amit's Dec 20 final requirements)
 -- • Every attempt to send a lead's Web3Forms email is logged, PII-free, in
---   lead_notification_attempts, with the provider's answer: accepted,
+--   whf_lead_notification_attempts, with the provider's answer: accepted,
 --   failed, rate_limited or unconfirmed (no answer in time).
--- • leads.notification_status keeps the latest state; "accepted" is final.
+-- • whf_leads.notification_status keeps the latest state; "accepted" is final.
 -- • The server's retry queue claims due notifications with
---   claim_lead_notifications (row locks + a short lease, so two runs never
+--   whf_claim_lead_notifications (row locks + a short lease, so two runs never
 --   send the same lead at once) and records each try with
---   record_lead_notification_attempt, which schedules the next retry.
+--   whf_record_lead_notification_attempt, which schedules the next retry.
 
--- ── leads ───────────────────────────────────────────────────────────
-create table if not exists public.leads (
+-- ── whf_leads ───────────────────────────────────────────────────────
+create table if not exists public.whf_leads (
   id                       bigint generated always as identity primary key,
   lead_id                  uuid        not null unique,      -- client-generated idempotency key
   created_at               timestamptz not null default now(), -- server time
@@ -121,7 +125,7 @@ create table if not exists public.leads (
   consent_at               timestamptz,
   possible_duplicate       boolean     not null default false,
   duplicate_of             uuid,
-  -- Web3Forms email notification state (see lead_notification_attempts).
+  -- Web3Forms email notification state (see whf_lead_notification_attempts).
   notification_status      text        not null default 'pending'
                              check (notification_status in ('pending', 'accepted', 'failed', 'rate_limited',
                                                             'unconfirmed', 'handled_manually')),
@@ -136,24 +140,24 @@ create table if not exists public.leads (
   recovered_from_backup    boolean     not null default false,
   sales_status             text        not null default 'new'
                              check (sales_status in ('new', 'contacted', 'qualified', 'closed', 'invalid', 'test')),
-  constraint leads_consent_required check (
+  constraint whf_leads_consent_required check (
     form_id = 'contact_form'
     or (consent_given and consent_version is not null and consent_text is not null and consent_at is not null)
   ),
-  constraint leads_phone_required check (form_id = 'contact_form' or phone is not null)
+  constraint whf_leads_phone_required check (form_id = 'contact_form' or phone is not null)
 );
 
-create index if not exists leads_created_at_idx on public.leads (created_at desc);
-create index if not exists leads_email_created_idx on public.leads (lower(email), created_at desc);
-create index if not exists leads_phone_created_idx on public.leads (phone, created_at desc);
-create index if not exists leads_notification_idx on public.leads (environment, notification_status, created_at)
+create index if not exists whf_leads_created_at_idx on public.whf_leads (created_at desc);
+create index if not exists whf_leads_email_created_idx on public.whf_leads (lower(email), created_at desc);
+create index if not exists whf_leads_phone_created_idx on public.whf_leads (phone, created_at desc);
+create index if not exists whf_leads_notification_idx on public.whf_leads (environment, notification_status, created_at)
   where notification_status not in ('accepted', 'handled_manually');
 
--- ── lead_save_failures (no PII) ─────────────────────────────────────
+-- ── whf_lead_save_failures (no PII) ─────────────────────────────────────
 -- One row per submission the server could not save. Holds only the lead
 -- ID, form and error code, so it can be matched to the backup email
 -- (subject starts with DATABASE_SAVE_FAILED and carries the same lead ID).
-create table if not exists public.lead_save_failures (
+create table if not exists public.whf_lead_save_failures (
   id               bigint generated always as identity primary key,
   lead_id          uuid        not null,
   form_id          text,
@@ -164,16 +168,16 @@ create table if not exists public.lead_save_failures (
   resolved_at      timestamptz,
   resolution_note  text        check (char_length(resolution_note) <= 500)
 );
-create index if not exists lead_save_failures_open_idx
-  on public.lead_save_failures (created_at) where resolved_at is null;
-create index if not exists lead_save_failures_lead_idx on public.lead_save_failures (lead_id);
+create index if not exists whf_lead_save_failures_open_idx
+  on public.whf_lead_save_failures (created_at) where resolved_at is null;
+create index if not exists whf_lead_save_failures_lead_idx on public.whf_lead_save_failures (lead_id);
 
--- ── lead_notification_attempts (no PII) ─────────────────────────────
+-- ── whf_lead_notification_attempts (no PII) ─────────────────────────────
 -- One row per email attempt, for saved leads (kind notification) and for
 -- DATABASE_SAVE_FAILED backups (kind backup). Holds the lead ID, who sent
 -- it, the outcome, the HTTP status and Web3Forms' message with anything
 -- that looks like an address or number removed before it is stored.
-create table if not exists public.lead_notification_attempts (
+create table if not exists public.whf_lead_notification_attempts (
   id                bigint generated always as identity primary key,
   lead_id           uuid        not null,
   kind              text        not null check (kind in ('notification', 'backup')),
@@ -185,30 +189,30 @@ create table if not exists public.lead_notification_attempts (
   provider_message  text        check (char_length(provider_message) <= 160),
   created_at        timestamptz not null default now()
 );
-create index if not exists lead_notification_attempts_lead_idx
-  on public.lead_notification_attempts (lead_id, created_at);
+create index if not exists whf_lead_notification_attempts_lead_idx
+  on public.whf_lead_notification_attempts (lead_id, created_at);
 
 -- ── RLS and privileges ──────────────────────────────────────────────
-alter table public.leads              enable row level security;
-alter table public.lead_save_failures enable row level security;
-alter table public.lead_notification_attempts enable row level security;
+alter table public.whf_leads              enable row level security;
+alter table public.whf_lead_save_failures enable row level security;
+alter table public.whf_lead_notification_attempts enable row level security;
 -- No policies are created on purpose: anon and authenticated get nothing.
-revoke all on table public.leads              from anon, authenticated;
-revoke all on table public.lead_save_failures from anon, authenticated;
-revoke all on sequence public.leads_id_seq              from anon, authenticated;
-revoke all on sequence public.lead_save_failures_id_seq from anon, authenticated;
-revoke all on table public.lead_notification_attempts from anon, authenticated;
-revoke all on sequence public.lead_notification_attempts_id_seq from anon, authenticated;
-grant select, insert, update on table public.leads              to service_role;
-grant select, insert, update on table public.lead_save_failures to service_role;
-grant select, insert on table public.lead_notification_attempts to service_role;
+revoke all on table public.whf_leads              from anon, authenticated;
+revoke all on table public.whf_lead_save_failures from anon, authenticated;
+revoke all on sequence public.whf_leads_id_seq              from anon, authenticated;
+revoke all on sequence public.whf_lead_save_failures_id_seq from anon, authenticated;
+revoke all on table public.whf_lead_notification_attempts from anon, authenticated;
+revoke all on sequence public.whf_lead_notification_attempts_id_seq from anon, authenticated;
+grant select, insert, update on table public.whf_leads              to service_role;
+grant select, insert, update on table public.whf_lead_save_failures to service_role;
+grant select, insert on table public.whf_lead_notification_attempts to service_role;
 
--- ── submit_lead: validated, idempotent, rate-limited insert ────────
+-- ── whf_submit_lead: validated, idempotent, rate-limited insert ────────
 -- Returns {status: inserted|existing|rate_limited, lead_id, possible_duplicate}.
 -- • Same lead_id twice (retry / double submit) never creates a second row.
 -- • More than 5 leads with the same email or phone in 1 hour → rate_limited.
 -- • Same email or phone in the last 24 h → saved, flagged possible_duplicate.
-create or replace function public.submit_lead(p jsonb)
+create or replace function public.whf_submit_lead(p jsonb)
 returns jsonb
 language plpgsql
 security invoker
@@ -241,13 +245,14 @@ begin
             order by 1) locks;
 
   -- Idempotency first: a retry of a saved lead is a success, not a duplicate.
-  if exists (select 1 from leads where lead_id = v_lead_id) then
-    return jsonb_build_object('status', 'existing', 'lead_id', v_lead_id,
-      'possible_duplicate', (select possible_duplicate from leads where lead_id = v_lead_id));
+  if exists (select 1 from whf_leads where lead_id = v_lead_id) then
+    return (select jsonb_build_object('status', 'existing', 'lead_id', v_lead_id,
+                   'possible_duplicate', possible_duplicate, 'notification_status', notification_status)
+              from whf_leads where lead_id = v_lead_id);
   end if;
 
   select count(*) into v_recent
-    from leads
+    from whf_leads
    where environment = v_env
      and created_at > now() - interval '1 hour'
      and (lower(email) = v_email or (v_phone is not null and phone = v_phone));
@@ -256,14 +261,14 @@ begin
   end if;
 
   select lead_id into v_dup
-    from leads
+    from whf_leads
    where environment = v_env
      and created_at > now() - interval '24 hours'
      and (lower(email) = v_email or (v_phone is not null and phone = v_phone))
    order by created_at desc
    limit 1;
 
-  insert into leads (
+  insert into whf_leads (
     lead_id, environment, form_id, category, lead_type, first_name, last_name, full_name,
     email, phone, state, debt_amount, loan_amount, tax_debt, credit_score, employment,
     irs_notice, in_collections, notes, message, tool_name, source_tool, lead_source,
@@ -295,23 +300,26 @@ begin
 
   if v_inserted is null then
     -- Lost a race with an identical concurrent request: still one row.
-    return jsonb_build_object('status', 'existing', 'lead_id', v_lead_id,
-      'possible_duplicate', (select possible_duplicate from leads where lead_id = v_lead_id));
+    return (select jsonb_build_object('status', 'existing', 'lead_id', v_lead_id,
+                   'possible_duplicate', possible_duplicate, 'notification_status', notification_status)
+              from whf_leads where lead_id = v_lead_id);
   end if;
 
   return jsonb_build_object('status', 'inserted', 'lead_id', v_lead_id, 'possible_duplicate', v_dup is not null);
 end;
 $$;
 
--- ── record_lead_notification_attempt ───────────────────────────────
+-- ── whf_record_lead_notification_attempt ───────────────────────────────
 -- Log one email attempt and update the lead (kind notification) or the
 -- save-failure row (kind backup). Returns false if the lead is unknown.
 -- • accepted is final: a later failure report never overwrites it.
 -- • Otherwise the next try is scheduled 1, 5, 15, 60, 240 minutes after
 --   attempts 1–5 (65 minutes after a 429), until notification_max_attempts.
+-- • A report from the browser (browser email mode) schedules no retry:
+--   the lead shows as email_failed / email_unconfirmed for a person.
 -- • Not retryable (e.g. Web3Forms refused the message): no next try; the
---   lead shows as email_failed in lead_attention for a person to act on.
-create or replace function public.record_lead_notification_attempt(
+--   lead shows as email_failed in whf_lead_attention for a person to act on.
+create or replace function public.whf_record_lead_notification_attempt(
   p_lead_id     uuid,
   p_kind        text,
   p_channel     text,
@@ -320,7 +328,8 @@ create or replace function public.record_lead_notification_attempt(
   p_code        text    default null,
   p_message     text    default null,
   p_retryable   boolean default true,
-  p_environment text    default 'production'
+  p_environment text    default 'production',
+  p_release     boolean default true   -- false while the same run will retry at once
 )
 returns boolean
 language plpgsql
@@ -342,15 +351,15 @@ begin
   if p_kind = 'notification' then
     select notification_attempts, notification_max_attempts, notification_status
       into v_attempts, v_max, v_status
-      from leads where lead_id = p_lead_id
+      from whf_leads where lead_id = p_lead_id
        for update;
     if not found then
       return false;
     end if;
-    insert into lead_notification_attempts (lead_id, kind, channel, attempt_no, outcome, http_status, code, provider_message)
+    insert into whf_lead_notification_attempts (lead_id, kind, channel, attempt_no, outcome, http_status, code, provider_message)
     values (p_lead_id, 'notification', p_channel, v_attempts + 1, p_outcome, p_http_status,
             left(p_code, 60), left(p_message, 160));
-    update leads
+    update whf_leads
        set notification_attempts    = v_attempts + 1,
            notification_updated_at  = now(),
            notification_last_code   = left(p_code, 60),
@@ -358,10 +367,14 @@ begin
                                            else p_outcome end,
            notification_accepted_at = case when p_outcome = 'accepted' then coalesce(notification_accepted_at, now())
                                            else notification_accepted_at end,
-           notification_locked_until = case when p_outcome = 'accepted' then null else notification_locked_until end,
+           notification_locked_until = case when p_outcome = 'accepted' or p_release then null
+                                            else notification_locked_until end,
            notification_next_at     = case
              when p_outcome = 'accepted' or v_status in ('accepted', 'handled_manually') then null
              when not p_retryable or v_attempts + 1 >= v_max then null
+             -- A browser report schedules nothing: no server queue sends in
+             -- browser email mode. Requeue it by hand if needed.
+             when p_channel = 'browser' then null
              when p_outcome = 'rate_limited' then now() + interval '65 minutes'
              else now() + make_interval(mins => (array[1, 5, 15, 60, 240])[least(v_attempts + 1, 5)])
            end
@@ -370,17 +383,17 @@ begin
   end if;
 
   -- Backup email for a lead the server could not save.
-  select count(*) into v_n from lead_notification_attempts where lead_id = p_lead_id and kind = 'backup';
-  insert into lead_notification_attempts (lead_id, kind, channel, attempt_no, outcome, http_status, code, provider_message)
+  select count(*) into v_n from whf_lead_notification_attempts where lead_id = p_lead_id and kind = 'backup';
+  insert into whf_lead_notification_attempts (lead_id, kind, channel, attempt_no, outcome, http_status, code, provider_message)
   values (p_lead_id, 'backup', p_channel, v_n + 1, p_outcome, p_http_status, left(p_code, 60), left(p_message, 160));
-  update lead_save_failures
+  update whf_lead_save_failures
      set backup_email = case when backup_email = 'accepted' then 'accepted' else p_outcome end
    where lead_id = p_lead_id and resolved_at is null;
   get diagnostics v_n = row_count;
   if v_n = 0 then
     -- The browser couldn't reach the server at all, so there was no failure
-    -- row yet. Add one so the backup-only lead shows in lead_attention.
-    insert into lead_save_failures (lead_id, error_code, environment, backup_email)
+    -- row yet. Add one so the backup-only lead shows in whf_lead_attention.
+    insert into whf_lead_save_failures (lead_id, error_code, environment, backup_email)
     values (p_lead_id, 'reported_by_browser',
             case when p_environment in ('production', 'preview', 'development') then p_environment else 'production' end,
             p_outcome);
@@ -389,14 +402,14 @@ begin
 end;
 $$;
 
--- ── claim_lead_notifications: what the server should send now ──────
+-- ── whf_claim_lead_notifications: what the server should send now ──────
 -- Locks the due leads (skipping any another run holds) and leases them for
 -- p_lease_seconds, so two runs never send the same lead at the same time.
 -- With p_lead_id: just that lead (right after its save, or an admin retry;
 -- p_force ignores the schedule and the attempt limit, never "accepted").
 -- Without: leads from the last 14 days whose retry is due, plus leads still
 -- "pending" 3 minutes after they were saved (the first send never ran).
-create or replace function public.claim_lead_notifications(
+create or replace function public.whf_claim_lead_notifications(
   p_environment   text,
   p_lead_id       uuid    default null,
   p_limit         integer default 20,
@@ -410,7 +423,7 @@ set search_path = public, pg_temp
 as $$
   with due as (
     select l.id
-      from leads l
+      from whf_leads l
      where l.environment = p_environment
        and l.notification_status not in ('accepted', 'handled_manually')
        and (l.notification_locked_until is null or l.notification_locked_until < now())
@@ -425,32 +438,32 @@ as $$
      limit least(greatest(p_limit, 1), 100)
        for update of l skip locked
   )
-  update leads l
+  update whf_leads l
      set notification_locked_until = now() + make_interval(secs => least(greatest(p_lease_seconds, 30), 900))
     from due
    where l.id = due.id
   returning to_jsonb(l) - 'id';
 $$;
 
--- ── lead_db_ping: cheap read for the daily cron (keeps the project active)
-create or replace function public.lead_db_ping()
+-- ── whf_lead_db_ping: cheap read for the daily cron (keeps the project active)
+create or replace function public.whf_lead_db_ping()
 returns boolean
 language sql
 security invoker
 set search_path = public, pg_temp
-as $$ select count(*) >= 0 from (select 1 from leads limit 1) s; $$;
+as $$ select count(*) >= 0 from (select 1 from whf_leads limit 1) s; $$;
 
--- ── lead_admin schema: administrator-only tools ────────────────────
+-- ── whf_lead_admin schema: administrator-only tools ────────────────────
 -- Not exposed through the Supabase API (not in the API's exposed schemas),
 -- and no API role may even use the schema. Run these from the SQL editor,
 -- which connects as the database owner.
-create schema if not exists lead_admin;
-revoke all on schema lead_admin from public, anon, authenticated, service_role;
+create schema if not exists whf_lead_admin;
+revoke all on schema whf_lead_admin from public, anon, authenticated, service_role;
 
 -- recover_backup_lead: re-enter a lead that exists only as a
 -- DATABASE_SAVE_FAILED backup email (see docs/lead-database.md).
 -- Idempotent by lead_id; marks the matching failure row resolved.
-create or replace function lead_admin.recover_backup_lead(p jsonb, p_note text default 'recovered from backup email')
+create or replace function whf_lead_admin.recover_backup_lead(p jsonb, p_note text default 'recovered from backup email')
 returns jsonb
 language plpgsql
 security invoker
@@ -459,9 +472,9 @@ as $$
 declare
   v_result jsonb;
 begin
-  v_result := public.submit_lead(p || jsonb_build_object('recovered_from_backup', true));
+  v_result := public.whf_submit_lead(p || jsonb_build_object('recovered_from_backup', true));
   if v_result->>'status' in ('inserted', 'existing') then
-    update public.lead_save_failures
+    update public.whf_lead_save_failures
        set resolved_at = now(), resolution_note = left(p_note, 500)
      where lead_id = (p->>'lead_id')::uuid and resolved_at is null;
   end if;
@@ -469,12 +482,12 @@ begin
 end;
 $$;
 
-revoke all on function lead_admin.recover_backup_lead(jsonb, text) from public, anon, authenticated, service_role;
+revoke all on function whf_lead_admin.recover_backup_lead(jsonb, text) from public, anon, authenticated, service_role;
 
 
 -- requeue_lead_notification: send this lead's email again through the
 -- queue (allows 3 more attempts beyond those already made).
-create or replace function lead_admin.requeue_lead_notification(p_lead_id uuid)
+create or replace function whf_lead_admin.requeue_lead_notification(p_lead_id uuid)
 returns boolean
 language plpgsql
 security invoker
@@ -482,7 +495,7 @@ set search_path = public, pg_temp
 as $$
 declare v_n integer;
 begin
-  update public.leads
+  update public.whf_leads
      set notification_max_attempts = greatest(notification_max_attempts, notification_attempts + 3),
          notification_next_at      = now(),
          notification_locked_until = null
@@ -495,7 +508,7 @@ $$;
 
 -- requeue_failed_notifications: the same for every lead from the last
 -- p_days days whose email was never accepted. Returns how many.
-create or replace function lead_admin.requeue_failed_notifications(p_days integer default 7)
+create or replace function whf_lead_admin.requeue_failed_notifications(p_days integer default 7)
 returns integer
 language plpgsql
 security invoker
@@ -503,7 +516,7 @@ set search_path = public, pg_temp
 as $$
 declare v_n integer;
 begin
-  update public.leads
+  update public.whf_leads
      set notification_max_attempts = greatest(notification_max_attempts, notification_attempts + 3),
          notification_next_at      = now(),
          notification_locked_until = null
@@ -516,9 +529,9 @@ end;
 $$;
 
 -- mark_lead_handled: a person has dealt with this lead some other way
--- (e.g. called them straight from the leads table). Stops retries and
--- takes the lead off lead_attention. The attempt history stays.
-create or replace function lead_admin.mark_lead_handled(p_lead_id uuid, p_note text default 'handled manually')
+-- (e.g. called them straight from the whf_leads table). Stops retries and
+-- takes the lead off whf_lead_attention. The attempt history stays.
+create or replace function whf_lead_admin.mark_lead_handled(p_lead_id uuid, p_note text default 'handled manually')
 returns boolean
 language plpgsql
 security invoker
@@ -526,7 +539,7 @@ set search_path = public, pg_temp
 as $$
 declare v_n integer;
 begin
-  update public.leads
+  update public.whf_leads
      set notification_status    = 'handled_manually',
          notification_next_at   = null,
          notification_last_code = left('manual: ' || coalesce(p_note, ''), 60),
@@ -540,7 +553,7 @@ $$;
 
 -- resolve_save_failure: close a save failure that needs no recovery (for
 -- example the backup email shows a test or junk submission).
-create or replace function lead_admin.resolve_save_failure(p_lead_id uuid, p_note text)
+create or replace function whf_lead_admin.resolve_save_failure(p_lead_id uuid, p_note text)
 returns integer
 language plpgsql
 security invoker
@@ -548,7 +561,7 @@ set search_path = public, pg_temp
 as $$
 declare v_n integer;
 begin
-  update public.lead_save_failures
+  update public.whf_lead_save_failures
      set resolved_at = now(), resolution_note = left(p_note, 500)
    where lead_id = p_lead_id and resolved_at is null;
   get diagnostics v_n = row_count;
@@ -556,36 +569,36 @@ begin
 end;
 $$;
 
-revoke all on all functions in schema lead_admin from public, anon, authenticated, service_role;
+revoke all on all functions in schema whf_lead_admin from public, anon, authenticated, service_role;
 
-revoke all on function public.submit_lead(jsonb)                   from public, anon, authenticated;
-revoke all on function public.record_lead_notification_attempt(uuid, text, text, text, integer, text, text, boolean, text)
+revoke all on function public.whf_submit_lead(jsonb)                   from public, anon, authenticated;
+revoke all on function public.whf_record_lead_notification_attempt(uuid, text, text, text, integer, text, text, boolean, text, boolean)
   from public, anon, authenticated;
-revoke all on function public.claim_lead_notifications(text, uuid, integer, boolean, integer) from public, anon, authenticated;
-revoke all on function public.lead_db_ping()                       from public, anon, authenticated;
-grant execute on function public.submit_lead(jsonb)                to service_role;
-grant execute on function public.record_lead_notification_attempt(uuid, text, text, text, integer, text, text, boolean, text)
+revoke all on function public.whf_claim_lead_notifications(text, uuid, integer, boolean, integer) from public, anon, authenticated;
+revoke all on function public.whf_lead_db_ping()                       from public, anon, authenticated;
+grant execute on function public.whf_submit_lead(jsonb)                to service_role;
+grant execute on function public.whf_record_lead_notification_attempt(uuid, text, text, text, integer, text, text, boolean, text, boolean)
   to service_role;
-grant execute on function public.claim_lead_notifications(text, uuid, integer, boolean, integer) to service_role;
-grant execute on function public.lead_db_ping()                    to service_role;
+grant execute on function public.whf_claim_lead_notifications(text, uuid, integer, boolean, integer) to service_role;
+grant execute on function public.whf_lead_db_ping()                    to service_role;
 
--- ── lead_attention: admin view of what needs a look ────────────────
+-- ── whf_lead_attention: admin view of what needs a look ────────────────
 -- • save_failed: the server couldn't save; the lead may exist only as a
 --   DATABASE_SAVE_FAILED backup email. Recover it, then it drops off.
 -- • email_retrying: saved; the email hasn't been accepted yet and another
 --   try is scheduled (server email mode).
 -- • email_failed: saved; the email was not accepted and no more automatic
---   tries are left. Requeue it or work the lead from the leads table.
+--   tries are left. Requeue it or work the lead from the whf_leads table.
 -- • email_unconfirmed: saved; no confirmed answer from Web3Forms (the
 --   browser never reported back after 15 minutes, or the request timed out).
-create or replace view public.lead_attention
+create or replace view public.whf_lead_attention
 with (security_invoker = true)
 as
 select 'save_failed'::text as issue, f.lead_id, f.form_id, f.created_at,
        f.error_code || '; backup email: ' || coalesce(f.backup_email, 'unknown') as detail, f.environment
-  from lead_save_failures f
+  from whf_lead_save_failures f
  where f.resolved_at is null
-   and not exists (select 1 from leads l where l.lead_id = f.lead_id)
+   and not exists (select 1 from whf_leads l where l.lead_id = f.lead_id)
 union all
 select case when l.notification_next_at is not null then 'email_retrying'
             when l.notification_status in ('pending', 'unconfirmed') then 'email_unconfirmed'
@@ -594,23 +607,23 @@ select case when l.notification_next_at is not null then 'email_retrying'
        l.notification_status || ' after ' || l.notification_attempts || ' attempt(s); last: '
          || coalesce(l.notification_last_code, 'none'),
        l.environment
-  from leads l
+  from whf_leads l
  where l.notification_status in ('failed', 'rate_limited', 'unconfirmed')
     or (l.notification_status = 'pending' and l.created_at < now() - interval '15 minutes');
 
-revoke all on public.lead_attention from public, anon, authenticated;
-grant select on public.lead_attention to service_role;
+revoke all on public.whf_lead_attention from public, anon, authenticated;
+grant select on public.whf_lead_attention to service_role;
 
 -- ── Ownership markers (read by the guard at the top on a re-run) ────
-comment on table  public.leads                      is 'wehelpfinance-leads';
-comment on table  public.lead_save_failures         is 'wehelpfinance-leads';
-comment on table  public.lead_notification_attempts is 'wehelpfinance-leads';
-comment on view   public.lead_attention             is 'wehelpfinance-leads';
-comment on schema lead_admin                        is 'wehelpfinance-leads';
-comment on function public.submit_lead(jsonb)       is 'wehelpfinance-leads';
-comment on function public.record_lead_notification_attempt(uuid, text, text, text, integer, text, text, boolean, text)
+comment on table  public.whf_leads                      is 'wehelpfinance-leads';
+comment on table  public.whf_lead_save_failures         is 'wehelpfinance-leads';
+comment on table  public.whf_lead_notification_attempts is 'wehelpfinance-leads';
+comment on view   public.whf_lead_attention             is 'wehelpfinance-leads';
+comment on schema whf_lead_admin                        is 'wehelpfinance-leads';
+comment on function public.whf_submit_lead(jsonb)       is 'wehelpfinance-leads';
+comment on function public.whf_record_lead_notification_attempt(uuid, text, text, text, integer, text, text, boolean, text, boolean)
   is 'wehelpfinance-leads';
-comment on function public.claim_lead_notifications(text, uuid, integer, boolean, integer) is 'wehelpfinance-leads';
-comment on function public.lead_db_ping()           is 'wehelpfinance-leads';
+comment on function public.whf_claim_lead_notifications(text, uuid, integer, boolean, integer) is 'wehelpfinance-leads';
+comment on function public.whf_lead_db_ping()           is 'wehelpfinance-leads';
 
 commit;

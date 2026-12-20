@@ -61,7 +61,7 @@ const TEXT_LIMITS: Record<string, number> = {
 const BOOL_FIELDS = ["report_generated", "report_printed", "report_downloaded"];
 
 export type StoreResult =
-  | { status: "inserted" | "existing"; possibleDuplicate: boolean }
+  | { status: "inserted" | "existing"; possibleDuplicate: boolean; notificationStatus?: string }
   | { status: "rate_limited" }
   | { status: "error"; code: string };
 
@@ -249,6 +249,9 @@ export async function processLeadSubmission(
         already_saved: result.status === "existing",
         possible_duplicate: result.possibleDuplicate,
         email_mode: emailMode,
+        // A retry of a lead whose email Web3Forms already accepted: the
+        // browser must not send a second copy.
+        email_already_accepted: result.status === "existing" && result.notificationStatus === "accepted",
       },
     };
   }

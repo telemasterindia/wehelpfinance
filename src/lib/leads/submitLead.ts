@@ -203,6 +203,7 @@ async function saveToDatabase(body: Record<string, unknown>): Promise<SaveOutcom
           possible_duplicate?: boolean;
           email_mode?: string;
           backup_email?: string;
+          email_already_accepted?: boolean;
         }
       | null;
     if (res.ok && json?.ok && json.suppressed) return { kind: "suppressed" };
@@ -211,7 +212,7 @@ async function saveToDatabase(body: Record<string, unknown>): Promise<SaveOutcom
       return {
         kind: "saved",
         possibleDuplicate: json.possible_duplicate === true,
-        serverSendsEmail: json.email_mode === "server",
+        serverSendsEmail: json.email_mode === "server" || json.email_already_accepted === true,
       };
     }
     if (res.status === 429 || json?.code === "rate_limited") return { kind: "rate_limited" };
@@ -266,7 +267,7 @@ function reportEmailResult(leadId: string, kind: "notification" | "backup", outc
       keepalive: true,
     }).catch(() => {});
   } catch {
-    // Non-fatal: the lead_attention view lists unconfirmed emails anyway.
+    // Non-fatal: the whf_lead_attention view lists unconfirmed emails anyway.
   }
 }
 

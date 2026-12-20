@@ -33,49 +33,16 @@ user_funcs as (
      and p.prokind in ('f', 'p')
      and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e')
 ),
--- What PR 39's public.leads expects (column, type, nullable).
-pr39_cols(col, typ, req) as (
-  values ('id', 'bigint', true), ('lead_id', 'uuid', true), ('created_at', 'timestamp with time zone', true),
-         ('environment', 'text', true), ('form_id', 'text', true), ('category', 'text', false),
-         ('lead_type', 'text', false), ('first_name', 'text', false), ('last_name', 'text', false),
-         ('full_name', 'text', false), ('email', 'text', true), ('phone', 'text', false),
-         ('state', 'text', false), ('debt_amount', 'text', false), ('loan_amount', 'text', false),
-         ('tax_debt', 'text', false), ('credit_score', 'text', false), ('employment', 'text', false),
-         ('irs_notice', 'text', false), ('in_collections', 'text', false), ('notes', 'text', false),
-         ('message', 'text', false), ('tool_name', 'text', false), ('source_tool', 'text', false),
-         ('lead_source', 'text', false), ('report_generated', 'boolean', false),
-         ('report_printed', 'boolean', false), ('report_downloaded', 'boolean', false),
-         ('page_url', 'text', false), ('page_type', 'text', false), ('landing_page', 'text', false),
-         ('referrer', 'text', false), ('utm_source', 'text', false), ('utm_medium', 'text', false),
-         ('utm_campaign', 'text', false), ('utm_term', 'text', false), ('utm_content', 'text', false),
-         ('gclid', 'text', false), ('fbclid', 'text', false), ('consent_given', 'boolean', true),
-         ('consent_version', 'text', false), ('consent_text', 'text', false),
-         ('consent_at', 'timestamp with time zone', false), ('possible_duplicate', 'boolean', true),
-         ('duplicate_of', 'uuid', false), ('notification_status', 'text', true),
-         ('notification_subject', 'text', false), ('notification_updated_at', 'timestamp with time zone', false),
-         ('notification_accepted_at', 'timestamp with time zone', false), ('notification_attempts', 'integer', true),
-         ('notification_max_attempts', 'integer', true), ('notification_next_at', 'timestamp with time zone', false),
-         ('notification_locked_until', 'timestamp with time zone', false), ('notification_last_code', 'text', false),
-         ('recovered_from_backup', 'boolean', true), ('sales_status', 'text', true)
-),
-existing_leads_cols as (
-  select a.attname as col, format_type(a.atttypid, a.atttypmod) as typ, a.attnotnull as req,
-         pg_get_expr(ad.adbin, ad.adrelid) as def
-    from pg_attribute a
-    join t on t.oid = a.attrelid and t.relname = 'leads'
-    left join pg_attrdef ad on ad.adrelid = a.attrelid and ad.adnum = a.attnum
-   where a.attnum > 0 and not a.attisdropped
-),
 -- Names PR 39 intends to create.
 pr39_objects(kind, name) as (
-  values ('table', 'public.leads'), ('table', 'public.lead_save_failures'),
-         ('table', 'public.lead_notification_attempts'), ('view', 'public.lead_attention'),
-         ('schema', 'lead_admin'), ('function', 'public.submit_lead'),
-         ('function', 'public.record_lead_notification_attempt'), ('function', 'public.claim_lead_notifications'),
-         ('function', 'public.lead_db_ping'), ('index', 'public.leads_created_at_idx'),
-         ('index', 'public.leads_email_created_idx'), ('index', 'public.leads_phone_created_idx'),
-         ('index', 'public.leads_notification_idx'), ('index', 'public.lead_save_failures_open_idx'),
-         ('index', 'public.lead_save_failures_lead_idx'), ('index', 'public.lead_notification_attempts_lead_idx')
+  values ('table', 'public.whf_leads'), ('table', 'public.whf_lead_save_failures'),
+         ('table', 'public.whf_lead_notification_attempts'), ('view', 'public.whf_lead_attention'),
+         ('schema', 'whf_lead_admin'), ('function', 'public.whf_submit_lead'),
+         ('function', 'public.whf_record_lead_notification_attempt'), ('function', 'public.whf_claim_lead_notifications'),
+         ('function', 'public.whf_lead_db_ping'), ('index', 'public.whf_leads_created_at_idx'),
+         ('index', 'public.whf_leads_email_created_idx'), ('index', 'public.whf_leads_phone_created_idx'),
+         ('index', 'public.whf_leads_notification_idx'), ('index', 'public.whf_lead_save_failures_open_idx'),
+         ('index', 'public.whf_lead_save_failures_lead_idx'), ('index', 'public.whf_lead_notification_attempts_lead_idx')
 )
 
 -- 0. Server and table summary --------------------------------------
@@ -236,7 +203,7 @@ select '6 dependencies', pt.tablename, 'in publication ' || pt.pubname, 'realtim
   from pg_publication_tables pt
  where pt.schemaname = 'public' and pt.tablename in (select tbl from target_tables)
 
--- 7a. Every object name PR 39 would create: free, or already taken ----
+-- 7. Every whf_ name PR 39 would create: free, or already taken ------
 union all
 select '7 pr39 names', o.name, o.kind,
        case when (o.kind in ('table', 'view', 'index') and to_regclass(o.name) is not null)
@@ -246,17 +213,5 @@ select '7 pr39 names', o.name, o.kind,
             then 'TAKEN' else 'free' end
   from pr39_objects o
 
--- 7b. public.leads column by column against what PR 39 expects -------
-union all
-select '7 leads columns', coalesce(p.col, e.col),
-       case when e.col is null then 'missing in existing table'
-            when p.col is null then 'only in existing table'
-            when e.typ <> p.typ then 'type differs'
-            when e.req <> p.req then 'nullability differs'
-            else 'same' end,
-       'PR 39: ' || coalesce(p.typ || case when p.req then ' NOT NULL' else '' end, '-')
-       || ' | existing: ' || coalesce(e.typ || case when e.req then ' NOT NULL' else '' end
-                                      || coalesce(' DEFAULT ' || e.def, ''), '-')
-  from pr39_cols p full join existing_leads_cols e on e.col = p.col
 
 order by 1, 2, 3;

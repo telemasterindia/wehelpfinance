@@ -7,7 +7,7 @@
 // for at most 10 minutes. The IP itself is never stored or logged (Amit's
 // Dec 20 decision: no IP storage). Because Vercel runs several instances,
 // this is a first line only; the database also limits each email/phone to
-// 5 leads per hour (submit_lead). A Vercel Firewall rate-limit rule on
+// 5 leads per hour (whf_submit_lead). A Vercel Firewall rate-limit rule on
 // /api/leads would add a global limit.
 
 import { createHash } from "node:crypto";
