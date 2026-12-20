@@ -1,8 +1,53 @@
 -- WeHelpFinance lead storage (Dec 2026 form audit, fix 2).
 --
--- Run once in the Supabase SQL editor of the WeHelpFinance project.
--- Safe to re-run: every object is created only if missing, and functions
--- are replaced.
+-- Run once in the Supabase SQL editor of the WeHelpFinance project,
+-- AFTER supabase/pre_migration_inventory.sql shows no NAME CONFLICT.
+--
+-- Protection for anything else in the project (e.g. MutualFundAdvisor):
+-- • It only CREATES objects with the names listed in the guard below; it
+--   drops nothing and changes no other table, function, policy or bucket.
+-- • The guard stops the whole script, before any change, if one of those
+--   names already exists and is not marked as this migration's own object
+--   (marker comment 'wehelpfinance-leads'). The script runs in one
+--   transaction, so a stop leaves the database exactly as it was.
+-- • It also stops on Postgres older than 15 (the view needs
+--   security_invoker).
+-- Safe to re-run on its own objects: tables are created only if missing,
+-- functions and the view are replaced.
+
+begin;
+
+do $guard$
+declare
+  v_name   text;
+  v_oid    oid;
+  v_marker constant text := 'wehelpfinance-leads';
+begin
+  if current_setting('server_version_num')::int < 150000 then
+    raise exception 'Stopped: Postgres 15 or newer is needed (found %). Nothing was changed.', current_setting('server_version');
+  end if;
+  foreach v_name in array array['public.leads', 'public.lead_save_failures', 'public.lead_notification_attempts',
+                                'public.lead_attention'] loop
+    v_oid := to_regclass(v_name);
+    if v_oid is not null and coalesce(obj_description(v_oid, 'pg_class'), '') <> v_marker then
+      raise exception 'Stopped: % already exists and belongs to something else. Nothing was changed.', v_name;
+    end if;
+  end loop;
+  foreach v_name in array array['submit_lead', 'record_lead_notification_attempt', 'claim_lead_notifications',
+                                'lead_db_ping', 'set_lead_notification', 'recover_backup_lead'] loop
+    for v_oid in select p.oid from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+                  where n.nspname = 'public' and p.proname = v_name loop
+      if coalesce(obj_description(v_oid, 'pg_proc'), '') <> v_marker then
+        raise exception 'Stopped: function public.% already exists and belongs to something else. Nothing was changed.', v_name;
+      end if;
+    end loop;
+  end loop;
+  select oid into v_oid from pg_namespace where nspname = 'lead_admin';
+  if v_oid is not null and coalesce(obj_description(v_oid, 'pg_namespace'), '') <> v_marker then
+    raise exception 'Stopped: schema lead_admin already exists and belongs to something else. Nothing was changed.';
+  end if;
+end
+$guard$;
 --
 -- Security model
 -- • Only the website's server writes here, using the service-role key
@@ -395,10 +440,6 @@ security invoker
 set search_path = public, pg_temp
 as $$ select count(*) >= 0 from (select 1 from leads limit 1) s; $$;
 
--- Earlier drafts of this file had set_lead_notification; it is replaced
--- by record_lead_notification_attempt.
-drop function if exists public.set_lead_notification(uuid, text);
-
 -- ── lead_admin schema: administrator-only tools ────────────────────
 -- Not exposed through the Supabase API (not in the API's exposed schemas),
 -- and no API role may even use the schema. Run these from the SQL editor,
@@ -430,8 +471,6 @@ $$;
 
 revoke all on function lead_admin.recover_backup_lead(jsonb, text) from public, anon, authenticated, service_role;
 
--- Clean up the earlier draft location of this function, if it was created.
-drop function if exists public.recover_backup_lead(jsonb, text);
 
 -- requeue_lead_notification: send this lead's email again through the
 -- queue (allows 3 more attempts beyond those already made).
@@ -561,3 +600,17 @@ select case when l.notification_next_at is not null then 'email_retrying'
 
 revoke all on public.lead_attention from public, anon, authenticated;
 grant select on public.lead_attention to service_role;
+
+-- ── Ownership markers (read by the guard at the top on a re-run) ────
+comment on table  public.leads                      is 'wehelpfinance-leads';
+comment on table  public.lead_save_failures         is 'wehelpfinance-leads';
+comment on table  public.lead_notification_attempts is 'wehelpfinance-leads';
+comment on view   public.lead_attention             is 'wehelpfinance-leads';
+comment on schema lead_admin                        is 'wehelpfinance-leads';
+comment on function public.submit_lead(jsonb)       is 'wehelpfinance-leads';
+comment on function public.record_lead_notification_attempt(uuid, text, text, text, integer, text, text, boolean, text)
+  is 'wehelpfinance-leads';
+comment on function public.claim_lead_notifications(text, uuid, integer, boolean, integer) is 'wehelpfinance-leads';
+comment on function public.lead_db_ping()           is 'wehelpfinance-leads';
+
+commit;
