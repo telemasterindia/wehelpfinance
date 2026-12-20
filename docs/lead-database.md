@@ -14,6 +14,8 @@ Applies to PR 39 (Dec 2026 form audit, fix 2). Nothing here is live until the PR
 
 ## Setup (once, before merging)
 
+0. Run `supabase/pre_migration_inventory.sql` in the SQL editor first. It only reads the catalog and row counts. Any `NAME CONFLICT` row must be resolved before the migration.
+
 1. In the WeHelpFinance Supabase project, open SQL Editor and run `supabase/migrations/20261220000000_create_leads.sql`. It is safe to run twice.
 2. In Vercel → project `wehelpfinance` → Settings → Environment Variables, add for **Production** and **Preview**, marked **Sensitive**:
    - `SUPABASE_URL`: Supabase → Project Settings → API → Project URL (`https://<project-ref>.supabase.co`).
