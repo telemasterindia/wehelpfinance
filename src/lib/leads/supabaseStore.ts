@@ -12,6 +12,7 @@
 // before they reach logs; row data is never logged.
 
 import type { LeadStore, StoreResult } from "./serverLead";
+import type { ClaimedLead, EmailKind, EmailOutcome, NotificationStore } from "./notification";
 
 const TIMEOUT_MS = 8000;
 
@@ -85,56 +86,67 @@ export const supabaseLeadStore: LeadStore = {
   },
 
   async recordFailure(f) {
-    await call("lead_save_failures", { ...f, backup_email: "unknown" }, "return=minimal");
+    await call("lead_save_failures", f, "return=minimal");
   },
 };
 
-/** Record whether the notification email (or, for a failed save, the
- *  backup email) went out. Returns false when nothing was updated. */
+/** Queue access for server-side notifications (see notification.ts). */
+export const supabaseNotificationStore: NotificationStore = {
+  async claim({ leadId, limit, force, environment }) {
+    const r = await call("rpc/claim_lead_notifications", {
+      p_environment: environment,
+      p_lead_id: leadId ?? null,
+      p_limit: limit,
+      p_force: force === true,
+    });
+    if (!r.ok || !Array.isArray(r.json)) throw new Error(`claim_failed_${r.status}`);
+    return r.json as ClaimedLead[];
+  },
+  async recordAttempt(a) {
+    const r = await call("rpc/record_lead_notification_attempt", {
+      p_lead_id: a.lead_id,
+      p_kind: a.kind,
+      p_channel: a.channel,
+      p_outcome: a.outcome,
+      p_http_status: a.http_status,
+      p_code: a.code,
+      p_message: a.message,
+      p_retryable: a.retryable,
+    });
+    return r.ok && r.json === true;
+  },
+};
+
+/** The browser reports what happened to the email it sent. For a saved
+ *  lead (kind "notification") this updates the lead; for a failed save
+ *  (kind "backup") it updates, or adds, the lead_save_failures row.
+ *  Returns false when nothing was recorded. */
 export async function recordEmailResult(
   leadId: string,
-  kind: "notification" | "backup",
-  status: "sent" | "failed",
+  kind: EmailKind,
+  outcome: EmailOutcome,
 ): Promise<boolean> {
   try {
-    if (kind === "notification") {
-      const r = await call("rpc/set_lead_notification", { p_lead_id: leadId, p_status: status });
-      return r.ok && r.json === true;
-    }
-    const cfg = config();
-    if (!cfg) return false;
-    const headers: Record<string, string> = {
-      "Content-Type": "application/json",
-      apikey: cfg.key,
-      Prefer: "return=minimal",
-    };
-    if (cfg.key.startsWith("eyJ")) headers.Authorization = `Bearer ${cfg.key}`;
-    const res = await fetch(
-      `${cfg.url}/rest/v1/lead_save_failures?lead_id=eq.${encodeURIComponent(leadId)}&resolved_at=is.null`,
-      {
-        method: "PATCH",
-        headers: { ...headers, Prefer: "return=representation" },
-        body: JSON.stringify({ backup_email: status }),
-        cache: "no-store",
-      },
-    );
-    if (!res.ok) return false;
-    const rows = (await res.json().catch(() => [])) as unknown[];
-    if (Array.isArray(rows) && rows.length > 0) return true;
-    // The browser never reached the server on its first try (or the server
-    // could not record it), so there is no failure row yet. Add one so the
-    // backup-only lead still shows in lead_attention.
-    const ins = await call(
-      "lead_save_failures",
-      {
-        lead_id: leadId,
-        error_code: "reported_by_browser",
-        environment: process.env.VERCEL_ENV || "development",
-        backup_email: status,
-      },
-      "return=minimal",
-    );
-    return ins.ok;
+    return await supabaseNotificationStore.recordAttempt({
+      lead_id: leadId,
+      kind,
+      channel: "browser",
+      outcome,
+      http_status: null,
+      code: `browser_${outcome}`,
+      message: "",
+      retryable: outcome !== "accepted",
+    });
+  } catch {
+    return false;
+  }
+}
+
+/** A cheap read that also counts as activity for the Supabase project. */
+export async function pingDatabase(): Promise<boolean> {
+  try {
+    const r = await call("rpc/lead_db_ping", {});
+    return r.ok;
   } catch {
     return false;
   }

@@ -23,11 +23,12 @@ globalThis.sessionStorage = {
   setItem: (k, v) => store.set(k, String(v)),
   removeItem: (k) => store.delete(k),
 };
-globalThis.window = { location: { origin: "https://www.wehelpfinance.com", pathname: "/blog/test", search: "", href: "https://www.wehelpfinance.com/blog/test" } };
+globalThis.window = { location: { origin: "https://www.wehelpfinance.com", hostname: "www.wehelpfinance.com", pathname: "/blog/test", search: "", href: "https://www.wehelpfinance.com/blog/test" } };
 globalThis.document = { referrer: "" };
 
 const require = createRequire(import.meta.url);
 const { submitLead } = require(path.join(build, "lib/leads/submitLead.js"));
+const { trackLeadSuccess } = require(path.join(build, "lib/leads/leadAnalytics.js"));
 
 let calls;
 let script;
@@ -36,7 +37,7 @@ function json(status, body) {
 }
 globalThis.fetch = async (url, init = {}) => {
   const body = init.body ? JSON.parse(init.body) : null;
-  calls.push({ url: String(url), body });
+  calls.push({ url: String(url), body, keepalive: init.keepalive === true });
   const handler = script[String(url)];
   if (!handler) return json(200, { ok: true });
   return handler(body);
@@ -61,7 +62,7 @@ test("saved: database first, then email, then email result; success", async () =
   assert.equal(calls[0].body.lead_id, opts.leadId);
   assert.equal(calls[0].body.page_url, "https://www.wehelpfinance.com/blog/test");
   assert.equal(calls[1].body.database_status, "SAVED");
-  assert.deepEqual(calls[2].body, { lead_id: opts.leadId, kind: "notification", status: "sent" });
+  assert.deepEqual(calls[2].body, { lead_id: opts.leadId, kind: "notification", status: "accepted" });
 });
 
 test("saved but email fails: still success (lead is stored), email marked failed", async () => {
@@ -92,10 +93,10 @@ for (const [name, handler] of [
     assert.match(r.error, /couldn't confirm/);
     assert.match(r.error, /\(718\) 360-4806/);
     const email = calls.find((c) => c.url === W3F).body;
-    assert.match(email.subject, /^DATABASE_SAVE_FAILED/);
+    assert.match(email.subject, /^\[TEST — not a real lead\] DATABASE_SAVE_FAILED/);
     assert.equal(email.database_status, "DATABASE_SAVE_FAILED");
     assert.equal(email.lead_id, opts.leadId);
-    assert.deepEqual(calls.at(-1).body, { lead_id: opts.leadId, kind: "backup", status: "sent" });
+    assert.deepEqual(calls.at(-1).body, { lead_id: opts.leadId, kind: "backup", status: "accepted" });
   });
 }
 
@@ -159,7 +160,7 @@ test("email fails once with 5xx then succeeds on retry: recorded as sent", async
   assert.equal(r.ok, true);
   assert.equal(r.emailSent, true);
   assert.equal(calls.filter((c) => c.url === W3F).length, 2);
-  assert.deepEqual(calls.at(-1).body, { lead_id: opts.leadId, kind: "notification", status: "sent" });
+  assert.deepEqual(calls.at(-1).body, { lead_id: opts.leadId, kind: "notification", status: "accepted" });
 });
 
 test("email 429 is not retried (Web3Forms blocks for an hour)", async () => {
@@ -167,4 +168,97 @@ test("email 429 is not retried (Web3Forms blocks for an hour)", async () => {
   script[W3F] = () => json(429, {});
   await submitLead(fields, opts);
   assert.equal(calls.filter((c) => c.url === W3F).length, 1);
+});
+
+// ── Server email mode and lost connections (Dec 20 final requirements) ──
+
+test("server email mode, saved: browser sends no email (server does), still success", async () => {
+  script["/api/leads"] = () => json(200, { ok: true, saved: true, lead_id: opts.leadId, email_mode: "server" });
+  const r = await submitLead(fields, opts);
+  assert.equal(r.ok, true);
+  assert.deepEqual(calls.map((c) => c.url), ["/api/leads"]);
+});
+
+test("lead save uses keepalive (finishes if the tab closes) and carries the form's email subject", async () => {
+  script["/api/leads"] = () => json(200, { ok: true, saved: true, email_mode: "server" });
+  await submitLead(fields, opts);
+  assert.equal(calls[0].keepalive, true);
+  assert.equal(calls[0].body.email_subject, opts.subject);
+});
+
+test("browser mode email also uses keepalive", async () => {
+  script["/api/leads"] = () => json(200, { ok: true, saved: true });
+  script[W3F] = () => json(200, { success: true });
+  await submitLead(fields, opts);
+  assert.equal(calls.find((c) => c.url === W3F).keepalive, true);
+});
+
+test("server mode, DB down, server backup accepted: browser sends no second copy; visitor still told to call", async () => {
+  script["/api/leads"] = () => json(503, { ok: false, saved: false, code: "storage_unavailable", email_mode: "server", backup_email: "accepted" });
+  const r = await submitLead(fields, opts);
+  assert.equal(r.ok, false);
+  assert.equal(r.kind, "unconfirmed");
+  assert.equal(r.backupSent, true);
+  assert.match(r.error, /\(718\) 360-4806/);
+  assert.ok(!calls.some((c) => c.url === W3F));
+});
+
+test("server mode, DB down, server backup refused: browser sends its own DATABASE_SAVE_FAILED backup", async () => {
+  script["/api/leads"] = () => json(503, { ok: false, saved: false, email_mode: "server", backup_email: "failed" });
+  script[W3F] = () => json(200, { success: true });
+  const r = await submitLead(fields, opts);
+  assert.equal(r.backupSent, true);
+  assert.match(calls.find((c) => c.url === W3F).body.subject, /DATABASE_SAVE_FAILED/);
+});
+
+test("network interruption before the server answers: browser backup email, never success", async () => {
+  script["/api/leads"] = () => {
+    throw new TypeError("Failed to fetch");
+  };
+  script[W3F] = () => json(200, { success: true });
+  const r = await submitLead(fields, opts);
+  assert.equal(r.ok, false);
+  assert.equal(r.kind, "unconfirmed");
+});
+
+test("Web3Forms timeout: retried, then reported as unconfirmed (not failed)", async () => {
+  script["/api/leads"] = () => json(200, { ok: true, saved: true });
+  script[W3F] = () => {
+    throw new DOMException("timed out", "AbortError");
+  };
+  const r = await submitLead(fields, opts);
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(r.ok, true);
+  assert.equal(calls.filter((c) => c.url === W3F).length, 3);
+  assert.deepEqual(calls.at(-1).body, { lead_id: opts.leadId, kind: "notification", status: "unconfirmed" });
+});
+
+test("Web3Forms 429: reported as rate_limited", async () => {
+  script["/api/leads"] = () => json(200, { ok: true, saved: true });
+  script[W3F] = () => json(429, {});
+  await submitLead(fields, opts);
+  await new Promise((r) => setTimeout(r, 0));
+  assert.deepEqual(calls.at(-1).body, { lead_id: opts.leadId, kind: "notification", status: "rate_limited" });
+});
+
+test("double click: both submits carry the same lead_id, so the database keeps one row", async () => {
+  script["/api/leads"] = () => json(200, { ok: true, saved: true, email_mode: "server" });
+  await Promise.all([submitLead(fields, opts), submitLead(fields, opts)]);
+  const ids = calls.filter((c) => c.url === "/api/leads").map((c) => c.body.lead_id);
+  assert.deepEqual(ids, [opts.leadId, opts.leadId]);
+});
+
+test("GA4: generate_lead fires once per lead_id, even if success runs twice", async () => {
+  const events = [];
+  globalThis.window.gtag = (_e, name, params) => {
+    events.push(name);
+    params.event_callback?.();
+  };
+  globalThis.window.setTimeout = setTimeout;
+  globalThis.window.clearTimeout = clearTimeout;
+  const id = "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d";
+  await trackLeadSuccess({ formId: "main_lead_form", leadId: id });
+  await trackLeadSuccess({ formId: "main_lead_form", leadId: id });
+  assert.deepEqual(events, ["generate_lead"]);
+  delete globalThis.window.gtag;
 });

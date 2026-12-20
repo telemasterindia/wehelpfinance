@@ -9,14 +9,21 @@
 // honeypot that was never read, no lead ID, and no record of the page or
 // form a lead came from. All of that now lives here, once.
 //
-// Flow (fix 2, approved by Amit Dec 20):
+// Flow (fix 2, approved by Amit Dec 20; email rules from his final
+// requirements the same day):
 //   1. POST /api/leads → the server validates and saves the lead in Supabase.
-//   2. Only when the server confirms the row: send the Web3Forms email
-//      notification and report its result back. The visitor sees success.
-//   3. If the save fails (server/database down, timeout, network): send a
-//      Web3Forms BACKUP email whose subject starts DATABASE_SAVE_FAILED,
-//      report it, and tell the visitor the request could not be confirmed
-//      and to call. Never a success screen, never a generate_lead event.
+//      The request uses keepalive, so it still reaches the server if the
+//      visitor closes the tab right after pressing submit.
+//   2. Only when the server confirms the row does the visitor see success.
+//      • Server email mode: the server sends the notification itself and
+//        retries it on a schedule; this browser sends nothing.
+//      • Browser email mode: this browser sends the notification and
+//        reports the result (accepted / failed / rate_limited / unconfirmed).
+//   3. If the save fails (server/database down, timeout, network): a
+//      BACKUP email whose subject starts DATABASE_SAVE_FAILED goes out —
+//      from the server when it can, otherwise from this browser — and the
+//      visitor is told the request could not be confirmed and to call.
+//      Never a success screen, never a generate_lead event.
 //   4. Validation errors and rate limits: show the message; nothing is sent.
 
 import { derivePageType } from "@/lib/calculators/track";
@@ -114,11 +121,14 @@ export async function postToWeb3Forms(
   const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
   const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
   try {
+    const body = JSON.stringify({ access_key: W3F_KEY, ...payload });
     const res = await fetch(W3F_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ access_key: W3F_KEY, ...payload }),
+      body,
       signal: controller?.signal,
+      // keepalive lets the request finish if the tab closes (64 KB cap).
+      keepalive: body.length < 60_000,
     });
     let json: { success?: boolean; message?: string } | null = null;
     try {
@@ -164,11 +174,11 @@ export async function postToWeb3Forms(
 }
 
 type SaveOutcome =
-  | { kind: "saved"; possibleDuplicate: boolean }
+  | { kind: "saved"; possibleDuplicate: boolean; serverSendsEmail: boolean }
   | { kind: "suppressed" }
   | { kind: "invalid"; message: string }
   | { kind: "rate_limited" }
-  | { kind: "failed" };
+  | { kind: "failed"; serverBackupAccepted: boolean };
 
 /** Step 1: ask our server to save the lead. Never throws. */
 async function saveToDatabase(body: Record<string, unknown>): Promise<SaveOutcome> {
@@ -181,14 +191,28 @@ async function saveToDatabase(body: Record<string, unknown>): Promise<SaveOutcom
       body: JSON.stringify(body),
       signal: controller?.signal,
       cache: "no-store",
+      keepalive: true,
     });
     const json = (await res.json().catch(() => null)) as
-      | { ok?: boolean; saved?: boolean; suppressed?: boolean; code?: string; field?: string; possible_duplicate?: boolean }
+      | {
+          ok?: boolean;
+          saved?: boolean;
+          suppressed?: boolean;
+          code?: string;
+          field?: string;
+          possible_duplicate?: boolean;
+          email_mode?: string;
+          backup_email?: string;
+        }
       | null;
     if (res.ok && json?.ok && json.suppressed) return { kind: "suppressed" };
     // Success ONLY when the server says the database confirmed the row.
     if (res.ok && json?.ok && json.saved === true) {
-      return { kind: "saved", possibleDuplicate: json.possible_duplicate === true };
+      return {
+        kind: "saved",
+        possibleDuplicate: json.possible_duplicate === true,
+        serverSendsEmail: json.email_mode === "server",
+      };
     }
     if (res.status === 429 || json?.code === "rate_limited") return { kind: "rate_limited" };
     if (res.status === 400 && (json?.code === "invalid_field" || json?.code === "consent_required")) {
@@ -198,9 +222,9 @@ async function saveToDatabase(body: Record<string, unknown>): Promise<SaveOutcom
           : FIELD_MESSAGES[json.field ?? ""] ?? "Please check your details and try again.";
       return { kind: "invalid", message };
     }
-    return { kind: "failed" };
+    return { kind: "failed", serverBackupAccepted: json?.backup_email === "accepted" };
   } catch {
-    return { kind: "failed" };
+    return { kind: "failed", serverBackupAccepted: false };
   } finally {
     if (timer) clearTimeout(timer);
   }
@@ -211,33 +235,50 @@ const EMAIL_RETRY_TIMEOUT_MS = 8000;
 
 /** Send a Web3Forms email, retrying up to twice on timeouts, network
  *  errors and 5xx replies. A 4xx (e.g. 429 rate limit) is not retried. */
+export type BrowserEmailOutcome = "accepted" | "failed" | "rate_limited" | "unconfirmed";
+
 export async function postToWeb3FormsWithRetry(
   payload: Record<string, unknown>,
   delays: number[] = EMAIL_RETRY_DELAYS_MS,
-): Promise<{ ok: boolean; attempts: number }> {
+): Promise<{ ok: boolean; attempts: number; outcome: BrowserEmailOutcome }> {
   let attempts = 0;
+  let outcome: BrowserEmailOutcome = "failed";
   for (let i = 0; i <= delays.length; i++) {
     attempts++;
     const r = await postToWeb3Forms(payload, i === 0 ? SUBMIT_TIMEOUT_MS : EMAIL_RETRY_TIMEOUT_MS);
-    if (r.ok) return { ok: true, attempts };
-    if (!r.retryable || i === delays.length) return { ok: false, attempts };
+    if (r.ok) return { ok: true, attempts, outcome: "accepted" };
+    // A timeout means the request went out but no answer came back: it may
+    // or may not have been accepted, so it is "unconfirmed", not "failed".
+    outcome = r.kind === "timeout" ? "unconfirmed" : r.kind === "rate_limited" ? "rate_limited" : "failed";
+    if (!r.retryable || i === delays.length) return { ok: false, attempts, outcome };
     await new Promise((res) => setTimeout(res, delays[i]));
   }
-  return { ok: false, attempts };
+  return { ok: false, attempts, outcome };
 }
 
-/** Tell our server whether a Web3Forms email went out. Fire and forget. */
-function reportEmailResult(leadId: string, kind: "notification" | "backup", sent: boolean): void {
+/** Tell our server what happened to a Web3Forms email. Fire and forget. */
+function reportEmailResult(leadId: string, kind: "notification" | "backup", outcome: BrowserEmailOutcome): void {
   try {
     void fetch("/api/leads/email-result", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ lead_id: leadId, kind, status: sent ? "sent" : "failed" }),
+      body: JSON.stringify({ lead_id: leadId, kind, status: outcome }),
       keepalive: true,
     }).catch(() => {});
   } catch {
     // Non-fatal: the lead_attention view lists unconfirmed emails anyway.
   }
+}
+
+/** Same rule as isTestLead() on the server: not the live site, a reserved
+ *  example address, or a first name starting with TEST. */
+export function isBrowserTestLead(fields: Record<string, string>, email: string): boolean {
+  if (typeof window !== "undefined") {
+    const host = (window.location?.hostname ?? "").toLowerCase();
+    if (host !== "wehelpfinance.com" && host !== "www.wehelpfinance.com") return true;
+  }
+  if (/@(example\.(com|org|net)|test\.invalid)$/i.test(email)) return true;
+  return /^\s*TEST\b/.test(fields.first_name || fields.full_name || fields.name || "");
 }
 
 /** Fields the server/database accepts (everything else is email-only). */
@@ -312,7 +353,7 @@ export async function submitLead(
 
   // 1. Database first.
   const saved = await saveToDatabase(
-    databaseBody({ ...fields, email, phone }, { ...context, ...consent, honeypot: "" }),
+    databaseBody({ ...fields, email, phone }, { ...context, ...consent, email_subject: opts.subject, honeypot: "" }),
   );
   if (saved.kind === "suppressed") {
     return { ok: true, leadId, suppressed: true, possibleDuplicate: false, emailSent: false };
@@ -328,8 +369,12 @@ export async function submitLead(
   }
 
   const dbSaved = saved.kind === "saved";
+  const test = isBrowserTestLead(fields, email);
   const emailPayload: Record<string, unknown> = {
-    subject: dbSaved ? opts.subject : `DATABASE_SAVE_FAILED — ${opts.subject}`,
+    subject:
+      (test ? "[TEST — not a real lead] " : "") +
+      (dbSaved ? opts.subject : `DATABASE_SAVE_FAILED — ${opts.subject}`),
+    ...(test ? { test_lead: "YES — fake test submission, do not contact" } : {}),
     // from_name identifies the business as the email sender, never the
     // customer; replyto makes "Reply" in the inbox address the customer.
     from_name: opts.fromName ?? "WeHelpFinance Leads",
@@ -350,19 +395,26 @@ export async function submitLead(
     emailPayload.consent_version = CONSENT_VERSION;
   }
 
-  // 2. Email (notification for a saved lead, or backup for a failed save).
-  const emailed = await postToWeb3FormsWithRetry(emailPayload, opts.emailRetryDelaysMs);
-  reportEmailResult(leadId, dbSaved ? "notification" : "backup", emailed.ok);
+  // 2. Email. The server already handles it when it said so: for a saved
+  //    lead in server mode, or when its own backup email was accepted.
+  const serverHandles =
+    (saved.kind === "saved" && saved.serverSendsEmail) || (saved.kind === "failed" && saved.serverBackupAccepted);
+  let emailOk = serverHandles;
+  if (!serverHandles) {
+    const emailed = await postToWeb3FormsWithRetry(emailPayload, opts.emailRetryDelaysMs);
+    reportEmailResult(leadId, dbSaved ? "notification" : "backup", emailed.outcome);
+    emailOk = emailed.ok;
+  }
 
-  if (dbSaved) {
-    return { ok: true, leadId, suppressed: false, possibleDuplicate: saved.possibleDuplicate, emailSent: emailed.ok };
+  if (saved.kind === "saved") {
+    return { ok: true, leadId, suppressed: false, possibleDuplicate: saved.possibleDuplicate, emailSent: emailOk };
   }
   // 3. Save failed: never a success, whatever the backup email did.
   return {
     ok: false,
     leadId,
     kind: "unconfirmed",
-    backupSent: emailed.ok,
+    backupSent: emailOk,
     error: UNCONFIRMED_MESSAGE,
   };
 }

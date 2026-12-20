@@ -13,6 +13,7 @@
 
 import { CONSENT_TEXT_BY_VERSION } from "./consent";
 import { normalizePhone, validateEmail, validateName, validatePhone } from "./validation";
+import { buildEmailPayload, type SendResult } from "./notification";
 
 export const FORM_IDS = [
   "main_lead_form",
@@ -66,7 +67,22 @@ export type StoreResult =
 
 export interface LeadStore {
   submit(row: Record<string, unknown>): Promise<StoreResult>;
-  recordFailure(f: { lead_id: string; form_id: string; error_code: string; environment: string }): Promise<void>;
+  recordFailure(f: {
+    lead_id: string;
+    form_id: string;
+    error_code: string;
+    environment: string;
+    backup_email: "accepted" | "failed" | "rate_limited" | "unconfirmed" | "unknown";
+  }): Promise<void>;
+}
+
+export interface SubmissionOptions {
+  /** "server": this server sends the email (after the response for a saved
+   *  lead; before it, as a backup, when the save fails). "browser": the
+   *  visitor's browser sends it, as before. */
+  emailMode?: "server" | "browser";
+  /** Sends one Web3Forms email from the server. Needed for emailMode "server". */
+  sendEmail?: (payload: Record<string, string>) => Promise<SendResult>;
 }
 
 export type LeadResponse = { httpStatus: number; body: Record<string, unknown> };
@@ -145,6 +161,9 @@ export function buildLeadRow(
     if (v.length > max) return { ok: false, res: fail(400, "invalid_field", { field: key }) };
     row[key] = v || null;
   }
+  // Email subject the form chose (e.g. includes the city). One line only.
+  const subject = str(b.email_subject).replace(/[\r\n\t]+/g, " ").slice(0, 200);
+  row.notification_subject = subject || null;
   for (const key of BOOL_FIELDS) {
     if (typeof b[key] === "boolean") row[key] = b[key];
   }
@@ -168,7 +187,9 @@ export async function processLeadSubmission(
   environment: string,
   store: LeadStore | null,
   log: (line: string) => void = () => {},
+  options: SubmissionOptions = {},
 ): Promise<LeadResponse> {
+  const emailMode = options.emailMode === "server" && options.sendEmail ? "server" : "browser";
   // Honeypot: bots get the normal success shape, nothing is saved.
   if (body && typeof body === "object" && str((body as Record<string, unknown>).honeypot) !== "") {
     return { httpStatus: 200, body: { ok: true, saved: false, suppressed: true } };
@@ -178,10 +199,38 @@ export async function processLeadSubmission(
   if (!built.ok) return built.res;
   const { row, leadId, formId } = built;
 
-  if (!store) {
-    log(`[lead-save-failed] lead_id=${leadId} form_id=${formId} code=storage_unconfigured`);
-    return fail(503, "storage_unavailable", { lead_id: leadId });
-  }
+  /** The save failed: in server mode, send the DATABASE_SAVE_FAILED backup
+   *  email from here, so it doesn't depend on the visitor's browser. */
+  const sendBackup = async (): Promise<SendResult["outcome"] | "not_sent"> => {
+    if (emailMode !== "server" || !options.sendEmail) return "not_sent";
+    const now = new Date().toISOString();
+    const copy = { ...row, created_at: now, consent_at: row.consent_given ? now : null };
+    const r = await options.sendEmail(buildEmailPayload(copy, { kind: "backup", environment, attempt: 1, channel: "server" }));
+    log(`[lead-backup-email] lead_id=${leadId} form_id=${formId} outcome=${r.outcome} code=${r.code}`);
+    return r.outcome;
+  };
+  const failed = async (code: string): Promise<LeadResponse> => {
+    log(`[lead-save-failed] lead_id=${leadId} form_id=${formId} code=${code}`);
+    const backup = await sendBackup();
+    if (store) {
+      try {
+        await store.recordFailure({
+          lead_id: leadId,
+          form_id: formId,
+          error_code: code,
+          environment,
+          backup_email: backup === "not_sent" ? "unknown" : backup,
+        });
+      } catch {
+        log(`[lead-failure-record-failed] lead_id=${leadId}`);
+      }
+    }
+    // backup_email tells the browser whether it still needs to send its own
+    // backup copy ("accepted": no; anything else: yes).
+    return fail(503, "storage_unavailable", { lead_id: leadId, email_mode: emailMode, backup_email: backup });
+  };
+
+  if (!store) return failed("storage_unconfigured");
 
   let result: StoreResult;
   try {
@@ -199,6 +248,7 @@ export async function processLeadSubmission(
         lead_id: leadId,
         already_saved: result.status === "existing",
         possible_duplicate: result.possibleDuplicate,
+        email_mode: emailMode,
       },
     };
   }
@@ -207,12 +257,5 @@ export async function processLeadSubmission(
     return fail(429, "rate_limited", { lead_id: leadId });
   }
 
-  const code = result.status === "error" ? result.code : "unexpected";
-  log(`[lead-save-failed] lead_id=${leadId} form_id=${formId} code=${code}`);
-  try {
-    await store.recordFailure({ lead_id: leadId, form_id: formId, error_code: code, environment });
-  } catch {
-    log(`[lead-failure-record-failed] lead_id=${leadId}`);
-  }
-  return fail(503, "storage_unavailable", { lead_id: leadId });
+  return failed(result.status === "error" ? result.code : "unexpected");
 }

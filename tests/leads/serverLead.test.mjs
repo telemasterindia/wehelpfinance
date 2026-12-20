@@ -138,7 +138,7 @@ test("database error: never saved:true, failure recorded without PII, log has no
     assert.equal(r.body.saved, false);
     assert.equal(r.body.code, "storage_unavailable");
     assert.equal(store.failures.length, 1);
-    assert.deepEqual(Object.keys(store.failures[0]).sort(), ["environment", "error_code", "form_id", "lead_id"]);
+    assert.deepEqual(Object.keys(store.failures[0]).sort(), ["backup_email", "environment", "error_code", "form_id", "lead_id"]);
     const all = JSON.stringify([logs, r.body, store.failures]);
     for (const pii of ["Test", "Lead@", "2125550142", "555-0142", "example.com"]) {
       assert.ok(!all.includes(pii), `${mode}: output contains ${pii}`);

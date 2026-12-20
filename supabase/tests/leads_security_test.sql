@@ -70,20 +70,89 @@ do $$ declare c text; t timestamptz; begin
   raise notice 'PASS T8 consent version, exact text and server timestamp stored';
 end $$;
 
-do $$ declare a boolean; b boolean; c boolean; d boolean; n int; st text; begin
-  a := set_lead_notification('00000000-0000-4000-8000-000000000002', 'failed');
-  b := set_lead_notification('00000000-0000-4000-8000-000000000002', 'sent');
-  c := set_lead_notification('00000000-0000-4000-8000-000000000002', 'failed');
-  select notification_attempts, notification_status into n, st from leads where lead_id = '00000000-0000-4000-8000-000000000002';
-  if not a or not b or c or n <> 2 or st <> 'sent' then raise exception 'T9 failed % % % % %', a, b, c, n, st; end if;
-  d := set_lead_notification('00000000-0000-4000-8000-000000000001', 'sent');
-  if not d then raise exception 'T9 pending->sent failed'; end if;
-  raise notice 'PASS T9 email failed then retried: failed -> sent recorded, attempts counted, sent is final';
+do $$ declare a boolean; b boolean; c boolean; n int; st text; nx timestamptz; k int; begin
+  a := record_lead_notification_attempt('00000000-0000-4000-8000-000000000002', 'notification', 'server', 'failed', 503, 'w3f_503', 'Server error', true);
+  select notification_status, notification_next_at, notification_attempts into st, nx, n
+    from leads where lead_id = '00000000-0000-4000-8000-000000000002';
+  if not a or st <> 'failed' or n <> 1 or nx is null or nx < now() + interval '50 seconds' or nx > now() + interval '70 seconds' then
+    raise exception 'T9a failed % % % %', a, st, n, nx; end if;
+  b := record_lead_notification_attempt('00000000-0000-4000-8000-000000000002', 'notification', 'cron', 'accepted', 200, 'w3f_accepted', 'Email sent successfully!', false);
+  c := record_lead_notification_attempt('00000000-0000-4000-8000-000000000002', 'notification', 'browser', 'failed', null, 'browser_failed', '', true);
+  select notification_status, notification_next_at, notification_attempts into st, nx, n
+    from leads where lead_id = '00000000-0000-4000-8000-000000000002';
+  select count(*) into k from lead_notification_attempts where lead_id = '00000000-0000-4000-8000-000000000002';
+  if not b or not c or st <> 'accepted' or nx is not null or n <> 3 or k <> 3 then raise exception 'T9b failed % % % % %', b, c, st, n, k; end if;
+  raise notice 'PASS T9 failed -> retry scheduled in 1 min; accepted is final; later failure report cannot undo it; every attempt logged';
+end $$;
+
+do $$ declare r jsonb; b jsonb := (select p from t_base); n int; m int; begin
+  r := submit_lead(b || '{"lead_id":"00000000-0000-4000-8000-000000000030","email":"claim@example.com","phone":"6175550130"}');
+  select count(*) into n from claim_lead_notifications('preview', '00000000-0000-4000-8000-000000000030');
+  select count(*) into m from claim_lead_notifications('preview', '00000000-0000-4000-8000-000000000030');
+  if n <> 1 or m <> 0 then raise exception 'T16 claim/lease failed % %', n, m; end if;
+  raise notice 'PASS T16 a fresh lead is claimed once; a second claim while leased gets nothing (no double send)';
+end $$;
+
+do $$ declare n int; begin
+  -- the cron run (no lead_id) leaves a 0-minute-old pending lead alone
+  update leads set notification_locked_until = null where lead_id = '00000000-0000-4000-8000-000000000030';
+  select count(*) into n from claim_lead_notifications('preview') c where c->>'lead_id' = '00000000-0000-4000-8000-000000000030';
+  if n <> 0 then raise exception 'T17a cron took a lead the first send may still be handling'; end if;
+  update leads set created_at = now() - interval '5 minutes' where lead_id = '00000000-0000-4000-8000-000000000030';
+  select count(*) into n from claim_lead_notifications('preview') c where c->>'lead_id' = '00000000-0000-4000-8000-000000000030';
+  if n <> 1 then raise exception 'T17b cron missed a stuck pending lead'; end if;
+  select count(*) into n from claim_lead_notifications('production') c where c->>'lead_id' = '00000000-0000-4000-8000-000000000030';
+  if n <> 0 then raise exception 'T17c production run took a preview lead'; end if;
+  raise notice 'PASS T17 retry run picks up a lead still pending after 3 minutes, never one from another environment';
+end $$;
+
+do $$ declare nx timestamptz; begin
+  perform record_lead_notification_attempt('00000000-0000-4000-8000-000000000030', 'notification', 'cron', 'rate_limited', 429, 'w3f_429', '', true);
+  select notification_next_at into nx from leads where lead_id = '00000000-0000-4000-8000-000000000030';
+  if nx < now() + interval '64 minutes' or nx > now() + interval '66 minutes' then raise exception 'T18 429 backoff %', nx; end if;
+  raise notice 'PASS T18 Web3Forms 429: next try waits 65 minutes';
+end $$;
+
+do $$ declare r jsonb; b jsonb := (select p from t_base); i int; nx timestamptz; st text; iss text; begin
+  r := submit_lead(b || '{"lead_id":"00000000-0000-4000-8000-000000000031","email":"cap@example.com","phone":"6175550131"}');
+  for i in 1..6 loop
+    perform record_lead_notification_attempt('00000000-0000-4000-8000-000000000031', 'notification', 'cron', 'unconfirmed', null, 'w3f_timeout', '', true);
+  end loop;
+  select notification_next_at, notification_status into nx, st from leads where lead_id = '00000000-0000-4000-8000-000000000031';
+  select issue into iss from lead_attention where lead_id = '00000000-0000-4000-8000-000000000031';
+  if nx is not null or st <> 'unconfirmed' or iss <> 'email_unconfirmed' then raise exception 'T19 cap failed % % %', nx, st, iss; end if;
+  if exists (select 1 from claim_lead_notifications('preview', '00000000-0000-4000-8000-000000000031')) then raise exception 'T19 claimed past cap'; end if;
+  if not exists (select 1 from claim_lead_notifications('preview', '00000000-0000-4000-8000-000000000031', 1, true)) then raise exception 'T19 forced admin claim failed'; end if;
+  raise notice 'PASS T19 after 6 attempts retries stop, lead shows in lead_attention; a forced admin resend still works';
+end $$;
+
+do $$ declare r jsonb; b jsonb := (select p from t_base); iss text; begin
+  r := submit_lead(b || '{"lead_id":"00000000-0000-4000-8000-000000000032","email":"refused@example.com","phone":"6175550132"}');
+  perform record_lead_notification_attempt('00000000-0000-4000-8000-000000000032', 'notification', 'server', 'failed', 400, 'w3f_400', 'Invalid access key', false);
+  select issue into iss from lead_attention where lead_id = '00000000-0000-4000-8000-000000000032';
+  if iss <> 'email_failed' then raise exception 'T20 % ', iss; end if;
+  raise notice 'PASS T20 non-retryable refusal: no automatic retry, shows as email_failed';
+end $$;
+
+do $$ declare n int; bk text; d text; begin
+  perform record_lead_notification_attempt('00000000-0000-4000-8000-000000000033', 'backup', 'browser', 'accepted', null, 'browser_accepted', '', false, 'preview');
+  select backup_email into bk from lead_save_failures where lead_id = '00000000-0000-4000-8000-000000000033';
+  select detail into d from lead_attention where lead_id = '00000000-0000-4000-8000-000000000033' and issue = 'save_failed';
+  select count(*) into n from lead_notification_attempts where lead_id = '00000000-0000-4000-8000-000000000033' and kind = 'backup';
+  if bk <> 'accepted' or d not like '%backup email: accepted%' or n <> 1 then raise exception 'T21 % % %', bk, d, n; end if;
+  raise notice 'PASS T21 backup email for a lead the server never saw: failure row created, shown as save_failed with backup status';
+end $$;
+
+do $$ begin
+  begin perform record_lead_notification_attempt('00000000-0000-4000-8000-000000000002', 'notification', 'server', 'delivered'); raise exception 'T22 bad outcome accepted';
+  exception when invalid_parameter_value then null; end;
+  if record_lead_notification_attempt('00000000-0000-4000-8000-0000000000ff', 'notification', 'server', 'failed') then raise exception 'T22 unknown lead'; end if;
+  raise notice 'PASS T22 unknown outcome rejected; attempt for an unknown lead records nothing';
 end $$;
 
 do $$ declare n int; begin
   insert into lead_save_failures (lead_id, form_id, error_code, environment, backup_email)
-  values ('00000000-0000-4000-8000-000000000020', 'main_lead_form', 'storage_unavailable', 'preview', 'sent');
+  values ('00000000-0000-4000-8000-000000000020', 'main_lead_form', 'storage_unavailable', 'preview', 'accepted');
   select count(*) into n from lead_attention where issue = 'save_failed' and lead_id = '00000000-0000-4000-8000-000000000020';
   if n <> 1 then raise exception 'T10 failure not visible'; end if;
   raise notice 'PASS T10 save failure appears in lead_attention as save_failed';
@@ -107,6 +176,18 @@ do $$ declare r jsonb; b jsonb := (select p from t_base); n int; begin
   raise notice 'PASS T11 backup-only lead recovered, flagged recovered_from_backup, failure resolved';
 end $$;
 
+do $$ declare ok boolean; nx timestamptz; mx int; n int; begin
+  ok := lead_admin.requeue_lead_notification('00000000-0000-4000-8000-000000000032');
+  select notification_next_at, notification_max_attempts into nx, mx from leads where lead_id = '00000000-0000-4000-8000-000000000032';
+  if not ok or nx is null or mx < 4 then raise exception 'T23 requeue % % %', ok, nx, mx; end if;
+  if lead_admin.requeue_lead_notification('00000000-0000-4000-8000-000000000002') then raise exception 'T23 requeued an accepted email'; end if;
+  ok := lead_admin.mark_lead_handled('00000000-0000-4000-8000-000000000031', 'called from leads table');
+  select count(*) into n from lead_attention where lead_id = '00000000-0000-4000-8000-000000000031';
+  if not ok or n <> 0 then raise exception 'T23 handled % %', ok, n; end if;
+  n := lead_admin.requeue_failed_notifications(7);
+  raise notice 'PASS T23 admin requeue (3 more tries), accepted never requeued, mark handled clears lead_attention, bulk requeue ran on % lead(s)', n;
+end $$;
+
 -- 12–13: the public keys get nothing
 set role anon;
 do $$ begin
@@ -122,6 +203,12 @@ do $$ begin
   exception when insufficient_privilege then null; end;
   begin perform lead_admin.recover_backup_lead('{}'); raise exception 'T12 anon can recover';
   exception when insufficient_privilege then null; end;
+  begin perform claim_lead_notifications('production'); raise exception 'T12 anon can claim';
+  exception when insufficient_privilege then null; end;
+  begin perform record_lead_notification_attempt('00000000-0000-4000-8000-000000000002', 'notification', 'server', 'failed'); raise exception 'T12 anon can record';
+  exception when insufficient_privilege then null; end;
+  begin perform 1 from lead_notification_attempts; raise exception 'T12 anon can read attempts';
+  exception when insufficient_privilege then null; end;
   raise notice 'PASS T12 anon: no read, insert, function call, view or admin access';
 end $$;
 reset role;
@@ -129,7 +216,9 @@ set role authenticated;
 do $$ begin
   begin perform 1 from leads; raise exception 'T13 authenticated can read leads';
   exception when insufficient_privilege then null; end;
-  begin perform set_lead_notification('00000000-0000-4000-8000-000000000002', 'sent'); raise exception 'T13 authenticated can call function';
+  begin perform record_lead_notification_attempt('00000000-0000-4000-8000-000000000002', 'notification', 'server', 'accepted'); raise exception 'T13 authenticated can call function';
+  exception when insufficient_privilege then null; end;
+  begin perform claim_lead_notifications('production'); raise exception 'T13 authenticated can claim';
   exception when insufficient_privilege then null; end;
   begin perform lead_admin.recover_backup_lead('{}'); raise exception 'T13 authenticated can recover';
   exception when insufficient_privilege then null; end;
@@ -138,11 +227,11 @@ end $$;
 reset role;
 
 do $$ declare n int; begin
-  select count(*) into n from pg_tables where schemaname='public' and tablename in ('leads','lead_save_failures') and rowsecurity;
-  if n <> 2 then raise exception 'T14 RLS not enabled'; end if;
-  select count(*) into n from pg_policies where schemaname='public' and tablename in ('leads','lead_save_failures');
+  select count(*) into n from pg_tables where schemaname='public' and tablename in ('leads','lead_save_failures','lead_notification_attempts') and rowsecurity;
+  if n <> 3 then raise exception 'T14 RLS not enabled'; end if;
+  select count(*) into n from pg_policies where schemaname='public' and tablename in ('leads','lead_save_failures','lead_notification_attempts');
   if n <> 0 then raise exception 'T14 unexpected policies'; end if;
-  raise notice 'PASS T14 RLS enabled on both tables, zero policies';
+  raise notice 'PASS T14 RLS enabled on all three tables, zero policies';
 end $$;
 
 do $$ declare n int; begin
@@ -155,8 +244,12 @@ do $$ declare n int; begin
   if has_schema_privilege('service_role', 'lead_admin', 'USAGE') or has_schema_privilege('anon', 'lead_admin', 'USAGE')
      or has_function_privilege('service_role', 'lead_admin.recover_backup_lead(jsonb, text)', 'EXECUTE')
      or has_function_privilege('anon', 'lead_admin.recover_backup_lead(jsonb, text)', 'EXECUTE')
-     or has_function_privilege('authenticated', 'lead_admin.recover_backup_lead(jsonb, text)', 'EXECUTE') then
+     or has_function_privilege('authenticated', 'lead_admin.recover_backup_lead(jsonb, text)', 'EXECUTE')
+     or has_function_privilege('service_role', 'lead_admin.requeue_lead_notification(uuid)', 'EXECUTE')
+     or has_function_privilege('service_role', 'lead_admin.mark_lead_handled(uuid, text)', 'EXECUTE')
+     or has_function_privilege('anon', 'lead_admin.requeue_failed_notifications(integer)', 'EXECUTE')
+     or has_function_privilege('service_role', 'lead_admin.resolve_save_failure(uuid, text)', 'EXECUTE') then
     raise exception 'T15 privilege check failed';
   end if;
-  raise notice 'PASS T15 recover_backup_lead: no EXECUTE or schema USAGE for PUBLIC, anon, authenticated or service_role';
+  raise notice 'PASS T15 lead_admin tools (recover, requeue, mark handled, resolve): no EXECUTE or schema USAGE for PUBLIC, anon, authenticated or service_role';
 end $$;

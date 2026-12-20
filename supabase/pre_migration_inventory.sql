@@ -37,7 +37,9 @@ select 'extension', null, extname || ' ' || extversion from pg_extension
 union all
 select 'NAME CONFLICT', null, x
   from unnest(array['public.leads','public.lead_save_failures','public.lead_attention','lead_admin',
-                    'public.submit_lead','public.set_lead_notification','public.recover_backup_lead']) x
+                    'public.lead_notification_attempts','public.submit_lead','public.set_lead_notification',
+                    'public.record_lead_notification_attempt','public.claim_lead_notifications',
+                    'public.lead_db_ping','public.recover_backup_lead']) x
  where to_regclass(x) is not null
     or exists (select 1 from pg_namespace where nspname = x)
     or exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace

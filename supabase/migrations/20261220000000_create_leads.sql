@@ -14,6 +14,16 @@
 -- • Staff read leads in the Supabase dashboard (table editor / SQL
 --   editor), which runs as the database owner.
 -- • No visitor IP address or browser fingerprint is stored.
+--
+-- Email notifications (Amit's Dec 20 final requirements)
+-- • Every attempt to send a lead's Web3Forms email is logged, PII-free, in
+--   lead_notification_attempts, with the provider's answer: accepted,
+--   failed, rate_limited or unconfirmed (no answer in time).
+-- • leads.notification_status keeps the latest state; "accepted" is final.
+-- • The server's retry queue claims due notifications with
+--   claim_lead_notifications (row locks + a short lease, so two runs never
+--   send the same lead at once) and records each try with
+--   record_lead_notification_attempt, which schedules the next retry.
 
 -- ── leads ───────────────────────────────────────────────────────────
 create table if not exists public.leads (
@@ -66,11 +76,18 @@ create table if not exists public.leads (
   consent_at               timestamptz,
   possible_duplicate       boolean     not null default false,
   duplicate_of             uuid,
-  -- Did the Web3Forms email notification go out?
+  -- Web3Forms email notification state (see lead_notification_attempts).
   notification_status      text        not null default 'pending'
-                             check (notification_status in ('pending', 'sent', 'failed')),
+                             check (notification_status in ('pending', 'accepted', 'failed', 'rate_limited',
+                                                            'unconfirmed', 'handled_manually')),
+  notification_subject     text        check (char_length(notification_subject) <= 200),
   notification_updated_at  timestamptz,
+  notification_accepted_at timestamptz,
   notification_attempts    integer     not null default 0,
+  notification_max_attempts integer    not null default 6,
+  notification_next_at     timestamptz,           -- when the queue may try again
+  notification_locked_until timestamptz,          -- a run is sending it until then
+  notification_last_code   text        check (char_length(notification_last_code) <= 60),
   recovered_from_backup    boolean     not null default false,
   sales_status             text        not null default 'new'
                              check (sales_status in ('new', 'contacted', 'qualified', 'closed', 'invalid', 'test')),
@@ -84,8 +101,8 @@ create table if not exists public.leads (
 create index if not exists leads_created_at_idx on public.leads (created_at desc);
 create index if not exists leads_email_created_idx on public.leads (lower(email), created_at desc);
 create index if not exists leads_phone_created_idx on public.leads (phone, created_at desc);
-create index if not exists leads_notification_idx on public.leads (notification_status, created_at)
-  where notification_status <> 'sent';
+create index if not exists leads_notification_idx on public.leads (environment, notification_status, created_at)
+  where notification_status not in ('accepted', 'handled_manually');
 
 -- ── lead_save_failures (no PII) ─────────────────────────────────────
 -- One row per submission the server could not save. Holds only the lead
@@ -98,23 +115,48 @@ create table if not exists public.lead_save_failures (
   error_code       text        not null check (char_length(error_code) <= 60),
   environment      text        not null default 'production',
   created_at       timestamptz not null default now(),
-  backup_email     text        check (backup_email in ('sent', 'failed', 'unknown')),
+  backup_email     text        check (backup_email in ('accepted', 'failed', 'rate_limited', 'unconfirmed', 'unknown')),
   resolved_at      timestamptz,
   resolution_note  text        check (char_length(resolution_note) <= 500)
 );
 create index if not exists lead_save_failures_open_idx
   on public.lead_save_failures (created_at) where resolved_at is null;
+create index if not exists lead_save_failures_lead_idx on public.lead_save_failures (lead_id);
+
+-- ── lead_notification_attempts (no PII) ─────────────────────────────
+-- One row per email attempt, for saved leads (kind notification) and for
+-- DATABASE_SAVE_FAILED backups (kind backup). Holds the lead ID, who sent
+-- it, the outcome, the HTTP status and Web3Forms' message with anything
+-- that looks like an address or number removed before it is stored.
+create table if not exists public.lead_notification_attempts (
+  id                bigint generated always as identity primary key,
+  lead_id           uuid        not null,
+  kind              text        not null check (kind in ('notification', 'backup')),
+  channel           text        not null check (channel in ('browser', 'server', 'cron', 'admin')),
+  attempt_no        integer     not null,
+  outcome           text        not null check (outcome in ('accepted', 'failed', 'rate_limited', 'unconfirmed')),
+  http_status       integer,
+  code              text        check (char_length(code) <= 60),
+  provider_message  text        check (char_length(provider_message) <= 160),
+  created_at        timestamptz not null default now()
+);
+create index if not exists lead_notification_attempts_lead_idx
+  on public.lead_notification_attempts (lead_id, created_at);
 
 -- ── RLS and privileges ──────────────────────────────────────────────
 alter table public.leads              enable row level security;
 alter table public.lead_save_failures enable row level security;
+alter table public.lead_notification_attempts enable row level security;
 -- No policies are created on purpose: anon and authenticated get nothing.
 revoke all on table public.leads              from anon, authenticated;
 revoke all on table public.lead_save_failures from anon, authenticated;
 revoke all on sequence public.leads_id_seq              from anon, authenticated;
 revoke all on sequence public.lead_save_failures_id_seq from anon, authenticated;
+revoke all on table public.lead_notification_attempts from anon, authenticated;
+revoke all on sequence public.lead_notification_attempts_id_seq from anon, authenticated;
 grant select, insert, update on table public.leads              to service_role;
 grant select, insert, update on table public.lead_save_failures to service_role;
+grant select, insert on table public.lead_notification_attempts to service_role;
 
 -- ── submit_lead: validated, idempotent, rate-limited insert ────────
 -- Returns {status: inserted|existing|rate_limited, lead_id, possible_duplicate}.
@@ -183,7 +225,7 @@ begin
     report_generated, report_printed, report_downloaded, page_url, page_type, landing_page,
     referrer, utm_source, utm_medium, utm_campaign, utm_term, utm_content, gclid, fbclid,
     consent_given, consent_version, consent_text, consent_at,
-    possible_duplicate, duplicate_of, recovered_from_backup
+    possible_duplicate, duplicate_of, recovered_from_backup, notification_subject
   ) values (
     v_lead_id, v_env, p->>'form_id', nullif(p->>'category', ''), nullif(p->>'lead_type', ''),
     nullif(p->>'first_name', ''), nullif(p->>'last_name', ''), nullif(p->>'full_name', ''),
@@ -200,7 +242,8 @@ begin
     coalesce((p->>'consent_given')::boolean, false), nullif(p->>'consent_version', ''),
     nullif(p->>'consent_text', ''),
     case when coalesce((p->>'consent_given')::boolean, false) then now() end,
-    v_dup is not null, v_dup, coalesce((p->>'recovered_from_backup')::boolean, false)
+    v_dup is not null, v_dup, coalesce((p->>'recovered_from_backup')::boolean, false),
+    nullif(left(regexp_replace(coalesce(p->>'notification_subject', ''), '[\r\n\t]+', ' ', 'g'), 200), '')
   )
   on conflict (lead_id) do nothing
   returning lead_id into v_inserted;
@@ -215,32 +258,146 @@ begin
 end;
 $$;
 
--- ── set_lead_notification: record whether the email went out ───────
--- 'sent' is final. 'failed' can later become 'sent' when a retry works.
--- Every report counts as one attempt. Returns false if nothing changed.
-create or replace function public.set_lead_notification(p_lead_id uuid, p_status text)
+-- ── record_lead_notification_attempt ───────────────────────────────
+-- Log one email attempt and update the lead (kind notification) or the
+-- save-failure row (kind backup). Returns false if the lead is unknown.
+-- • accepted is final: a later failure report never overwrites it.
+-- • Otherwise the next try is scheduled 1, 5, 15, 60, 240 minutes after
+--   attempts 1–5 (65 minutes after a 429), until notification_max_attempts.
+-- • Not retryable (e.g. Web3Forms refused the message): no next try; the
+--   lead shows as email_failed in lead_attention for a person to act on.
+create or replace function public.record_lead_notification_attempt(
+  p_lead_id     uuid,
+  p_kind        text,
+  p_channel     text,
+  p_outcome     text,
+  p_http_status integer default null,
+  p_code        text    default null,
+  p_message     text    default null,
+  p_retryable   boolean default true,
+  p_environment text    default 'production'
+)
 returns boolean
 language plpgsql
 security invoker
 set search_path = public, pg_temp
 as $$
 declare
-  v_count integer;
+  v_attempts integer;
+  v_max      integer;
+  v_status   text;
+  v_n        integer;
 begin
-  if p_status not in ('sent', 'failed') then
-    raise exception 'invalid status' using errcode = '22023';
+  if p_kind not in ('notification', 'backup')
+     or p_channel not in ('browser', 'server', 'cron', 'admin')
+     or p_outcome not in ('accepted', 'failed', 'rate_limited', 'unconfirmed') then
+    raise exception 'invalid attempt' using errcode = '22023';
   end if;
-  update leads
-     set notification_status   = p_status,
-         notification_updated_at = now(),
-         notification_attempts = notification_attempts + 1
-   where lead_id = p_lead_id
-     and notification_status <> 'sent'
-     and (p_status = 'sent' or notification_status = 'pending' or notification_status = 'failed');
-  get diagnostics v_count = row_count;
-  return v_count = 1;
+
+  if p_kind = 'notification' then
+    select notification_attempts, notification_max_attempts, notification_status
+      into v_attempts, v_max, v_status
+      from leads where lead_id = p_lead_id
+       for update;
+    if not found then
+      return false;
+    end if;
+    insert into lead_notification_attempts (lead_id, kind, channel, attempt_no, outcome, http_status, code, provider_message)
+    values (p_lead_id, 'notification', p_channel, v_attempts + 1, p_outcome, p_http_status,
+            left(p_code, 60), left(p_message, 160));
+    update leads
+       set notification_attempts    = v_attempts + 1,
+           notification_updated_at  = now(),
+           notification_last_code   = left(p_code, 60),
+           notification_status      = case when v_status in ('accepted', 'handled_manually') then v_status
+                                           else p_outcome end,
+           notification_accepted_at = case when p_outcome = 'accepted' then coalesce(notification_accepted_at, now())
+                                           else notification_accepted_at end,
+           notification_locked_until = case when p_outcome = 'accepted' then null else notification_locked_until end,
+           notification_next_at     = case
+             when p_outcome = 'accepted' or v_status in ('accepted', 'handled_manually') then null
+             when not p_retryable or v_attempts + 1 >= v_max then null
+             when p_outcome = 'rate_limited' then now() + interval '65 minutes'
+             else now() + make_interval(mins => (array[1, 5, 15, 60, 240])[least(v_attempts + 1, 5)])
+           end
+     where lead_id = p_lead_id;
+    return true;
+  end if;
+
+  -- Backup email for a lead the server could not save.
+  select count(*) into v_n from lead_notification_attempts where lead_id = p_lead_id and kind = 'backup';
+  insert into lead_notification_attempts (lead_id, kind, channel, attempt_no, outcome, http_status, code, provider_message)
+  values (p_lead_id, 'backup', p_channel, v_n + 1, p_outcome, p_http_status, left(p_code, 60), left(p_message, 160));
+  update lead_save_failures
+     set backup_email = case when backup_email = 'accepted' then 'accepted' else p_outcome end
+   where lead_id = p_lead_id and resolved_at is null;
+  get diagnostics v_n = row_count;
+  if v_n = 0 then
+    -- The browser couldn't reach the server at all, so there was no failure
+    -- row yet. Add one so the backup-only lead shows in lead_attention.
+    insert into lead_save_failures (lead_id, error_code, environment, backup_email)
+    values (p_lead_id, 'reported_by_browser',
+            case when p_environment in ('production', 'preview', 'development') then p_environment else 'production' end,
+            p_outcome);
+  end if;
+  return true;
 end;
 $$;
+
+-- ── claim_lead_notifications: what the server should send now ──────
+-- Locks the due leads (skipping any another run holds) and leases them for
+-- p_lease_seconds, so two runs never send the same lead at the same time.
+-- With p_lead_id: just that lead (right after its save, or an admin retry;
+-- p_force ignores the schedule and the attempt limit, never "accepted").
+-- Without: leads from the last 14 days whose retry is due, plus leads still
+-- "pending" 3 minutes after they were saved (the first send never ran).
+create or replace function public.claim_lead_notifications(
+  p_environment   text,
+  p_lead_id       uuid    default null,
+  p_limit         integer default 20,
+  p_force         boolean default false,
+  p_lease_seconds integer default 180
+)
+returns setof jsonb
+language sql
+security invoker
+set search_path = public, pg_temp
+as $$
+  with due as (
+    select l.id
+      from leads l
+     where l.environment = p_environment
+       and l.notification_status not in ('accepted', 'handled_manually')
+       and (l.notification_locked_until is null or l.notification_locked_until < now())
+       and (case when p_lead_id is not null then l.lead_id = p_lead_id
+                 else l.created_at > now() - interval '14 days' end)
+       and ((p_force and p_lead_id is not null)
+            or (l.notification_attempts < l.notification_max_attempts
+                and ((l.notification_next_at is not null and l.notification_next_at <= now())
+                     or (l.notification_status = 'pending'
+                         and (p_lead_id is not null or l.created_at < now() - interval '3 minutes')))))
+     order by l.created_at
+     limit least(greatest(p_limit, 1), 100)
+       for update of l skip locked
+  )
+  update leads l
+     set notification_locked_until = now() + make_interval(secs => least(greatest(p_lease_seconds, 30), 900))
+    from due
+   where l.id = due.id
+  returning to_jsonb(l) - 'id';
+$$;
+
+-- ── lead_db_ping: cheap read for the daily cron (keeps the project active)
+create or replace function public.lead_db_ping()
+returns boolean
+language sql
+security invoker
+set search_path = public, pg_temp
+as $$ select count(*) >= 0 from (select 1 from leads limit 1) s; $$;
+
+-- Earlier drafts of this file had set_lead_notification; it is replaced
+-- by record_lead_notification_attempt.
+drop function if exists public.set_lead_notification(uuid, text);
 
 -- ── lead_admin schema: administrator-only tools ────────────────────
 -- Not exposed through the Supabase API (not in the API's exposed schemas),
@@ -276,28 +433,130 @@ revoke all on function lead_admin.recover_backup_lead(jsonb, text) from public, 
 -- Clean up the earlier draft location of this function, if it was created.
 drop function if exists public.recover_backup_lead(jsonb, text);
 
+-- requeue_lead_notification: send this lead's email again through the
+-- queue (allows 3 more attempts beyond those already made).
+create or replace function lead_admin.requeue_lead_notification(p_lead_id uuid)
+returns boolean
+language plpgsql
+security invoker
+set search_path = public, pg_temp
+as $$
+declare v_n integer;
+begin
+  update public.leads
+     set notification_max_attempts = greatest(notification_max_attempts, notification_attempts + 3),
+         notification_next_at      = now(),
+         notification_locked_until = null
+   where lead_id = p_lead_id
+     and notification_status not in ('accepted', 'handled_manually');
+  get diagnostics v_n = row_count;
+  return v_n = 1;
+end;
+$$;
+
+-- requeue_failed_notifications: the same for every lead from the last
+-- p_days days whose email was never accepted. Returns how many.
+create or replace function lead_admin.requeue_failed_notifications(p_days integer default 7)
+returns integer
+language plpgsql
+security invoker
+set search_path = public, pg_temp
+as $$
+declare v_n integer;
+begin
+  update public.leads
+     set notification_max_attempts = greatest(notification_max_attempts, notification_attempts + 3),
+         notification_next_at      = now(),
+         notification_locked_until = null
+   where created_at > now() - make_interval(days => p_days)
+     and notification_status in ('failed', 'rate_limited', 'unconfirmed', 'pending')
+     and created_at < now() - interval '3 minutes';
+  get diagnostics v_n = row_count;
+  return v_n;
+end;
+$$;
+
+-- mark_lead_handled: a person has dealt with this lead some other way
+-- (e.g. called them straight from the leads table). Stops retries and
+-- takes the lead off lead_attention. The attempt history stays.
+create or replace function lead_admin.mark_lead_handled(p_lead_id uuid, p_note text default 'handled manually')
+returns boolean
+language plpgsql
+security invoker
+set search_path = public, pg_temp
+as $$
+declare v_n integer;
+begin
+  update public.leads
+     set notification_status    = 'handled_manually',
+         notification_next_at   = null,
+         notification_last_code = left('manual: ' || coalesce(p_note, ''), 60),
+         notification_updated_at = now()
+   where lead_id = p_lead_id
+     and notification_status <> 'accepted';
+  get diagnostics v_n = row_count;
+  return v_n = 1;
+end;
+$$;
+
+-- resolve_save_failure: close a save failure that needs no recovery (for
+-- example the backup email shows a test or junk submission).
+create or replace function lead_admin.resolve_save_failure(p_lead_id uuid, p_note text)
+returns integer
+language plpgsql
+security invoker
+set search_path = public, pg_temp
+as $$
+declare v_n integer;
+begin
+  update public.lead_save_failures
+     set resolved_at = now(), resolution_note = left(p_note, 500)
+   where lead_id = p_lead_id and resolved_at is null;
+  get diagnostics v_n = row_count;
+  return v_n;
+end;
+$$;
+
+revoke all on all functions in schema lead_admin from public, anon, authenticated, service_role;
+
 revoke all on function public.submit_lead(jsonb)                   from public, anon, authenticated;
-revoke all on function public.set_lead_notification(uuid, text)    from public, anon, authenticated;
+revoke all on function public.record_lead_notification_attempt(uuid, text, text, text, integer, text, text, boolean, text)
+  from public, anon, authenticated;
+revoke all on function public.claim_lead_notifications(text, uuid, integer, boolean, integer) from public, anon, authenticated;
+revoke all on function public.lead_db_ping()                       from public, anon, authenticated;
 grant execute on function public.submit_lead(jsonb)                to service_role;
-grant execute on function public.set_lead_notification(uuid, text) to service_role;
+grant execute on function public.record_lead_notification_attempt(uuid, text, text, text, integer, text, text, boolean, text)
+  to service_role;
+grant execute on function public.claim_lead_notifications(text, uuid, integer, boolean, integer) to service_role;
+grant execute on function public.lead_db_ping()                    to service_role;
 
 -- ── lead_attention: admin view of what needs a look ────────────────
 -- • save_failed: the server couldn't save; the lead may exist only as a
 --   DATABASE_SAVE_FAILED backup email. Recover it, then it drops off.
--- • email_failed / email_unconfirmed: saved, but the notification email
---   failed or never reported back after 15 minutes. Work it from here.
+-- • email_retrying: saved; the email hasn't been accepted yet and another
+--   try is scheduled (server email mode).
+-- • email_failed: saved; the email was not accepted and no more automatic
+--   tries are left. Requeue it or work the lead from the leads table.
+-- • email_unconfirmed: saved; no confirmed answer from Web3Forms (the
+--   browser never reported back after 15 minutes, or the request timed out).
 create or replace view public.lead_attention
 with (security_invoker = true)
 as
-select 'save_failed'::text as issue, f.lead_id, f.form_id, f.created_at, f.error_code as detail, f.environment
+select 'save_failed'::text as issue, f.lead_id, f.form_id, f.created_at,
+       f.error_code || '; backup email: ' || coalesce(f.backup_email, 'unknown') as detail, f.environment
   from lead_save_failures f
  where f.resolved_at is null
    and not exists (select 1 from leads l where l.lead_id = f.lead_id)
 union all
-select case when l.notification_status = 'failed' then 'email_failed' else 'email_unconfirmed' end,
-       l.lead_id, l.form_id, l.created_at, l.notification_status, l.environment
+select case when l.notification_next_at is not null then 'email_retrying'
+            when l.notification_status in ('pending', 'unconfirmed') then 'email_unconfirmed'
+            else 'email_failed' end,
+       l.lead_id, l.form_id, l.created_at,
+       l.notification_status || ' after ' || l.notification_attempts || ' attempt(s); last: '
+         || coalesce(l.notification_last_code, 'none'),
+       l.environment
   from leads l
- where l.notification_status = 'failed'
+ where l.notification_status in ('failed', 'rate_limited', 'unconfirmed')
     or (l.notification_status = 'pending' and l.created_at < now() - interval '15 minutes');
 
 revoke all on public.lead_attention from public, anon, authenticated;
