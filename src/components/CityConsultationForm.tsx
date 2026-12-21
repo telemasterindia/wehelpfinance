@@ -36,20 +36,15 @@
 // "State" is not asked — the city already establishes it, so it's
 // passed through automatically from `city.stateAbbr`.
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { ArrowRight, Phone } from "lucide-react";
 import { ConsentCheckbox } from "@/components/shared/ConsentCheckbox";
-import { CONSENT_VERSION, CONSENT_REQUIRED_ERROR } from "@/lib/leads/consent";
-import {
-  validatePhone,
-  validateEmail,
-  getUtm,
-  getLandingPage,
-  track,
-  W3F_KEY,
-  W3F_URL,
-  type Category,
-} from "@/components/LeadForm";
+import { CONSENT_REQUIRED_ERROR } from "@/lib/leads/consent";
+import { type Category } from "@/components/LeadForm";
+import { HoneypotField } from "@/components/shared/HoneypotField";
+import { newLeadId, submitLead } from "@/lib/leads/submitLead";
+import { trackLeadSuccess, trackLeadUnconfirmed } from "@/lib/leads/leadAnalytics";
+import { validateEmail, validateName, validatePhone } from "@/lib/leads/validation";
 import { getContextualFormHeading } from "@/lib/leads/formHeading";
 import { trackPhoneClick } from "@/lib/calculators/track";
 
@@ -124,11 +119,14 @@ export function CityConsultationForm({
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [firstNameError, setFirstNameError] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState("");
+  const leadIdRef = useRef<string | null>(null);
 
   const update = (patch: Partial<FormState>) => setData((d) => ({ ...d, ...patch }));
 
   const isValid =
-    data.firstName.trim().length > 0 &&
+    !validateName(data.firstName, "first name") &&
     !validatePhone(data.phone) &&
     !validateEmail(data.email) &&
     !!data.debtAmount &&
@@ -140,11 +138,13 @@ export function CityConsultationForm({
     e.preventDefault();
     if (submitting || submitted) return;
 
+    const fErr = validateName(data.firstName, "first name");
     const pErr = validatePhone(data.phone);
     const eErr = validateEmail(data.email);
+    setFirstNameError(fErr);
     setPhoneError(pErr);
     setEmailError(eErr);
-    if (pErr || eErr || !data.firstName.trim() || !data.debtAmount || !data.employment || !data.creditRating) return;
+    if (fErr || pErr || eErr || !data.debtAmount || !data.employment || !data.creditRating) return;
 
     if (!data.consentGiven) {
       setConsentError(CONSENT_REQUIRED_ERROR);
@@ -154,65 +154,55 @@ export function CityConsultationForm({
     setSubmitError(null);
     setSubmitting(true);
 
-    const utm = getUtm();
-    try {
-      const res = await fetch(W3F_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: W3F_KEY,
-          subject: `New Debt Relief Lead - ${cityLabel}, ${stateAbbr} - ${data.debtAmount}`,
-          // Lead Email Notification Fix: see LeadForm.tsx's sendFinalLead
-          // for the full rationale — from_name identifies the business
-          // (never the customer) as the Gmail sender; replyto is set
-          // explicitly to the customer's email so "Reply" in Gmail
-          // addresses them.
-          from_name: "WeHelpFinance Leads",
-          replyto: data.email,
-          first_name: data.firstName.trim(),
-          last_name: "",
-          phone: data.phone,
-          email: data.email,
-          category: "Debt Relief",
-          qualifier: data.debtAmount,
-          debt_amount: data.debtAmount,
-          loan_amount: "",
-          tax_debt: "",
-          credit_score: data.creditRating,
-          employment: data.employment,
-          irs_notice: "",
-          state: stateAbbr,
-          in_collections: "",
-          notes: "",
-          utm_source: utm.utm_source ?? "",
-          utm_medium: utm.utm_medium ?? "",
-          utm_campaign: utm.utm_campaign ?? "",
-          utm_term: utm.utm_term ?? "",
-          utm_content: utm.utm_content ?? "",
-          gclid: utm.gclid ?? "",
-          fbclid: utm.fbclid ?? "",
-          landing_page: getLandingPage(),
-          source_tool: `city_${citySlug}`,
-          timestamp: new Date().toISOString(),
-          consent_given: data.consentGiven ? "yes" : "no",
-          consent_version: CONSENT_VERSION,
-          botcheck: "",
-        }),
-      });
-      const json = (await res.json()) as { success: boolean; message?: string };
-      if (!res.ok || !json.success) {
-        setSubmitError(json.message ?? "Something went wrong submitting your information. Please try again, or call us directly.");
-        setSubmitting(false);
-        return;
+    leadIdRef.current ??= newLeadId();
+    const result = await submitLead(
+      {
+        first_name: data.firstName.trim(),
+        last_name: "",
+        phone: data.phone,
+        email: data.email,
+        category: "Debt Relief",
+        qualifier: data.debtAmount,
+        debt_amount: data.debtAmount,
+        loan_amount: "",
+        tax_debt: "",
+        credit_score: data.creditRating,
+        employment: data.employment,
+        irs_notice: "",
+        state: stateAbbr,
+        in_collections: "",
+        notes: "",
+        source_tool: `city_${citySlug}`,
+      },
+      {
+        formId: "city_guide_form",
+        leadId: leadIdRef.current,
+        subject: `New Debt Relief Lead - ${cityLabel}, ${stateAbbr} - ${data.debtAmount}`,
+        honeypot,
+        includeConsent: true,
+        consentGiven: data.consentGiven,
+      },
+    );
+    if (!result.ok) {
+      if (result.kind === "unconfirmed") {
+        trackLeadUnconfirmed({ formId: "city_guide_form", leadId: result.leadId, backupSent: !!result.backupSent });
       }
-    } catch {
-      setSubmitError("Network error - please try again, or call us directly.");
+      setSubmitError(result.error);
       setSubmitting(false);
       return;
     }
 
     setSubmitted(true);
-    track("generate_lead", { lead_type: "debt-relief", lead_state: stateAbbr, event_label: `city_${citySlug}` });
+    if (!result.suppressed) {
+      await trackLeadSuccess({
+        formId: "city_guide_form",
+        leadId: result.leadId,
+        leadType: "debt-relief",
+        leadState: stateAbbr,
+        debtAmount: data.debtAmount,
+        leadSource: `city_${citySlug}`,
+      });
+    }
     window.location.href = "/thank-you";
   }
 
@@ -223,15 +213,16 @@ export function CityConsultationForm({
         Give us your basic information so you can discuss available options.
       </p>
 
-      <form onSubmit={onSubmit} noValidate className="mt-4 space-y-3.5">
-        <FormField label="First name" htmlFor="city-first-name">
+      <form onSubmit={onSubmit} noValidate className="relative mt-4 space-y-3.5">
+        <HoneypotField value={honeypot} onChange={setHoneypot} />
+        <FormField label="First name" htmlFor="city-first-name" error={firstNameError} errorId="city-first-name-error">
           <input
             id="city-first-name"
             type="text"
             required
             autoComplete="given-name"
             value={data.firstName}
-            onChange={(e) => update({ firstName: e.target.value })}
+            onChange={(e) => { update({ firstName: e.target.value }); setFirstNameError(null); }}
             className="h-12 w-full rounded-xl border border-input bg-background px-4 text-base focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           />
         </FormField>

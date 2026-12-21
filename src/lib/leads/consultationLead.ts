@@ -2,25 +2,17 @@
 //
 // Shared lead-handling for the Financial Consultation flow.
 //
-// ADDITION 1 compliance: this does NOT introduce a new lead endpoint,
-// API route, or CRM path. It posts to the SAME Web3Forms endpoint,
-// with the SAME access key / env var, and the SAME field conventions
-// (from_name, replyto, first_name/last_name, phone, email, page_url,
-// timestamp, utm_*, botcheck) already used by the site's primary
-// LeadForm — so
-// every consultation lead lands in the same inbox with the same shape.
-// The battle-tested LeadForm is left untouched (regression-safe); this
-// is the one shared submitter the reusable modal — and every future
-// tool — calls, so there is no duplicated submission logic.
+// Leads are posted through the shared submitter in submitLead.ts (same
+// Web3Forms endpoint, access key and field names as every other form), so
+// each consultation lead lands in the same inbox with the same shape plus
+// lead_id, form_id and page_url.
 //
 // ADDITION 3 compliance: auto-captures internal metadata (tool, URL,
 // timestamp, report flags, source, UTM, referrer, device, browser)
 // as hidden Web3Forms fields. These are never rendered to the user.
 
-import { CONSENT_VERSION } from "@/lib/leads/consent";
-
-const W3F_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "19b473ef-4a3d-4d3e-807d-82ed6bb3be99";
-const W3F_URL = "https://api.web3forms.com/submit";
+import { submitLead } from "@/lib/leads/submitLead";
+import { validateEmail, validateName, validatePhone } from "@/lib/leads/validation";
 
 export interface ConsultationContact {
   fullName: string;
@@ -37,6 +29,10 @@ export interface ConsultationContact {
   firstName?: string;
   lastName?: string;
   state?: string;
+  /** Value of the form's hidden honeypot field; real visitors leave it empty. */
+  honeypot?: string;
+  /** Same ID for every retry of the same form (idempotency). */
+  leadId?: string;
 }
 
 /** Fields the InlineConsultationCard collects (first/last name + state,
@@ -50,16 +46,17 @@ export interface InlineConsultationFields {
   state: string;
 }
 
-/** Validation for the inline consultation card — mirrors validateConsultation's
- *  phone/email checks, plus first/last name and state (all required, matching
- *  the primary LeadForm's contact-step expectations). */
+/** Validation for the inline consultation card. Uses the site-wide rules
+ *  in validation.ts (Dec 2026 form audit: this card used to accept any
+ *  10+ digits and a looser email check than the main form). */
 export function validateInlineConsultation(f: InlineConsultationFields): string | null {
-  if (!f.firstName.trim()) return "Please enter your first name.";
-  if (!f.lastName.trim()) return "Please enter your last name.";
-  if (f.phone.replace(/\D/g, "").length < 10) return "Please enter a 10-digit phone number.";
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim())) return "Please enter a complete email address.";
-  if (!f.state) return "Please select your state.";
-  return null;
+  return (
+    validateName(f.firstName, "first name") ??
+    validateName(f.lastName, "last name") ??
+    validatePhone(f.phone) ??
+    validateEmail(f.email) ??
+    (f.state ? null : "Please select your state.")
+  );
 }
 
 export interface ConsultationMeta {
@@ -77,30 +74,10 @@ export interface ConsultationMeta {
   category?: string;
 }
 
-/** Basic, forgiving validation mirroring the primary LeadForm. Consent is
- *  checked separately by the caller — this only validates contact fields. */
+/** Same site-wide rules as every other lead form. Consent is checked
+ *  separately by the caller; this only validates contact fields. */
 export function validateConsultation(c: Pick<ConsultationContact, "fullName" | "phone" | "email">): string | null {
-  if (!c.fullName.trim()) return "Please enter your full name.";
-  if (c.phone.replace(/\D/g, "").length < 10) return "Please enter a 10-digit phone number.";
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email.trim())) return "Please enter a complete email address.";
-  return null;
-}
-
-function captureUtm(): Record<string, string> {
-  if (typeof window === "undefined") return {};
-  const out: Record<string, string> = {};
-  try {
-    const p = new URLSearchParams(window.location.search);
-    ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"].forEach((k) => {
-      const v = p.get(k);
-      if (v) out[k] = v;
-    });
-    const stored = sessionStorage.getItem("whf_utm");
-    if (stored) Object.assign(out, JSON.parse(stored) as Record<string, string>);
-  } catch {
-    // Ignore blocked storage or malformed campaign data.
-  }
-  return out;
+  return validateName(c.fullName, "full name") ?? validatePhone(c.phone) ?? validateEmail(c.email);
 }
 
 /** Coarse, non-identifying device + browser hints from the UA string. */
@@ -121,85 +98,63 @@ function deviceInfo(): { device: string; browser: string } {
   return { device, browser };
 }
 
-function landingPage(): string {
-  if (typeof window === "undefined") return "";
-  try {
-    return sessionStorage.getItem("whf_landing") ?? window.location.href;
-  } catch {
-    return window.location.href;
-  }
-}
-
 /**
- * Submit a consultation lead to the shared Web3Forms endpoint.
- * Returns {ok} — never throws, so UI can always resolve to a state.
+ * Submit a consultation lead through the shared submitter (submitLead.ts),
+ * which adds the lead ID, form ID, page URL, UTM, consent version, timeout
+ * and duplicate flag. Returns {ok} and never throws, so the UI can always
+ * resolve to a state.
  */
 export async function submitConsultationLead(
   contact: ConsultationContact,
-  meta: ConsultationMeta
-): Promise<{ ok: boolean; error?: string }> {
-  const utm = captureUtm();
+  meta: ConsultationMeta,
+  formId: "inline_consultation_card" | "report_consultation_popup" = "report_consultation_popup",
+): Promise<{
+  ok: boolean;
+  error?: string;
+  leadId?: string;
+  suppressed?: boolean;
+  unconfirmed?: boolean;
+  backupSent?: boolean;
+}> {
   const { device, browser } = deviceInfo();
-  const referrer = typeof document !== "undefined" ? document.referrer : "";
-  const pageUrl = typeof window !== "undefined" ? window.location.href : "";
-
-  try {
-    const res = await fetch(W3F_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        access_key: W3F_KEY,
-        subject: `Free Financial Consultation Request — ${meta.toolName}`,
-        // Lead Email Notification Fix: see LeadForm.tsx's sendFinalLead
-        // for the full rationale — from_name identifies the business
-        // (never the customer) as the Gmail sender; replyto is set
-        // explicitly to the customer's email so "Reply" in Gmail
-        // addresses them.
-        from_name: "WeHelpFinance Leads",
-        replyto: contact.email.trim(),
-        // Customer-entered
-        full_name: contact.fullName.trim(),
-        first_name: contact.firstName?.trim() ?? "",
-        last_name: contact.lastName?.trim() ?? "",
-        phone: contact.phone.trim(),
-        email: contact.email.trim(),
-        state: contact.state ?? "",
-        lead_type: "Free Financial Consultation",
-        // Auto-captured metadata (internal only — never shown to the user)
-        tool_name: meta.toolName,
-        source: meta.source ?? "financial_consultation_modal",
-        category: meta.category ?? "",
-        report_generated: meta.reportGenerated ? "yes" : "no",
-        report_printed: meta.reportPrinted ? "yes" : "no",
-        report_downloaded: meta.reportDownloaded ? "yes" : "no",
-        page_url: pageUrl,
-        landing_page: landingPage(),
-        referrer,
-        device,
-        browser,
-        timestamp: new Date().toISOString(),
-        utm_source: utm.utm_source ?? "",
-        utm_medium: utm.utm_medium ?? "",
-        utm_campaign: utm.utm_campaign ?? "",
-        utm_term: utm.utm_term ?? "",
-        utm_content: utm.utm_content ?? "",
-        gclid: utm.gclid ?? "",
-        fbclid: utm.fbclid ?? "",
-        // Consent evidence — see src/lib/leads/consent.ts. Submission is
-        // blocked client-side until consentGiven is true, so this should
-        // always be "yes" in practice; sent explicitly for a self-contained
-        // record.
-        consent_given: contact.consentGiven ? "yes" : "no",
-        consent_version: CONSENT_VERSION,
-        botcheck: "",
-      }),
-    });
-    const json = (await res.json()) as { success: boolean; message?: string };
-    if (!res.ok || !json.success) return { ok: false, error: json.message ?? "Submission failed" };
-    return { ok: true };
-  } catch {
-    return { ok: false, error: "Network error — please try again." };
+  const res = await submitLead(
+    {
+      full_name: contact.fullName.trim(),
+      first_name: contact.firstName?.trim() ?? "",
+      last_name: contact.lastName?.trim() ?? "",
+      phone: contact.phone.trim(),
+      email: contact.email.trim(),
+      state: contact.state ?? "",
+      lead_type: "Free Financial Consultation",
+      // Auto-captured metadata (internal only, never shown to the user)
+      tool_name: meta.toolName,
+      source: meta.source ?? "financial_consultation_modal",
+      category: meta.category ?? "",
+      report_generated: meta.reportGenerated ? "yes" : "no",
+      report_printed: meta.reportPrinted ? "yes" : "no",
+      report_downloaded: meta.reportDownloaded ? "yes" : "no",
+      device,
+      browser,
+    },
+    {
+      formId,
+      leadId: contact.leadId,
+      subject: `Free Financial Consultation Request — ${meta.toolName}`,
+      honeypot: contact.honeypot,
+      includeConsent: true,
+      consentGiven: contact.consentGiven,
+    },
+  );
+  if (!res.ok) {
+    return {
+      ok: false,
+      error: res.error,
+      leadId: res.leadId,
+      unconfirmed: res.kind === "unconfirmed",
+      backupSent: res.backupSent,
+    };
   }
+  return { ok: true, leadId: res.leadId, suppressed: res.suppressed };
 }
 
 // Session suppressor: once a visitor submits, don't re-prompt this session.

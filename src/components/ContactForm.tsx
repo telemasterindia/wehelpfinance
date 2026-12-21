@@ -11,8 +11,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
+import { HoneypotField } from "@/components/shared/HoneypotField";
+import { newLeadId, submitLead } from "@/lib/leads/submitLead";
+import { sendGaEvent } from "@/lib/leads/leadAnalytics";
+import { validateEmail, validateName, validatePhone } from "@/lib/leads/validation";
 
 // REMEDIATION SPRINT A (item 4): this was the third of three
 // independent Web3Forms integrations on the site, each with its own
@@ -29,32 +33,58 @@ import { ArrowRight } from "lucide-react";
 // added instead. If the business intends this form to also feed
 // specialist/marketing outreach, that's a business decision this
 // sprint does not make — flag it for review rather than assuming it.
-const W3F_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "19b473ef-4a3d-4d3e-807d-82ed6bb3be99";
+// Dec 2026 form audit: now posts through the shared submitter (timeout,
+// lead_id, page_url, working honeypot), checks the phone number when one is
+// entered, and sends a contact_form_submit GA4 event on success. It is
+// still NOT a lead form: no consent checkbox and no generate_lead event.
+
+type Status = "idle" | "submitting" | "success" | "error";
 
 export function ContactForm() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [status, setStatus] = useState<Status>("idle");
+  const [errorText, setErrorText] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState("");
+  const leadIdRef = useRef<string | null>(null);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    setStatus("submitting");
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: W3F_KEY,
-          subject: `Contact Form — WeHelpFinance — ${form.name}`,
-          from_name: "WeHelpFinance Contact",
-          ...form,
-          botcheck: "",
-        }),
-      });
-      const json = await res.json() as { success: boolean };
-      setStatus(json.success ? "success" : "error");
-    } catch {
+    if (status === "submitting") return;
+    const err =
+      validateName(form.name, "full name") ??
+      validateEmail(form.email) ??
+      (form.phone.trim() ? validatePhone(form.phone) : null) ??
+      (form.message.trim() ? null : "Please enter a message.");
+    if (err) {
+      setErrorText(err);
       setStatus("error");
+      return;
     }
+    setErrorText(null);
+    setStatus("submitting");
+    const result = await submitLead(
+      { name: form.name.trim(), full_name: form.name.trim(), email: form.email, phone: form.phone, message: form.message },
+      {
+        formId: "contact_form",
+        leadId: (leadIdRef.current ??= newLeadId()),
+        subject: `Contact Form — WeHelpFinance — ${form.name.trim()}`,
+        fromName: "WeHelpFinance Contact",
+        honeypot,
+      },
+    );
+    if (!result.ok) {
+      setErrorText(result.error);
+      setStatus("error");
+      return;
+    }
+    if (!result.suppressed) {
+      await sendGaEvent("contact_form_submit", {
+        form_id: "contact_form",
+        lead_id: result.leadId,
+        page_path: typeof window !== "undefined" ? window.location.pathname : "",
+      });
+    }
+    setStatus("success");
   }
 
   return (
@@ -68,7 +98,7 @@ export function ContactForm() {
           <Link href="/" className="btn-cta mt-6 inline-flex">Back to home</Link>
         </div>
       ) : (
-        <form onSubmit={onSubmit} className="space-y-5">
+        <form onSubmit={onSubmit} className="relative space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="name" className="block text-sm font-medium mb-1.5">Your name *</label>
@@ -104,9 +134,11 @@ export function ContactForm() {
               className="w-full rounded-xl border border-input bg-background px-4 py-3 text-base focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none"
             />
           </div>
-          <input type="text" name="botcheck" defaultValue="" style={{ display: "none" }} tabIndex={-1} autoComplete="off" aria-hidden="true" />
+          <HoneypotField value={honeypot} onChange={setHoneypot} />
           {status === "error" && (
-            <p className="text-sm text-destructive">Something went wrong. Please try again or call us at (718) 360-4806.</p>
+            <p role="alert" className="text-sm text-destructive">
+              {errorText ?? "Your message didn't go through. Please try again or call us at (718) 360-4806."}
+            </p>
           )}
           <button type="submit" disabled={status === "submitting"} className="btn-cta disabled:opacity-60">
             {status === "submitting" ? "Sending…" : <>Send message <ArrowRight className="h-4 w-4" /></>}

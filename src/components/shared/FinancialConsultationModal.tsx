@@ -40,6 +40,9 @@ import { ORGANIZATION } from "@/lib/organizationConfig";
 import { trackToolEvent, trackPhoneClick } from "@/lib/calculators/track";
 import { ConsentCheckbox } from "@/components/shared/ConsentCheckbox";
 import { CONSENT_REQUIRED_ERROR } from "@/lib/leads/consent";
+import { HoneypotField } from "@/components/shared/HoneypotField";
+import { trackLeadSuccess, trackLeadUnconfirmed } from "@/lib/leads/leadAnalytics";
+import { newLeadId } from "@/lib/leads/submitLead";
 import {
   submitConsultationLead,
   validateConsultation,
@@ -79,6 +82,8 @@ export function FinancialConsultationModal({
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const leadIdRef = useRef<string | null>(null);
   const [started, setStarted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -162,15 +167,34 @@ export function FinancialConsultationModal({
     setError(null);
     setConsentError(null);
     setSubmitting(true);
-    const res = await submitConsultationLead({ fullName, phone, email, consentGiven: consent }, meta);
-    setSubmitting(false);
+    const res = await submitConsultationLead(
+      { fullName, phone, email, consentGiven: consent, honeypot, leadId: (leadIdRef.current ??= newLeadId()) },
+      meta,
+      "report_consultation_popup",
+    );
     if (!res.ok) {
-      setError(res.error ?? "Something went wrong — please try again, or call us directly.");
+      if (res.unconfirmed && res.leadId) {
+        trackLeadUnconfirmed({ formId: "report_consultation_popup", leadId: res.leadId, backupSent: !!res.backupSent });
+      }
+      setSubmitting(false);
+      setError(res.error ?? "Your request didn't go through. Please try again, or call us directly.");
       return;
     }
     markConsultationSubmitted();
+    if (!res.suppressed && res.leadId) {
+      trackToolEvent("report_action_modal_accepted", { tool: meta.toolName, source: "financial_consultation_modal" });
+      // Popup leads were never counted as conversions before (Dec 2026
+      // form audit, D2): this is the site's one conversion event.
+      await trackLeadSuccess({
+        formId: "report_consultation_popup",
+        leadId: res.leadId,
+        leadType: meta.category || "general",
+        tool: meta.toolName,
+        leadSource: meta.source ?? "financial_consultation_modal",
+      });
+    }
+    setSubmitting(false);
     setSubmitted(true);
-    trackToolEvent("report_action_modal_accepted", { tool: meta.toolName, source: "financial_consultation_modal" });
   }
 
   return (
@@ -223,7 +247,8 @@ export function FinancialConsultationModal({
               ))}
             </ul>
 
-            <form onSubmit={onSubmit} className="mt-5 space-y-3">
+            <form onSubmit={onSubmit} className="relative mt-5 space-y-3">
+              <HoneypotField value={honeypot} onChange={setHoneypot} />
               <div>
                 <label htmlFor="fc-name" className="text-sm font-medium text-foreground">Full name</label>
                 <input

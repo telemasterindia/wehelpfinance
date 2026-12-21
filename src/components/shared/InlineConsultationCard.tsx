@@ -35,6 +35,9 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Phone, ArrowRight, CheckCircle2 } from "lucide-react";
 import { ORGANIZATION } from "@/lib/organizationConfig";
 import { trackToolEvent, trackPhoneClick } from "@/lib/calculators/track";
+import { HoneypotField } from "@/components/shared/HoneypotField";
+import { trackLeadSuccess, trackLeadUnconfirmed } from "@/lib/leads/leadAnalytics";
+import { newLeadId } from "@/lib/leads/submitLead";
 import { ConsentCheckbox } from "@/components/shared/ConsentCheckbox";
 import { ToolSelect } from "@/components/tools/ToolSelect";
 import { US_STATES } from "@/lib/calculators/usStates";
@@ -78,6 +81,8 @@ export function InlineConsultationCard({
   const [email, setEmail] = useState("");
   const [stateCode, setStateCode] = useState("");
   const [consent, setConsent] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const leadIdRef = useRef<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -127,6 +132,8 @@ export function InlineConsultationCard({
         email,
         state: stateCode,
         consentGiven: consent,
+        honeypot,
+        leadId: (leadIdRef.current ??= newLeadId()),
       },
       {
         toolName,
@@ -136,23 +143,31 @@ export function InlineConsultationCard({
         source,
         category,
       },
+      "inline_consultation_card",
     );
 
-    setSubmitting(false);
     if (!res.ok) {
-      setError(res.error ?? "Something went wrong — please try again, or call us directly.");
+      if (res.unconfirmed && res.leadId) {
+        trackLeadUnconfirmed({ formId: "inline_consultation_card", leadId: res.leadId, backupSent: !!res.backupSent });
+      }
+      setSubmitting(false);
+      setError(res.error ?? "Your request didn't go through. Please try again, or call us directly.");
       return;
     }
     markConsultationSubmitted();
+    if (!res.suppressed && res.leadId) {
+      // The site's one conversion event, sent once per lead ID.
+      await trackLeadSuccess({
+        formId: "inline_consultation_card",
+        leadId: res.leadId,
+        leadType: category ?? "general",
+        leadState: stateCode,
+        tool: toolName,
+        leadSource: source,
+      });
+    }
+    setSubmitting(false);
     setSubmitted(true);
-    // Reuses the site's one "successful lead" conversion event so inline
-    // submissions count the same way LeadForm submissions already do.
-    trackToolEvent("generate_lead", {
-      tool: toolName,
-      source,
-      lead_type: category ?? "general",
-      lead_state: stateCode,
-    });
   }
 
   return (
@@ -162,7 +177,8 @@ export function InlineConsultationCard({
           <h2 className="font-display text-xl text-foreground">{heading}</h2>
           <p className="mt-1.5 text-sm text-muted-foreground">{description}</p>
 
-          <form onSubmit={onSubmit} className="mt-5 space-y-4" noValidate>
+          <form onSubmit={onSubmit} className="relative mt-5 space-y-4" noValidate>
+            <HoneypotField value={honeypot} onChange={setHoneypot} />
             <div className="grid gap-3 sm:grid-cols-2">
               <Field id="ic-first-name" label="First name" required>
                 <input

@@ -10,7 +10,9 @@
     "start": "next start",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "seo-crawl": "node scripts/seo-crawl.mjs"
+    "seo-crawl": "node scripts/seo-crawl.mjs",
+    "test:leads": "tsc -p tests/leads/tsconfig.json && node -e \"require('fs').writeFileSync('.leads-test-build/package.json', '{\\\"type\\\":\\\"commonjs\\\"}')\" && node --test tests/leads/serverLead.test.mjs tests/leads/submitLead.test.mjs tests/leads/notification.test.mjs",
+    "test:leads:db": "npm run test:leads && node --test tests/leads/forms.integration.test.mjs && bash supabase/tests/coexistence_test.sh && bash supabase/tests/guard_and_rollback_test.sh"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
