@@ -1,147 +1,184 @@
-# Lead database: setup, security and recovery
+# Lead database: setup, daily review and recovery
 
-Applies to PR 39 (Dec 2026 form audit, fix 2). Nothing here is live until the PR is merged and deployed.
+Applies to PR 39. Nothing here is live until the PR is merged and deployed.
 
-## Data flow
+**Release mode: browser email.** Amit's decision (Dec 21): Supabase stores every lead; Web3Forms sends the email from the visitor's browser, on the current Web3Forms plan. No paid upgrade, no Static IPs, no other email provider. The server-side email code stays in the PR, switched off (`LEAD_EMAIL_MODE` unset).
+
+## Known limitation: an email can be missed when the visitor closes the tab
+
+In browser mode the email is sent by the visitor's browser, after the database has confirmed the save. If the visitor closes the tab, loses connection or the browser crashes in that moment (usually about a second), **the lead is saved in `whf_leads` but no email is sent, and nothing sends it later.** GA4 also misses that conversion, because `generate_lead` fires in the same page.
+
+What protects the lead:
+- The save request uses `keepalive`, so it finishes even if the tab closes while it is in flight.
+- The lead stays `pending`. After 15 minutes it appears in `whf_lead_attention` as `email_unconfirmed`. The daily review below catches it.
+- If the browser started the Web3Forms request before closing, `keepalive` lets that request finish too, but its result can't be reported back, so the lead can show as `email_unconfirmed` even though the email arrived. Check the inbox before calling it missed.
+
+"Accepted" in this system means Web3Forms answered `success: true`. Web3Forms gives no delivery receipt, so nothing here proves an email reached the inbox.
+
+The free Web3Forms plan accepts 250 submissions a month and refuses the rest. Past that limit, leads are still saved, and their emails show as `email_failed`.
+
+## Data flow (browser mode)
 
 1. The visitor submits a form. The browser checks the fields.
-2. The browser sends the lead to `POST /api/leads` (same site only, with `keepalive`, so the request still reaches the server if the tab is closed right after submit).
+2. The browser sends the lead to `POST /api/leads` (same site only, `keepalive`, 15 s timeout).
 3. The server checks every field again, adds the consent text for the version the visitor saw, and calls `whf_submit_lead` in Supabase with the service-role key.
-4. Supabase saves the row, or returns the existing row if the same `lead_id` was already saved (retry or double click), or refuses it (rate limit, broken rule).
-5. Only after Supabase confirms the row does the browser show success and send GA4 `generate_lead` (once per `lead_id`).
-6. The email notification goes out. Who sends it depends on `LEAD_EMAIL_MODE` (next section).
-7. If step 3 or 4 fails (database down, timeout, network), a backup email whose subject starts `DATABASE_SAVE_FAILED` goes out with every detail and the same `lead_id`. The visitor is told the request could not be confirmed and is given the phone number. No success screen, no `generate_lead`.
+4. Supabase saves the row, returns the existing row for a retry or double click (same `lead_id`), or refuses it (5 per hour per email or phone, or a broken rule).
+5. Only after the save is confirmed does the visitor see success and GA4 get `generate_lead` (once per `lead_id`).
+6. The browser sends the Web3Forms email (`database_status: SAVED`, all fields, lead ID, source page, form, time, consent version), retrying twice on a timeout, network error or 5xx, and reports the outcome to `POST /api/leads/email-result`. A resend of a lead whose email was already accepted sends nothing.
+7. If the save fails, the browser sends a backup email whose subject starts `DATABASE_SAVE_FAILED`, with every detail and the same lead ID. The visitor is told the request could not be confirmed and is given (718) 360-4806. No success screen, no `generate_lead`.
 
-## Email modes
+## Production setup
 
-| | Browser mode (default, today's Web3Forms plan) | Server mode (`LEAD_EMAIL_MODE=server`) |
-|---|---|---|
-| Saved lead | The visitor's browser sends the email, retries twice, and reports the result. | The server sends it after the response (`after()`), retries twice, then the queue retries on a schedule. The browser sends nothing. |
-| Tab closed after the save | No email from the browser. The lead is safe in `whf_leads` and shows in `whf_lead_attention` as `email_unconfirmed` after 15 minutes. | Email still goes out: the server sends it after the response, and the queue picks up any lead still `pending` 3 minutes after its save. |
-| Database down | The browser sends the `DATABASE_SAVE_FAILED` backup. | The server sends the backup before answering. If Web3Forms doesn't accept it, the browser sends a second backup copy. |
-| Requirement | Nothing new. | Web3Forms must accept requests from the server (see below). |
+Each step is Amit's to run and approve. Nothing here is run automatically.
 
-**Server mode needs Web3Forms to accept server requests.** Web3Forms answers 403 to requests from a server unless the account is on a paid plan and the server's IP address is on its safelist (Web3Forms' own docs and blog; they ask you to email support with the server IPs). Vercel functions don't have fixed outgoing IPs unless Static IPs are turned on, which Vercel offers on Pro and Enterprise plans only. So server mode needs: a paid Web3Forms plan, Vercel Static IPs, and Web3Forms support adding those IPs. Until then, keep browser mode. Switching is one environment variable, no code change.
+### 1. Collision check (read-only)
 
-**The retry queue** (`/api/cron/lead-notifications`, run by Vercel Cron from `vercel.json`):
-- Claims due leads with `whf_claim_lead_notifications`: row locks plus a 3-minute lease, so two runs (or `after()` and a run) never send the same lead at once. Tested: 30 concurrent runs over 50 due leads claimed each lead exactly once.
-- Retry schedule after attempts 1–5: 1, 5, 15, 60, 240 minutes; 65 minutes after a Web3Forms 429. At most 6 attempts, then the lead shows as `email_failed`.
-- A refused message (e.g. a wrong access key) is not retried automatically.
-- On the Vercel Hobby plan, crons may run only once a day, so `vercel.json` runs it daily at 05:30 UTC. On Pro, change the schedule to `*/5 * * * *`.
-- In browser mode the cron sends nothing; it only reads the database once a day, which also counts as activity for a free Supabase project.
+Supabase → SQL Editor → New query → paste `supabase/whf_collision_check.sql` → Run.
 
-**What is recorded.** Every attempt, from any sender (browser, server, cron, admin), is a row in `whf_lead_notification_attempts`: lead ID, kind (notification or backup), sender, attempt number, outcome, HTTP status, a short code and Web3Forms' message with anything that looks like an address or number removed. No other lead data.
+Expected: **"No rows returned"**. Any row means a `whf_` name is already taken: stop and send the result.
 
-| outcome | meaning |
-|---|---|
-| `accepted` | Web3Forms answered 200 with `success: true`: it accepted the email for sending. Web3Forms gives no delivery receipt on this API, so this is not proof it reached the inbox. Final. |
-| `failed` | An error answer, or the request couldn't be made. Retried when the error is temporary (5xx, 403, network). |
-| `rate_limited` | Web3Forms answered 429. Retried after 65 minutes. |
-| `unconfirmed` | No answer in time. It may have been accepted, so a retry can produce a second copy of the same email (same lead ID in both). |
+### 2. Run the migration
 
-**Test leads.** A lead from a preview deployment, with an `@example.com` email, or a first name starting `TEST` gets the subject prefix `[TEST — not a real lead]` and a `test_lead: YES — fake test submission, do not contact` line.
+SQL Editor → New query → paste all of `supabase/migrations/20261220000000_create_leads.sql` → Run.
 
-## Existing objects in the Supabase project
+Expected: "Success. No rows returned". The script runs in one transaction. It creates only `whf_` objects (plus the admin functions inside the new `whf_lead_admin` schema), drops nothing and changes no existing object. Its guard stops before any change if any object with a `whf_` name that isn't its own already exists, or if Postgres is older than 15. A stop shows "Stopped: … Nothing was changed."
 
-The WebFinance project (krdcrktkpjhkzmwgcwec) already has `public.leads`, `agents`, `lead_agent_routing`, `lead_audit_logs`, `sms_queue`, the functions `log_lead_change()` and `update_updated_at_column()`, and their triggers, policies and grants. Nothing in this repository uses them. PR 39 does not touch any of them: every PR 39 object has its own `whf_` name (Amit's decision, Dec 21), and `supabase/tests/coexistence_test.sh` proves on a simulated copy that their definitions, grants, policies, triggers and rows are byte-for-byte the same before and after the migration.
-
-## Production setup (in this order, each step only on Amit's approval)
-
-1. **Check names are free.** Supabase → SQL Editor → run `supabase/pre_migration_inventory.sql` (read-only). It must show no `NAME CONFLICT` row. (Optional: `supabase/inspect_existing_schema.sql`, also read-only, section 7 lists every `whf_` name as free or taken.)
-2. **Run the migration.** SQL Editor → paste `supabase/migrations/20261220000000_create_leads.sql` → Run. It runs in one transaction, creates only `whf_` objects, drops nothing, and stops before any change if a `whf_` name is taken or Postgres is older than 15. Expected result: "Success. No rows returned".
-3. **Check it.** `select count(*) from whf_leads;` returns 0. `select * from whf_lead_attention;` returns no rows.
-4. **Vercel → Project wehelpfinance → Settings → Environment Variables**, for Production and Preview, marked Sensitive:
-   - `SUPABASE_URL` = `https://krdcrktkpjhkzmwgcwec.supabase.co`
-   - `SUPABASE_SERVICE_ROLE_KEY` = Supabase → Project Settings → API Keys → the `service_role` key or a secret key (`sb_secret_…`). Never with `NEXT_PUBLIC_`, never in code, GitHub, a PR or a chat.
-   - `CRON_SECRET` = any random string of 16+ characters.
-   - Optional `LEAD_ADMIN_SECRET` = 32+ random characters (turns on the admin resend endpoint).
-   - Leave `LEAD_EMAIL_MODE` unset (browser email mode) until server mode is ready (below).
-5. **Redeploy the PR 39 preview** (Vercel → Deployments → the PR 39 preview → Redeploy) so it picks up the variables.
-6. **Preview test with fake leads** on each of the five forms: first name `TEST`, email `…@example.com`, a phone like 212-555-01xx. Each should create one row in `whf_leads` (`environment = 'preview'`) and one email whose subject starts `[TEST — not a real lead]`. These test emails go to the live lead inbox, clearly marked.
-7. **Merge and deploy** PR 39 (Amit's call).
-8. **Daily:** `select * from whf_lead_attention order by created_at desc;` (see below).
-
-Without step 4 the server answers "storage unavailable", so every lead would go out only as a `DATABASE_SAVE_FAILED` backup email. Do not merge before step 4.
-
-### Switching on server-side email (optional, needs paid services)
-
-1. Web3Forms: a paid plan that accepts server requests (confirm the tier with Web3Forms support), and ask support to add Vercel's static IPs to the account's safelist.
-2. Vercel: Pro plan, then Project Settings → Networking → Static IPs → pick the region the functions run in → copy the IPs for step 1.
-3. Vercel variable `LEAD_EMAIL_MODE=server`, redeploy, and repeat the preview test.
-4. On Pro, change the cron in `vercel.json` to `*/5 * * * *` so retries run every 5 minutes instead of daily.
-
-## Security
-
-- Row Level Security is ON for `whf_leads`, `whf_lead_save_failures` and `whf_lead_notification_attempts`, with no policies. `anon` and `authenticated` have all table, sequence, view and function privileges revoked, so the public key can't read or write anything.
-- Only the server (service role) can call `whf_submit_lead`, `whf_record_lead_notification_attempt`, `whf_claim_lead_notifications` and `whf_lead_db_ping`. The admin tools (`recover_backup_lead`, `requeue_lead_notification`, `requeue_failed_notifications`, `mark_lead_handled`, `resolve_save_failure`) live in a separate `whf_lead_admin` schema that the Supabase API doesn't expose; no API role can use the schema or run them. Only the database owner can, from the SQL editor.
-- `/api/cron/lead-notifications` needs `CRON_SECRET`; `/api/admin/lead-notifications` needs `LEAD_ADMIN_SECRET` (off when unset). Both answer with counts only.
-- No visitor IP address or browser fingerprint is stored. The per-instance rate limit uses a one-way hash of the IP, kept in memory for 10 minutes.
-- Logs carry only `lead_id`, `form_id` and an error code. API errors name a field, never its value.
-- Rate limits, in layers:
-  - **Database (global, atomic):** at most 5 leads per email and per phone per hour. `whf_submit_lead` takes transaction-level advisory locks on the email, phone and lead_id before counting, so concurrent requests can't slip past the limit. Tested: 40 simultaneous submissions for one email stored exactly 5 rows (the version without locks stored 18 to 39).
-  - **Server (per instance only):** 8 submissions per visitor per 10 minutes, keyed by a one-way hash of the IP held in memory. Vercel runs many short-lived instances, so this is a speed bump, not a guarantee: a visitor spread across instances can exceed it, and it resets when an instance stops.
-  - **Recommended global per-visitor limit:** a Vercel Firewall rate-limit rule (Firewall → Configure → New rule): if Request Path equals `/api/leads` and Method is POST, rate limit 10 requests per 60 seconds per IP, then deny (429). It runs at Vercel's edge for all instances and stores nothing in our database. Add a second rule for `/api/leads/email-result` (20 per 60 s). Check that your Vercel plan includes rate-limit rules.
-
-## Daily check and recovery (admin)
-
-In Supabase SQL Editor:
+### 3. Check it
 
 ```sql
-select * from whf_lead_attention order by created_at desc;
+select count(*) from whf_leads;              -- 0
+select * from whf_lead_attention;            -- no rows
+select relname, relrowsecurity from pg_class where relname in ('whf_leads','whf_lead_save_failures','whf_lead_notification_attempts');   -- all true
 ```
 
-| issue | meaning | what to do |
-|---|---|---|
-| `save_failed` | The server couldn't save the lead. It may exist only as a `DATABASE_SAVE_FAILED` email. `detail` shows whether the backup email was accepted. | Find the email with that `lead_id` and recover it (below). |
-| `email_retrying` | Saved; the email isn't accepted yet and another automatic try is scheduled. | Nothing yet. |
-| `email_failed` | Saved; the email was not accepted and no automatic tries are left. | Requeue it, or work the lead from the `whf_leads` table and mark it handled. |
-| `email_unconfirmed` | Saved; no confirmed answer from Web3Forms (browser never reported back, or timeouts). | Check the inbox; requeue, or work it from the table. |
+### 4. Vercel environment variables
 
-Attempt history for one lead:
+Vercel → project **wehelpfinance** → **Settings** → **Environment Variables**. For each variable: **Add New** → Key → Value → tick **Production** and **Preview** (leave Development unticked) → turn on **Sensitive** → **Save**.
+
+| Key | Value |
+|---|---|
+| `SUPABASE_URL` | `https://krdcrktkpjhkzmwgcwec.supabase.co` |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase → **Project Settings** → **API Keys** → the `service_role` key, or a new **Secret key** (suggested name `wehelpfinance-vercel`, value starts `sb_secret_`). Copy it straight from Supabase into Vercel. |
+| `CRON_SECRET` | Any random string of 32+ letters and digits (for example from a password manager). Vercel sends it to the daily cron call. |
+
+Do not add:
+- `LEAD_EMAIL_MODE`: leaving it unset is what keeps browser email mode.
+- `LEAD_ADMIN_SECRET`, `WEB3FORMS_ACCESS_KEY`: used only by server email mode.
+- Any name starting with `NEXT_PUBLIC_` for the Supabase values. That prefix would send them to the browser.
+
+Never paste the service-role key into code, GitHub, a PR, a chat or an email.
+
+### 5. Redeploy the PR 39 preview
+
+Vercel → **Deployments** → the latest deployment of branch `claude/form-reliability-fixes` → **⋯** → **Redeploy**. Variables only reach deployments built after they were added.
+
+### 6. Preview acceptance test
+
+Follow `docs/preview-acceptance-checklist.md` with fake leads only.
+
+### 7. Merge and deploy
+
+Amit's decision, after step 6 passes.
+
+### 8. After going live
+
+- In GA4 → **Admin** → **Events** (or **Key events**), mark `generate_lead` as a key event.
+- Start the daily review below.
+
+### Rollback
+
+1. Put the site back first: Vercel → **Deployments** → the last production deployment from before PR 39 → **⋯** → **Promote to Production** (or revert the merge commit). The old site posts forms straight to Web3Forms, as before PR 39.
+2. If `whf_leads` has leads: Supabase → **Table Editor** → `whf_leads` → **Export** → CSV. The rollback deletes them.
+3. SQL Editor → paste `supabase/rollback_20261220000000_create_leads.sql` → Run. One transaction; it checks that every object it drops carries the PR 39 marker; it uses no CASCADE, so it can't remove anything else; it names no existing object.
+4. Optional: delete the three Vercel variables.
+
+## Daily review (about 5 minutes)
+
+Once a day, Supabase → SQL Editor:
+
+```sql
+select issue, lead_id, form_id, created_at, detail
+  from whf_lead_attention
+ where environment = 'production'
+ order by created_at desc;
+```
+
+No rows means every lead from the last days is saved and its email was accepted. Then search the lead inbox for **DATABASE_SAVE_FAILED**: a failure can be missing from the list if the database was completely unreachable.
+
+For each row:
+
+| issue | What it means | What to do |
+|---|---|---|
+| `email_unconfirmed` | Saved, but no confirmed email: usually the visitor closed the tab (see the known limitation). | Search the inbox for the lead ID. If the email is there, mark it handled. If not, open the lead (query below), contact them, mark it handled. |
+| `email_failed` | Saved, but Web3Forms didn't accept the email (error, rate limit, or the 250-a-month free limit). | Open the lead, contact them, mark it handled. |
+| `save_failed` | The database didn't save it. The lead may exist only as a `DATABASE_SAVE_FAILED` email; `detail` says whether that backup email was accepted. | Find the backup email by lead ID and recover it (below). If there is no email, nothing about the visitor was kept. |
+| `email_retrying` | Only in server email mode. | Nothing. |
+
+Open one lead, with everything they submitted:
+
+```sql
+select * from whf_leads where lead_id = '<lead_id>';
+```
+
+Attempt history (what Web3Forms answered, when):
 
 ```sql
 select created_at, kind, channel, attempt_no, outcome, http_status, code, provider_message
   from whf_lead_notification_attempts where lead_id = '<lead_id>' order by created_at;
 ```
 
-Resend (server mode; the queue sends it on its next run, with 3 more tries):
+Mark a lead handled once someone has dealt with it (it leaves the list; the history stays):
 
 ```sql
-select whf_lead_admin.requeue_lead_notification('<lead_id>');
-select whf_lead_admin.requeue_failed_notifications(7);   -- every unaccepted lead from the last 7 days
+select whf_lead_admin.mark_lead_handled('<lead_id>', 'called on <date>');
 ```
 
-Or immediately, from a terminal: `POST /api/admin/lead-notifications` with header `Authorization: Bearer <LEAD_ADMIN_SECRET>` and body `{"lead_id":"<lead_id>"}` (or `{"run_queue":true}`).
-
-When a person has dealt with a lead another way (for example called them from the `whf_leads` table):
-
-```sql
-select whf_lead_admin.mark_lead_handled('<lead_id>', 'called from whf_leads table');
-select whf_lead_admin.resolve_save_failure('<lead_id>', 'test submission');   -- close a save failure needing no recovery
-```
-
-Also search the lead inbox for `DATABASE_SAVE_FAILED`: if the database was fully down, the failure may not be listed in the view.
-
-To recover a backup-only lead, copy its fields from the email into:
+Recover a backup-only lead (`save_failed`): copy the fields from its `DATABASE_SAVE_FAILED` email.
 
 ```sql
 select whf_lead_admin.recover_backup_lead(jsonb_build_object(
   'lead_id', '<lead_id from the email>',
   'form_id', '<form_id from the email>',
-  'first_name', '…', 'last_name', '…', 'email', '…', 'phone', '<10 digits>',
-  'state', '..', 'category', '…',
+  'first_name', '…', 'last_name', '…', 'full_name', '…',
+  'email', '…', 'phone', '<10 digits, no spaces>',
+  'state', '<2 letters>', 'category', '…',
+  'page_url', '<page_url from the email>',
   'consent_given', true, 'consent_version', 'v1',
-  'consent_text', '<exact consent text for that version, from src/lib/whf_leads/consent.ts>',
+  'consent_text', (select consent_text from whf_leads where consent_version = 'v1' and consent_text is not null limit 1),
   'environment', 'production'
 ));
 ```
 
-It is idempotent by `lead_id`, marks the row `recovered_from_backup`, and closes the matching failure.
+The consent text line copies the exact v1 text from an existing lead; if there is none yet, paste `CONSENT_TEXT_BY_VERSION.v1` from `src/lib/leads/consent.ts`. For the contact form, leave out the consent and phone lines and add `'message', '…'`. It is safe to run twice (same lead ID), marks the row `recovered_from_backup`, and closes the failure. A failure that needs no recovery (a test or junk submission):
+
+```sql
+select whf_lead_admin.resolve_save_failure('<lead_id>', 'test submission');
+```
+
+These admin functions run only from the SQL editor (database owner); the website's key can't call them.
+
+## Security
+
+- Row Level Security is ON for `whf_leads`, `whf_lead_save_failures` and `whf_lead_notification_attempts`, with no policies. `anon` and `authenticated` have all privileges revoked on the tables, sequences, view and functions, so the public key can't read or write anything.
+- Only the server (service role) can call `whf_submit_lead`, `whf_record_lead_notification_attempt`, `whf_claim_lead_notifications` and `whf_lead_db_ping`. The admin functions live in `whf_lead_admin`, which no API role can use.
+- `/api/cron/lead-notifications` needs `CRON_SECRET`; in browser mode it only reads the database once a day (which also counts as activity for a free Supabase project). `/api/admin/lead-notifications` is off without `LEAD_ADMIN_SECRET` and does nothing in browser mode.
+- No visitor IP address or browser fingerprint is stored. The per-instance rate limit uses a one-way hash of the IP, kept in memory for 10 minutes.
+- Logs carry only `lead_id`, `form_id` and an error code. API errors name a field, never its value.
+- Rate limits: the database allows at most 5 leads per email and per phone per hour (atomic, advisory locks). The server adds 8 per visitor per 10 minutes, per instance only. Recommended: a Vercel Firewall rate-limit rule on `/api/leads` (Firewall → Configure → New rule: path `/api/leads`, method POST, 10 per 60 s per IP, deny), if the plan includes it.
+
+## Existing objects in the Supabase project
+
+The WebFinance project (krdcrktkpjhkzmwgcwec) already has `public.leads`, `agents`, `lead_agent_routing`, `lead_audit_logs`, `sms_queue`, the functions `log_lead_change()` and `update_updated_at_column()`, and their triggers, policies and grants. Nothing in this repository uses them, and PR 39 doesn't touch them: `supabase/tests/coexistence_test.sh` shows on a simulated copy that their definitions, grants, policies, triggers and rows are identical before and after the migration.
+
+## Server email mode (built, switched off, not approved)
+
+`LEAD_EMAIL_MODE=server` would have the server send the email after the response and retry it, so a closed tab no longer matters. It needs a paid Web3Forms plan with the server's IPs on Web3Forms' safelist (their troubleshooting page: "you must have an active Paid subscription" and "contact support with your server IP"), and fixed outgoing IPs, which on Vercel means the Pro plan plus Static IPs ($100 a month per project). Not approved for this release.
 
 ## Tests
 
-- `npm run test:leads`: 68 unit tests (server rules, email content for every form, server mode, retry queue, browser flow, failures). Fake data, no network.
-- `tests/leads/forms.integration.test.mjs`: 65 end-to-end tests, 13 scenarios for each of the five forms, against a real Postgres with the migration applied (set `LEADS_PG` to the psql connection arguments of a scratch database).
-- `supabase/tests/leads_security_test.sql`: 25 database checks (idempotency, rate limit, consent, notification attempts and schedule, claim lease, attempt cap, admin tools, RLS, role access).
-- `supabase/tests/coexistence_test.sh`: the migration leaves the existing project objects unchanged.
-- Run the database tests only on a scratch database with Supabase-style roles, never on production.
+- `npm run test:leads`: 68 unit tests (server rules, email content for every form, browser flow, failures, server mode, retry queue).
+- `tests/leads/forms.integration.test.mjs`: 65 end-to-end tests, 13 scenarios for each of the five forms, against a real Postgres with the migration (set `LEADS_PG` to psql connection arguments for a scratch database). Real: browser submitter, server save logic, email code, database. Faked: Web3Forms answers, network, GA4. Not run: the route files, the Supabase REST client, the React components; the preview acceptance test covers those.
+- `supabase/tests/leads_security_test.sql`: 25 database checks.
+- `supabase/tests/coexistence_test.sh`: existing project objects unchanged by the migration.
+- `supabase/tests/guard_and_rollback_test.sh`: the guard stops for every kind of foreign `whf_` object; the collision check returns no rows on a clean copy; a second run keeps data; the rollback removes every `whf_` object, leaves existing objects alone, and refuses a `whf_` object it doesn't own.
+- Run database tests only on a scratch database with Supabase-style roles, never on production.

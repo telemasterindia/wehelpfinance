@@ -8,12 +8,15 @@
 --   Option A). The project's existing public.leads, agents,
 --   lead_agent_routing, lead_audit_logs and sms_queue tables, and their
 --   functions, triggers, policies and grants, are not touched.
--- • It only CREATES objects with the names listed in the guard below; it
---   drops nothing and changes no other table, function, policy or bucket.
--- • The guard stops the whole script, before any change, if one of those
---   names already exists and is not marked as this migration's own object
+-- • It only CREATES objects whose names start with whf_ (and the five
+--   admin functions inside the new whf_lead_admin schema); it drops
+--   nothing and changes no other table, function, policy, grant or bucket.
+-- • The guard stops the whole script, before any change, if ANY object
+--   whose name starts with whf_ (table, view, index, sequence, function,
+--   schema or type) already exists and is not this migration's own
 --   (marker comment 'wehelpfinance-leads'). The script runs in one
 --   transaction, so a stop leaves the database exactly as it was.
+-- • Rollback: supabase/rollback_20261220000000_create_leads.sql.
 -- • It also stops on Postgres older than 15 (the view needs
 --   security_invoker).
 -- Safe to re-run on its own objects: tables are created only if missing,
@@ -23,33 +26,61 @@ begin;
 
 do $guard$
 declare
-  v_name   text;
-  v_oid    oid;
   v_marker constant text := 'wehelpfinance-leads';
+  r        record;
 begin
   if current_setting('server_version_num')::int < 150000 then
     raise exception 'Stopped: Postgres 15 or newer is needed (found %). Nothing was changed.', current_setting('server_version');
   end if;
-  foreach v_name in array array['public.whf_leads', 'public.whf_lead_save_failures', 'public.whf_lead_notification_attempts',
-                                'public.whf_lead_attention'] loop
-    v_oid := to_regclass(v_name);
-    if v_oid is not null and coalesce(obj_description(v_oid, 'pg_class'), '') <> v_marker then
-      raise exception 'Stopped: % already exists and belongs to something else. Nothing was changed.', v_name;
+
+  -- Every existing object whose name starts with whf_ must be this
+  -- migration's own (from an earlier run): a table or view carrying the
+  -- marker, or an index or sequence that belongs to such a table.
+  -- Anything else with a whf_ name stops the script before any change.
+  for r in select c.oid, c.relkind, n.nspname || '.' || c.relname as name
+             from pg_class c join pg_namespace n on n.oid = c.relnamespace
+            where c.relname like 'whf\_%' loop
+    if r.relkind in ('r', 'v') then
+      if coalesce(obj_description(r.oid, 'pg_class'), '') <> v_marker then
+        raise exception 'Stopped: % already exists and belongs to something else. Nothing was changed.', r.name;
+      end if;
+    elsif r.relkind = 'i' then
+      if not exists (select 1 from pg_index x
+                      where x.indexrelid = r.oid
+                        and coalesce(obj_description(x.indrelid, 'pg_class'), '') = v_marker) then
+        raise exception 'Stopped: index % already exists and belongs to something else. Nothing was changed.', r.name;
+      end if;
+    elsif r.relkind = 'S' then
+      if not exists (select 1 from pg_depend d
+                      where d.classid = 'pg_class'::regclass and d.objid = r.oid
+                        and d.refclassid = 'pg_class'::regclass and d.deptype in ('a', 'i')
+                        and coalesce(obj_description(d.refobjid, 'pg_class'), '') = v_marker) then
+        raise exception 'Stopped: sequence % already exists and belongs to something else. Nothing was changed.', r.name;
+      end if;
+    else
+      raise exception 'Stopped: % already exists and belongs to something else. Nothing was changed.', r.name;
     end if;
   end loop;
-  foreach v_name in array array['whf_submit_lead', 'whf_record_lead_notification_attempt', 'whf_claim_lead_notifications',
-                                'whf_lead_db_ping'] loop
-    for v_oid in select p.oid from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-                  where n.nspname = 'public' and p.proname = v_name loop
-      if coalesce(obj_description(v_oid, 'pg_proc'), '') <> v_marker then
-        raise exception 'Stopped: function public.% already exists and belongs to something else. Nothing was changed.', v_name;
-      end if;
-    end loop;
+
+  for r in select p.oid, n.nspname || '.' || p.proname as name
+             from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+            where p.proname like 'whf\_%' loop
+    if coalesce(obj_description(r.oid, 'pg_proc'), '') <> v_marker then
+      raise exception 'Stopped: function % already exists and belongs to something else. Nothing was changed.', r.name;
+    end if;
   end loop;
-  select oid into v_oid from pg_namespace where nspname = 'whf_lead_admin';
-  if v_oid is not null and coalesce(obj_description(v_oid, 'pg_namespace'), '') <> v_marker then
-    raise exception 'Stopped: schema whf_lead_admin already exists and belongs to something else. Nothing was changed.';
-  end if;
+
+  for r in select oid, nspname from pg_namespace where nspname like 'whf\_%' loop
+    if coalesce(obj_description(r.oid, 'pg_namespace'), '') <> v_marker then
+      raise exception 'Stopped: schema % already exists and belongs to something else. Nothing was changed.', r.nspname;
+    end if;
+  end loop;
+
+  -- A stand-alone type with a whf_ name (not the row type of a whf_ table).
+  for r in select t.typname from pg_type t
+            where t.typname like 'whf\_%' and t.typrelid = 0 and t.typelem = 0 loop
+    raise exception 'Stopped: type % already exists and belongs to something else. Nothing was changed.', r.typname;
+  end loop;
 end
 $guard$;
 --
